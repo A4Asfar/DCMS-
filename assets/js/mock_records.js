@@ -150,4 +150,22 @@
       });
     }
   }
+  // 4. Populate Dashboard Recent Correspondence (#recentDocsTbody on dashboard.html)
+  const recentTbody = document.getElementById('recentDocsTbody');
+  if (recentTbody) {
+    recentTbody.innerHTML = '';
+    DCMS_RECORDS.forEach(function (r) {
+      const q = buildQuery(r);
+      const isOut = r.dir === 'Outgoing';
+      const badgeCls = isOut ? 'badge-outgoing' : 'badge-incoming';
+      const tr = document.createElement('tr');
+      tr.innerHTML =
+        '<td><strong>' + r.ref + '</strong><div style="font-size: 11.5px; color: var(--slate-600);">' + (isOut ? r.to : r.from) + ' &bull; ' + r.subject + '</div></td>' +
+        '<td>' + r.diary + '</td>' +
+        '<td><span class="badge badge-green">' + r.job + '</span></td>' +
+        '<td><span class="badge ' + badgeCls + '">' + r.dir + '</span></td>' +
+        '<td><a href="view_document.html?' + q + '" class="btn btn-secondary btn-sm">View</a></td>';
+      recentTbody.appendChild(tr);
+    });
+  }
 })();
