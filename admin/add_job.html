@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Add New Job - Document Management System</title>
+  
+  <!-- Shared Modern Stylesheet -->
+  <link rel="stylesheet" href="../assets/css/main.css?v=7.1">
+</head>
+<body>
+  <!-- ==================== TOP BANNER (RESPONSIVE AUTO-ADJUST) ==================== -->
+  <div class="top-banner-bar">
+    <div class="dms-banner-inner">
+      <div class="dms-banner-brand">
+        <div>
+          <div class="dms-banner-title">DIGITAL CORRESPONDENCE MANAGEMENT SYSTEM (DCMS)</div>
+          <div class="dms-banner-subtitle">SECURE CORRESPONDENCE</div>
+        </div>
+      </div>
+      <div class="dms-banner-tag" style="width: 164px; height: 84px; padding: 0; background: #ffffff; border: 2px solid #bbf7d0; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.2); overflow: hidden; display: flex; align-items: center; justify-content: center;">
+        <img src="../images/dcms_banner_icon.jpg" alt="DCMS Portal" style="width: 100%; height: 100%; object-fit: cover; display: block;">
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== TOP NAVIGATION BAR ==================== -->
+  <header class="app-header">
+    <div class="container navbar">
+      
+      <a href="../PM/dashboard.html" class="brand-wrapper" title="DCMS Dashboard">
+        <div class="brand-text">DASHBOARD</div>
+      </a>
+
+      <!-- Mobile Hamburger Button -->
+      <button class="hamburger" id="hamburgerBtn" aria-label="Toggle navigation">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+
+      <!-- Navigation Links -->
+      <nav class="nav-menu" id="navMenu">
+        <a href="view_jobs.html" class="nav-link">VIEW JOBS</a>
+        <a href="add_job.html" class="nav-link active">ADD NEW JOB</a>
+        
+        <div class="user-profile">
+          <span class="user-badge badge-supervisor">Supervisor</span>
+          <a href="../login.html" class="logout-btn">Logout</a>
+        </div>
+      </nav>
+
+    </div>
+  </header>
+
+  <!-- ==================== MAIN CONTENT AREA ==================== -->
+  <main class="container" style="flex: 1; padding-top: 14px;">
+
+    <form id="addJobForm" method="POST" action="save_job.php">
+      <div class="workspace-layout" style="align-items: stretch;">
+
+        <!-- LEFT: JOB MASTER RECORD CARD -->
+        <div class="card" style="margin-bottom: 0; display: flex; flex-direction: column;">
+          <div class="card-header" style="background: linear-gradient(to right, #ffffff, #f8fafc); padding: 14px 20px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
+            <div style="display: flex; align-items: center; gap: 10px;">
+              <div style="background: var(--primary-light); color: var(--primary); width: 34px; height: 34px; border-radius: 8px; display: flex; align-items: center; justify-content: center;">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path></svg>
+              </div>
+              <div>
+                <div style="font-weight: 700; font-size: 16px; color: var(--navy); line-height: 1.2;">Add New Job</div>
+                <span style="font-size: 11.5px; color: var(--slate-600);">Register a new project assignment &amp; configure details</span>
+              </div>
+              <span class="badge badge-green" style="font-size: 11px; padding: 2px 8px;">Job Master Record</span>
+            </div>
+            <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+              <a href="view_jobs.html" class="btn btn-secondary btn-sm">View Jobs</a>
+              <a href="../PM/dashboard.html" class="btn btn-secondary btn-sm">&larr; Back to Dashboard</a>
+            </div>
+          </div>
+
+          <div class="card-body" style="padding: 20px; flex: 1;">
+            <div class="form-grid">
+
+              <!-- PM Name -->
+              <div class="col-6 form-group">
+                <label for="pm_name" class="form-label required">PM Name :</label>
+                <select name="pm_name" id="pm_name" class="form-control" required>
+                  <option value="">Select Project Manager</option>
+                  <option value="All">All PMs</option>
+                  <option value="Mukhtar" selected>Mukhtar</option>
+                  <option value="Tariq">Tariq Mahmood</option>
+                  <option value="Zahid">Zahid Hussain</option>
+                  <option value="Rashid">Rashid Minhas</option>
+                </select>
+              </div>
+
+              <!-- Job Number -->
+              <div class="col-6 form-group">
+                <label for="job_number" class="form-label required">Job Number :</label>
+                <input 
+                  type="text" 
+                  name="job_number" 
+                  id="job_number" 
+                  class="form-control" 
+                  placeholder="Enter job number (e.g. 5001)" 
+                  required
+                >
+                <span class="helper-hint">Unique project job identifier</span>
+              </div>
+
+              <!-- Job Description -->
+              <div class="col-12 form-group">
+                <label for="job_description" class="form-label required">Job Description :</label>
+                <textarea 
+                  name="job_description" 
+                  id="job_description" 
+                  class="form-control" 
+                  rows="3" 
+                  placeholder="Enter project description / scope of work" 
+                  required
+                  style="max-width: 100%;"
+                ></textarea>
+              </div>
+
+              <!-- Client / Ministry Organization -->
+              <div class="col-6 form-group">
+                <label for="client_name" class="form-label">Client / Ministry Name :</label>
+                <input 
+                  type="text" 
+                  name="client_name" 
+                  id="client_name" 
+                  class="form-control" 
+                  placeholder="Enter client / ministry name"
+                >
+              </div>
+
+              <!-- Project Location / City -->
+              <div class="col-6 form-group">
+                <label for="job_location" class="form-label">Project Location / City :</label>
+                <input 
+                  type="text" 
+                  name="job_location" 
+                  id="job_location" 
+                  class="form-control" 
+                  placeholder="Enter project location"
+                >
+              </div>
+
+              <!-- Project Sector -->
+              <div class="col-4 form-group">
+                <label for="sector" class="form-label">Sector / Category :</label>
+                <select name="sector" id="sector" class="form-control">
+                  <option value="Infrastructure" selected>Infrastructure</option>
+                  <option value="Building & Architecture">Building &amp; Architecture</option>
+                  <option value="Highway & Transport">Highway &amp; Transport</option>
+                  <option value="Water & Sanitation">Water &amp; Sanitation</option>
+                  <option value="Energy & Power">Energy &amp; Power</option>
+                </select>
+              </div>
+
+              <!-- Status -->
+              <div class="col-4 form-group">
+                <label for="status" class="form-label">Status :</label>
+                <select name="status" id="status" class="form-control">
+                  <option value="Active" selected>Active</option>
+                  <option value="Planning">Planning Phase</option>
+                  <option value="Under Review">Under Review</option>
+                  <option value="Completed">Completed</option>
+                </select>
+              </div>
+
+              <!-- Start Date -->
+              <div class="col-4 form-group">
+                <label for="start_date" class="form-label">Commencement Date :</label>
+                <input 
+                  type="date" 
+                  name="start_date" 
+                  id="start_date" 
+                  class="form-control"
+                >
+              </div>
+
+            </div>
+          </div>
+
+          <!-- Submit Bar -->
+          <div class="card-footer" style="padding: 14px 20px; background: #f8fafc; border-top: 1px solid var(--slate-200); display: flex; justify-content: flex-end; gap: 10px;">
+            <a href="view_jobs.html" class="btn btn-secondary">Cancel</a>
+            <button type="reset" class="btn btn-secondary">Reset</button>
+            <button type="submit" name="Submit" class="btn btn-primary" style="padding-left: 28px; padding-right: 28px;">
+              Save
+            </button>
+          </div>
+        </div>
+
+        <!-- RIGHT SIDEBAR: LIVE JOB SUMMARY -->
+        <aside class="workspace-sidebar" style="display: flex; flex-direction: column;">
+          <div class="card" style="margin-bottom: 0; border-top: 3px solid var(--primary); flex: 1; display: flex; flex-direction: column;">
+            <div class="card-header" style="background: var(--white); border-bottom: 1px solid var(--slate-200); padding: 12px 16px; display: flex; justify-content: space-between; align-items: center;">
+              <div class="card-title" style="display: flex; align-items: center; gap: 7px; font-size: 13px;">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color: var(--primary);"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline></svg>
+                Live Job Summary
+              </div>
+              <span class="badge badge-green" id="liveJobStatusBadge" style="font-size: 11px;">Active</span>
+            </div>
+
+            <div class="card-body" style="padding: 16px; flex: 1; display: flex; flex-direction: column; gap: 12px;">
+              <!-- Job Number Highlight -->
+              <div style="background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 8px; padding: 12px;">
+                <div style="font-size: 10.5px; text-transform: uppercase; font-weight: 700; color: #166534; letter-spacing: 0.4px;">Project Job Number</div>
+                <div id="liveJobNumber" style="font-size: 18px; font-weight: 800; color: var(--primary); margin-top: 2px;">Not specified</div>
+                <div style="display: flex; gap: 6px; margin-top: 8px; flex-wrap: wrap;">
+                  <span class="badge" id="liveJobSector" style="background: #ffffff; color: #334155; border: 1px solid #d1fae5; font-size: 10.5px;">Infrastructure</span>
+                </div>
+              </div>
+
+              <!-- Key Metadata Rows -->
+              <div style="font-size: 12.5px; display: flex; flex-direction: column; gap: 8px; border-bottom: 1px solid var(--slate-100); padding-bottom: 10px;">
+                <div style="display: flex; justify-content: space-between; gap: 8px;">
+                  <span style="color: var(--slate-600);">Project Manager:</span>
+                  <strong id="liveJobPm" style="color: var(--navy); text-align: right;">Mukhtar</strong>
+                </div>
+                <div style="display: flex; justify-content: space-between; gap: 8px;">
+                  <span style="color: var(--slate-600);">Client / Ministry:</span>
+                  <strong id="liveJobClient" style="color: var(--navy); text-align: right;">--</strong>
+                </div>
+                <div style="display: flex; justify-content: space-between; gap: 8px;">
+                  <span style="color: var(--slate-600);">Location / City:</span>
+                  <strong id="liveJobLocation" style="color: var(--navy); text-align: right;">--</strong>
+                </div>
+                <div style="display: flex; justify-content: space-between; gap: 8px;">
+                  <span style="color: var(--slate-600);">Commencement:</span>
+                  <strong id="liveJobDate" style="color: var(--navy); text-align: right;">--</strong>
+                </div>
+              </div>
+
+              <!-- Description Preview -->
+              <div>
+                <div style="font-size: 10.5px; text-transform: uppercase; font-weight: 700; color: var(--slate-600); margin-bottom: 4px;">Scope / Description Preview:</div>
+                <div id="liveJobDesc" style="font-size: 12px; color: var(--slate-600); line-height: 1.45; font-style: italic; background: var(--slate-50); border: 1px dashed var(--slate-200); padding: 10px; border-radius: 6px; min-height: 64px;">
+                  Enter job description to preview project scope...
+                </div>
+              </div>
+            </div>
+
+            <div class="card-footer" style="padding: 12px 16px; background: #f8fafc; border-top: 1px solid var(--slate-200); display: flex; justify-content: space-between; align-items: center; font-size: 11.5px; color: var(--slate-600);">
+              <span>Project Directory Ready</span>
+              <span style="font-weight: 600; color: var(--primary);">DCMS &bull; Jobs</span>
+            </div>
+          </div>
+        </aside>
+
+      </div>
+    </form>
+
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="app-footer" style="text-align: center;">
+    <div class="container">
+      &copy; 2026 National Engineering Services Pakistan (Pvt.) Limited. All rights reserved.
+    </div>
+  </footer>
+
+  <!-- Shared App JS -->
+  <script src="../assets/js/app.js?v=5.3"></script>
+  <script>
+    (function () {
+      var pmSel = document.getElementById('pm_name');
+      var jobNum = document.getElementById('job_number');
+      var jobDesc = document.getElementById('job_description');
+      var clientEl = document.getElementById('client_name');
+      var locEl = document.getElementById('job_location');
+      var sectorSel = document.getElementById('sector');
+      var statusSel = document.getElementById('status');
+      var dateEl = document.getElementById('start_date');
+
+      function updateLiveJobSummary() {
+        document.getElementById('liveJobNumber').textContent = (jobNum && jobNum.value.trim()) ? jobNum.value.trim() : 'Not specified';
+        document.getElementById('liveJobPm').textContent = (pmSel && pmSel.value) ? pmSel.options[pmSel.selectedIndex].textContent : '--';
+        document.getElementById('liveJobClient').textContent = (clientEl && clientEl.value.trim()) ? clientEl.value.trim() : '--';
+        document.getElementById('liveJobLocation').textContent = (locEl && locEl.value.trim()) ? locEl.value.trim() : '--';
+        document.getElementById('liveJobDate').textContent = (dateEl && dateEl.value) ? dateEl.value : '--';
+        document.getElementById('liveJobSector').textContent = (sectorSel && sectorSel.value) ? sectorSel.options[sectorSel.selectedIndex].textContent : '--';
+        document.getElementById('liveJobStatusBadge').textContent = (statusSel && statusSel.value) ? statusSel.options[statusSel.selectedIndex].textContent : 'Active';
+
+        var descBox = document.getElementById('liveJobDesc');
+        if (jobDesc && jobDesc.value.trim()) {
+          descBox.textContent = jobDesc.value.trim();
+          descBox.style.fontStyle = 'normal';
+          descBox.style.color = 'var(--navy)';
+        } else {
+          descBox.textContent = 'Enter job description to preview project scope...';
+          descBox.style.fontStyle = 'italic';
+          descBox.style.color = 'var(--slate-600)';
+        }
+      }
+
+      [pmSel, sectorSel, statusSel, dateEl].forEach(function (el) {
+        if (el) el.addEventListener('change', updateLiveJobSummary);
+      });
+      [jobNum, jobDesc, clientEl, locEl].forEach(function (el) {
+        if (el) el.addEventListener('input', updateLiveJobSummary);
+      });
+      var form = document.getElementById('addJobForm');
+      if (form) form.addEventListener('reset', function () { setTimeout(updateLiveJobSummary, 20); });
+      updateLiveJobSummary();
+    })();
+  </script>
+</body>
+</html>

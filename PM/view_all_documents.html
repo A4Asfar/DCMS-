@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Documents Added Today - Document Management System</title>
+  
+  <!-- Shared Modern Stylesheet -->
+  <link rel="stylesheet" href="../assets/css/main.css?v=7.1">
+</head>
+<body>
+  <!-- ==================== TOP BANNER (RESPONSIVE AUTO-ADJUST) ==================== -->
+  <div class="top-banner-bar">
+    <div class="dms-banner-inner">
+      <div class="dms-banner-brand">
+        <div>
+          <div class="dms-banner-title">Digital Correspondence Management System (DCMS)</div>
+          <div class="dms-banner-subtitle">Secure Correspondence</div>
+        </div>
+      </div>
+      <div class="dms-banner-tag" style="width: 164px; height: 84px; padding: 0; background: #ffffff; border: 2px solid #bbf7d0; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.2); overflow: hidden; display: flex; align-items: center; justify-content: center;">
+        <img src="../images/dcms_banner_icon.jpg" alt="DCMS Portal" style="width: 100%; height: 100%; object-fit: cover; display: block;">
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== TOP NAVIGATION BAR ==================== -->
+  <header class="app-header">
+    <div class="container navbar">
+      
+      <a href="dashboard.html" class="brand-wrapper" title="DCMS Dashboard">
+        <div class="brand-text">DASHBOARD</div>
+      </a>
+
+      <!-- Mobile Hamburger Button -->
+      <button class="hamburger" id="hamburgerBtn" aria-label="Toggle navigation">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+
+      <!-- Navigation Links (Streamlined Corporate Order) -->
+      <nav class="nav-menu" id="navMenu">
+                <a href="view_Dispatch_number.html" class="nav-link">ADD DISPATCH NO.</a>
+        <a href="view_dispatch_report.html" class="nav-link">DISPATCH REPORTS</a>
+        <a href="add_document.html" class="nav-link">ADD DOCUMENTS</a>
+        <a href="view_search.html" class="nav-link">SEARCH DOCUMENTS</a>
+        <a href="restore_documents.html" class="nav-link">RESTORE DOCUMENTS</a>
+
+        
+        <div class="user-profile">
+          <a href="profile.html" class="nav-link">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+              <circle cx="12" cy="7" r="4"></circle>
+            </svg>
+            <span>PROFILE</span>
+          </a>
+        </div>
+      </nav>
+
+    </div>
+  </header>
+
+  <!-- ==================== MAIN CONTENT AREA ==================== -->
+  <main class="container" style="flex: 1;">
+    
+    <!-- SEARCH & FILTER CARD (WITH INTEGRATED OUTGOING REPORT HEADER) -->
+    <div class="card" style="margin-bottom: 16px;">
+      <div class="card-header" style="background: linear-gradient(to right, #ffffff, #f8fafc); padding: 14px 20px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
+        <div style="display: flex; align-items: center; gap: 9px;">
+          <div style="background: var(--primary-light); color: var(--primary); width: 34px; height: 34px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 16px;">
+            📤
+          </div>
+          <div>
+            <div style="font-weight: 700; font-size: 16px; color: var(--navy); line-height: 1.2;">Outgoing Report</div>
+            <span style="font-size: 11.5px; color: var(--slate-600);">Dispatched letters &amp; outgoing correspondence archive</span>
+          </div>
+          <span class="badge" style="background: var(--primary-light); color: var(--primary); font-size: 11px; padding: 2px 8px; font-weight: 600;">Outgoing Only</span>
+        </div>
+        <div style="display: flex; gap: 8px; align-items: center;">
+          <a href="dashboard.html" class="btn btn-secondary btn-sm">&larr; Back to Dashboard</a>
+        </div>
+      </div>
+      <div class="card-body" style="padding: 12px 18px;">
+        <div style="display: flex; gap: 12px; align-items: center; flex-wrap: wrap;">
+          <div style="flex: 1; min-width: 220px;">
+            <input 
+              type="text" 
+              id="tableSearchInput" 
+              class="form-control" 
+              placeholder="Search records by reference, recipient, job or subject..."
+            >
+          </div>
+          <div style="display: flex; gap: 6px;">
+            <span class="badge badge-outgoing">Total Outgoing Records: 4</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- RESPONSIVE DOCUMENTS TABLE -->
+    <div class="card">
+      <div class="card-body" style="padding: 0;">
+        <div class="table-responsive">
+          <table class="custom-table" id="documentsTable">
+            <thead>
+              <tr>
+                <th style="width: 50px;">Sr.</th>
+                <th>Reference No.</th>
+                <th>Diary No.</th>
+                <th>Date</th>
+                <th>Job No.</th>
+                <th>Issued By</th>
+                <th>Issued To</th>
+                <th>Subject</th>
+                <th style="text-align: center; width: 110px;">Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              <!-- ========================================================
+                   Senior Developer: Loop through your SQL records in PHP
+                   Example: while($row = mysqli_fetch_assoc($result)) { ... }
+                   ======================================================== -->
+              <tr>
+                <td>1</td>
+                <td>
+                  <strong>NESPAK/INFRA/2026/01</strong>
+                  <span class="badge badge-outgoing" style="display: block; margin-top: 4px; width: fit-content;">Outgoing</span>
+                </td>
+                <td>D-401</td>
+                <td>2026-11-25</td>
+                <td><span class="badge" style="background:#f1f5f9; color:#334155;">1001</span></td>
+                <td>Project Manager (NESPAK)</td>
+                <td>Ministry of Works, Islamabad</td>
+                <td>Quarterly Project Progress Report - Section B</td>
+                <td style="text-align: center;">
+                  <div class="table-actions" style="justify-content: center;">
+                    <a href="view_document.html" class="action-btn" title="View Document">👁️</a>
+                    <a href="edit_document.html" class="action-btn" title="Edit Document">✏️</a>
+                    <a href="javascript:void(0)" onclick="if(confirm('Are you sure you want to delete this document?')) alert('Delete triggered');" class="action-btn" title="Delete Document" style="color: var(--danger);">🗑️</a>
+                  </div>
+                </td>
+              </tr>
+
+              <tr>
+                <td>2</td>
+                <td>
+                  <strong>NESPAK/HWY/2026/18</strong>
+                  <span class="badge badge-outgoing" style="display: block; margin-top: 4px; width: fit-content;">Outgoing</span>
+                </td>
+                <td>D-402</td>
+                <td>2026-11-25</td>
+                <td><span class="badge" style="background:#f1f5f9; color:#334155;">1002</span></td>
+                <td>Head of Highway Section</td>
+                <td>Chief Engineer, National Highway Authority</td>
+                <td>Contract Variation Notice &amp; Technical Addendum</td>
+                <td style="text-align: center;">
+                  <div class="table-actions" style="justify-content: center;">
+                    <a href="view_document.html" class="action-btn" title="View Document">👁️</a>
+                    <a href="edit_document.html" class="action-btn" title="Edit Document">✏️</a>
+                    <a href="javascript:void(0)" onclick="if(confirm('Are you sure you want to delete this document?')) alert('Delete triggered');" class="action-btn" title="Delete Document" style="color: var(--danger);">🗑️</a>
+                  </div>
+                </td>
+              </tr>
+
+              <tr>
+                <td>3</td>
+                <td>
+                  <strong>NESPAK/CONF/2026/09</strong>
+                  <div style="display: flex; gap: 4px; margin-top: 4px; flex-wrap: wrap;">
+                    <span class="badge badge-outgoing">Outgoing</span>
+                    <span class="badge badge-confidential">Confidential</span>
+                  </div>
+                </td>
+                <td>D-403</td>
+                <td>2026-11-25</td>
+                <td><span class="badge" style="background:#f1f5f9; color:#334155;">1003</span></td>
+                <td>General Manager (NESPAK)</td>
+                <td>Secretary, Ministry of Communications</td>
+                <td>Tender Evaluation &amp; Commercial Bid Summary for Package-3</td>
+                <td style="text-align: center;">
+                  <div class="table-actions" style="justify-content: center;">
+                    <a href="view_document.html" class="action-btn" title="View Document">👁️</a>
+                    <a href="edit_document.html" class="action-btn" title="Edit Document">✏️</a>
+                    <a href="javascript:void(0)" onclick="if(confirm('Are you sure you want to delete this document?')) alert('Delete triggered');" class="action-btn" title="Delete Document" style="color: var(--danger);">🗑️</a>
+                  </div>
+                </td>
+              </tr>
+
+              <tr>
+                <td>4</td>
+                <td>
+                  <strong>NESPAK/WATER/2026/44</strong>
+                  <span class="badge badge-outgoing" style="display: block; margin-top: 4px; width: fit-content;">Outgoing</span>
+                </td>
+                <td>D-404</td>
+                <td>2026-11-24</td>
+                <td><span class="badge" style="background:#f1f5f9; color:#334155;">1004</span></td>
+                <td>Project Director (Water Wing)</td>
+                <td>Chairman, WAPDA House, Lahore</td>
+                <td>Feasibility Report &amp; Spillway Hydraulic Design Verification</td>
+                <td style="text-align: center;">
+                  <div class="table-actions" style="justify-content: center;">
+                    <a href="view_document.html" class="action-btn" title="View Document">👁️</a>
+                    <a href="edit_document.html" class="action-btn" title="Edit Document">✏️</a>
+                    <a href="javascript:void(0)" onclick="if(confirm('Are you sure you want to delete this document?')) alert('Delete triggered');" class="action-btn" title="Delete Document" style="color: var(--danger);">🗑️</a>
+                  </div>
+                </td>
+              </tr>
+
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="app-footer" style="text-align: center;">
+    <div class="container">
+      &copy; 2026 National Engineering Services Pakistan (Pvt.) Limited. All rights reserved.
+    </div>
+  </footer>
+
+  <script src="../assets/js/app.js?v=5.3"></script>
+  <script>
+    // Attach row metadata (delivery=Outgoing, ref, diary, date, job, from, to, subject) to View/Edit links
+    document.querySelectorAll('#documentsTable tbody tr').forEach(function (row) {
+      const cells = row.querySelectorAll('td');
+      if (cells.length < 9) return;
+      const refEl = cells[1].querySelector('strong');
+      const q = new URLSearchParams({
+        delivery: 'Outgoing',
+        ref: refEl ? refEl.textContent.trim() : '',
+        diary: cells[2].textContent.trim(),
+        date: cells[3].textContent.trim(),
+        job: cells[4].textContent.trim(),
+        from: cells[5].textContent.trim(),
+        to: cells[6].textContent.trim(),
+        subject: cells[7].textContent.trim()
+      }).toString();
+      const viewLink = cells[8].querySelector('a[href*="view_document.html"]');
+      if (viewLink) viewLink.href = 'view_document.html?' + q;
+      const editLink = cells[8].querySelector('a[href*="edit_document.html"]');
+      if (editLink) editLink.href = 'edit_document.html?' + q;
+    });
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>User Profile & Security - Document Management System</title>
+  
+  <!-- Shared Modern Stylesheet with Cache-Busting -->
+  <link rel="stylesheet" href="../assets/css/main.css?v=7.1">
+  
+  <style>
+    .input-with-button {
+      position: relative;
+    }
+    .input-with-button input {
+      padding-right: 58px;
+    }
+    .toggle-pass-btn {
+      position: absolute;
+      right: 8px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: none;
+      border: none;
+      color: var(--primary);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      padding: 4px 6px;
+    }
+    .profile-avatar-circle {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #059669 0%, #047857 100%);
+      color: #ffffff;
+      font-size: 26px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 12px rgba(5, 150, 105, 0.25);
+      border: 3px solid #ecfdf5;
+      flex-shrink: 0;
+    }
+    .profile-spec-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--slate-100);
+      font-size: 13px;
+    }
+    .profile-spec-row:last-child {
+      border-bottom: none;
+    }
+    .profile-spec-label {
+      color: var(--slate-600);
+      font-weight: 500;
+    }
+    .profile-spec-value {
+      color: var(--navy);
+      font-weight: 700;
+      text-align: right;
+    }
+    @media (max-width: 860px) {
+      .profile-workspace-grid {
+        grid-template-columns: 1fr !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- ==================== TOP BANNER ==================== -->
+  <div class="top-banner-bar">
+    <div class="dms-banner-inner">
+      <div class="dms-banner-brand">
+        <div>
+          <div class="dms-banner-title">Digital Correspondence Management System (DCMS)</div>
+          <div class="dms-banner-subtitle">Secure Correspondence</div>
+        </div>
+      </div>
+      <div class="dms-banner-tag" style="width: 164px; height: 84px; padding: 0; background: #ffffff; border: 2px solid #bbf7d0; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.2); overflow: hidden; display: flex; align-items: center; justify-content: center;">
+        <img src="../images/dcms_banner_icon.jpg" alt="DCMS Portal" style="width: 100%; height: 100%; object-fit: cover; display: block;">
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== TOP NAVIGATION BAR ==================== -->
+  <header class="app-header">
+    <div class="container navbar">
+      
+      <a href="dashboard.html" class="brand-wrapper" title="DCMS Dashboard">
+        <div class="brand-text">DASHBOARD</div>
+      </a>
+
+      <!-- Mobile Hamburger Button -->
+      <button class="hamburger" id="hamburgerBtn" aria-label="Toggle navigation">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+
+      <!-- Navigation Links (Streamlined Corporate Order) -->
+      <nav class="nav-menu" id="navMenu">
+                <a href="view_Dispatch_number.html" class="nav-link">ADD DISPATCH NO.</a>
+        <a href="view_dispatch_report.html" class="nav-link">DISPATCH REPORTS</a>
+        <a href="add_document.html" class="nav-link">ADD DOCUMENTS</a>
+        <a href="view_search.html" class="nav-link">SEARCH DOCUMENTS</a>
+        <a href="restore_documents.html" class="nav-link">RESTORE DOCUMENTS</a>
+
+        
+        <div class="user-profile">
+          <a href="profile.html" class="nav-link active">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+              <circle cx="12" cy="7" r="4"></circle>
+            </svg>
+            <span>PROFILE</span>
+          </a>
+        </div>
+      </nav>
+
+    </div>
+  </header>
+
+  <!-- ==================== MAIN CONTENT AREA ==================== -->
+  <main class="container" style="flex: 1; padding-top: 16px;">
+
+    <!-- TOP EXECUTIVE PROFILE HERO CARD -->
+    <div class="card" style="margin-bottom: 18px; border-top: 4px solid var(--primary);">
+      <div class="card-body" style="padding: 18px 22px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; background: linear-gradient(120deg, #f0fdf4 0%, #ffffff 55%, #f8fafc 100%);">
+        <div style="display: flex; align-items: center; gap: 16px;">
+          <div class="profile-avatar-circle" style="width: 66px; height: 66px; font-size: 22px;">MA</div>
+          <div>
+            <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+              <h2 style="font-size: 20px; font-weight: 800; color: var(--navy); margin: 0;">Engr. Mukhtar Ahmad</h2>
+              <span class="badge badge-green"><span class="pulse-dot"></span> Active Official</span>
+            </div>
+            <div style="font-size: 13px; font-weight: 600; color: #059669; margin: 3px 0 8px 0;">Project Director &bull; Civil Engineering Division &bull; Islamabad Office</div>
+            <div style="display: flex; gap: 6px; flex-wrap: wrap;">
+              <span class="badge" style="background: #e0f2fe; color: #0369a1; font-weight: 600; font-size: 11px;">System Role: Project Manager</span>
+              <span class="badge badge-confidential" style="font-size: 11px;"><span class="pulse-dot-red"></span> Confidential &bull; Level 1</span>
+              <span class="badge" style="background: #f1f5f9; color: #334155; font-size: 11px; font-family: monospace;">EMP-40182</span>
+            </div>
+          </div>
+        </div>
+        <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+          <button type="button" id="editProfileToggleBtn" class="btn btn-primary btn-sm" onclick="toggleProfileEdit()">
+            ✏️ Edit Profile
+          </button>
+          <a href="dashboard.html" class="btn btn-secondary btn-sm">&larr; Back to Dashboard</a>
+          <a href="../login.html" class="logout-btn" style="padding: 6px 12px; font-size: 12.5px;">Logout</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2-COLUMN PROFILE & PASSWORD WORKSPACE -->
+    <div class="profile-workspace-grid" style="display: grid; grid-template-columns: 1.15fr 1fr; gap: 20px; margin-bottom: 20px;">
+      
+      <!-- ==================== LEFT CARD: EMPLOYEE PROFILE DOSSIER ==================== -->
+      <div class="card" style="margin-bottom: 0; display: flex; flex-direction: column;">
+        <div class="card-header" style="background: linear-gradient(to right, #ffffff, #f8fafc); padding: 13px 18px;">
+          <div class="card-title" style="display: flex; align-items: center; gap: 8px;">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color: var(--primary);">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+              <circle cx="12" cy="7" r="4"></circle>
+            </svg>
+            Official Profile Details
+          </div>
+          <span class="badge badge-green" style="font-size: 11px;">Verified Record</span>
+        </div>
+        <div class="card-body" style="flex: 1; padding: 18px;">
+          <div id="profileSaveToast" style="display: none; padding: 9px 12px; background: #ecfdf5; border: 1px solid #a7f3d0; color: #065f46; border-radius: 8px; font-size: 12.5px; font-weight: 600; margin-bottom: 14px;">
+            ✓ Profile contact details updated successfully.
+          </div>
+
+          <div class="form-grid" style="gap: 12px;">
+            <div class="col-6">
+              <div class="meta-item" style="padding: 10px 12px;">
+                <div class="meta-label">Employee ID</div>
+                <div class="meta-value" style="font-family: monospace; font-size: 13.5px;">EMP-40182</div>
+              </div>
+            </div>
+            <div class="col-6">
+              <div class="meta-item" style="padding: 10px 12px;">
+                <div class="meta-label">Login Username</div>
+                <div class="meta-value" style="font-family: monospace; font-size: 13.5px;">mukhtar.ahmad</div>
+              </div>
+            </div>
+            <div class="col-6">
+              <div class="meta-item" style="padding: 10px 12px;">
+                <div class="meta-label">Organization</div>
+                <div class="meta-value" style="font-size: 13.5px;">NESPAK (Pvt) Limited</div>
+              </div>
+            </div>
+            <div class="col-6">
+              <div class="meta-item" style="padding: 10px 12px;">
+                <div class="meta-label">Division / Department</div>
+                <div class="meta-value" style="font-size: 13.5px;">Civil Engineering Division</div>
+              </div>
+            </div>
+            <div class="col-6">
+              <div class="meta-item" style="padding: 10px 12px;">
+                <div class="meta-label">Official Email</div>
+                <div id="profEmailView" class="meta-value" style="font-size: 13px;">mukhtar.ahmad@nespak.com.pk</div>
+                <input type="email" id="profEmailInput" class="form-control" value="mukhtar.ahmad@nespak.com.pk" style="display: none; height: 34px; font-size: 12.5px; margin-top: 4px;">
+              </div>
+            </div>
+            <div class="col-6">
+              <div class="meta-item" style="padding: 10px 12px;">
+                <div class="meta-label">Regional Office</div>
+                <div id="profOfficeView" class="meta-value" style="font-size: 13.5px;">NESPAK Islamabad Office</div>
+                <input type="text" id="profOfficeInput" class="form-control" value="NESPAK Islamabad Office" style="display: none; height: 34px; font-size: 12.5px; margin-top: 4px;">
+              </div>
+            </div>
+            <div class="col-6">
+              <div class="meta-item" style="padding: 10px 12px;">
+                <div class="meta-label">Internal Extension</div>
+                <div id="profExtView" class="meta-value" style="font-size: 13.5px;">Ext. 2401</div>
+                <input type="text" id="profExtInput" class="form-control" value="Ext. 2401" style="display: none; height: 34px; font-size: 12.5px; margin-top: 4px;">
+              </div>
+            </div>
+            <div class="col-6">
+              <div class="meta-item" style="padding: 10px 12px;">
+                <div class="meta-label">Current Session IP</div>
+                <div class="meta-value" style="font-family: monospace; font-size: 13px; color: #059669;">192.168.10.24 (Authorized)</div>
+              </div>
+            </div>
+          </div>
+
+          <div id="profileEditActions" style="display: none; justify-content: flex-end; gap: 8px; margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--slate-200);">
+            <button type="button" class="btn btn-secondary btn-sm" onclick="toggleProfileEdit()">Cancel</button>
+            <button type="button" class="btn btn-primary btn-sm" onclick="saveProfileEdits()">Save</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ==================== RIGHT CARD: CHANGE PASSWORD FORM ==================== -->
+      <div class="card" style="margin-bottom: 0; border-top: 3px solid var(--primary);">
+        <div class="card-header">
+          <div class="card-title" style="display: flex; align-items: center; gap: 8px;">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color: var(--primary);">
+              <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+              <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+            </svg>
+            Change Account Password
+          </div>
+          <span class="badge" style="background: #fef3c7; color: #92400e;">Security Credentials</span>
+        </div>
+        <div class="card-body">
+          
+          <!-- Alert Message Container -->
+          <div id="passwordAlert" style="display: none; padding: 10px 14px; background: #fee2e2; border: 1px solid #fecaca; color: #991b1b; border-radius: var(--radius); margin-bottom: 16px; font-size: 13px;"></div>
+
+          <!-- ========================================================
+               CHANGE PASSWORD FORM
+               Senior Developer: Preserved all form field names & IDs
+               ======================================================== -->
+          <form id="changePasswordForm" name="myform" method="POST" action="update_password.php" onsubmit="return validatePasswordForm()">
+
+            <!-- Old Password -->
+            <div class="form-group" style="margin-bottom: 14px;">
+              <label for="oldpassword" class="form-label required" style="font-size: 12.5px;">Current Password:</label>
+              <div class="input-with-button">
+                <input 
+                  type="password" 
+                  name="oldpassword" 
+                  id="oldpassword" 
+                  class="form-control" 
+                  placeholder="Enter current password" 
+                  required
+                >
+                <button type="button" class="toggle-pass-btn toggle-password" data-target="oldpassword">Show</button>
+              </div>
+            </div>
+
+            <!-- New Password -->
+            <div class="form-group" style="margin-bottom: 14px;">
+              <label for="newpassword" class="form-label required" style="font-size: 12.5px;">New Password:</label>
+              <div class="input-with-button">
+                <input 
+                  type="password" 
+                  name="newpassword" 
+                  id="newpassword" 
+                  class="form-control" 
+                  placeholder="Enter new password (min. 6 characters)" 
+                  minlength="6" 
+                  required
+                >
+                <button type="button" class="toggle-pass-btn toggle-password" data-target="newpassword">Show</button>
+              </div>
+              <span style="font-size: 11.5px; color: var(--slate-600); margin-top: 3px;">Must contain at least 6 characters with mixed characters.</span>
+            </div>
+
+            <!-- Confirm Password -->
+            <div class="form-group" style="margin-bottom: 18px;">
+              <label for="confirmpassword" class="form-label required" style="font-size: 12.5px;">Confirm New Password:</label>
+              <div class="input-with-button">
+                <input 
+                  type="password" 
+                  name="confirmpassword" 
+                  id="confirmpassword" 
+                  class="form-control" 
+                  placeholder="Confirm new password" 
+                  minlength="6" 
+                  required
+                >
+                <button type="button" class="toggle-pass-btn toggle-password" data-target="confirmpassword">Show</button>
+              </div>
+            </div>
+
+            <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 10px 14px; margin-bottom: 18px; font-size: 12px; color: var(--slate-600); line-height: 1.5;">
+              <strong style="color: var(--navy);">NESPAK IT Security Policy:</strong> Keep your password confidential. Passwords must not be reused across multiple portals.
+            </div>
+
+            <div style="display: flex; justify-content: flex-end; gap: 8px;">
+              <a href="dashboard.html" class="btn btn-secondary btn-sm">Cancel</a>
+              <button type="submit" class="btn btn-primary btn-sm">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path>
+                  <polyline points="17 21 17 13 7 13 7 21"></polyline>
+                  <polyline points="7 3 7 8 15 8"></polyline>
+                </svg>
+                Save
+              </button>
+            </div>
+
+          </form>
+
+        </div>
+      </div>
+
+    </div>
+
+    <!-- ==================== SECURITY & ACCESS AUDIT CARD ==================== -->
+    <div class="card" style="margin-bottom: 24px;">
+      <div class="card-header">
+        <div class="card-title" style="display: flex; align-items: center; gap: 8px;">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color: var(--primary);">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+          </svg>
+          Recent Account Security &amp; Activity Log
+        </div>
+        <span class="badge badge-green">3 Recent Events</span>
+      </div>
+      <div class="card-body" style="padding: 0;">
+        <div class="table-responsive" style="border: none; border-radius: 0;">
+          <table class="custom-table table-mint-zebra">
+            <thead>
+              <tr>
+                <th style="width: 45px;">Sr.</th>
+                <th>Activity Event</th>
+                <th>System Terminal / IP</th>
+                <th>Date &amp; Time</th>
+                <th>Security Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>1</td>
+                <td><strong>Interactive Session Login</strong> &bull; Authenticated via credentials</td>
+                <td style="font-family: monospace; font-size: 12px;">192.168.10.24 (Islamabad Station)</td>
+                <td>2026-11-26 09:30 AM</td>
+                <td><span class="badge badge-green">&#10003; Successful</span></td>
+              </tr>
+              <tr>
+                <td>2</td>
+                <td><strong>Generated Dispatch No.</strong> &bull; DCMS-2026-DISP-0842 Issued</td>
+                <td style="font-family: monospace; font-size: 12px;">192.168.10.24 (Islamabad Station)</td>
+                <td>2026-11-25 12:38 PM</td>
+                <td><span class="badge badge-incoming">Authorized Action</span></td>
+              </tr>
+              <tr>
+                <td>3</td>
+                <td><strong>Document Registration</strong> &bull; NESPAK/INFRA/2026/01 Archived</td>
+                <td style="font-family: monospace; font-size: 12px;">192.168.10.24 (Islamabad Station)</td>
+                <td>2026-11-25 09:30 AM</td>
+                <td><span class="badge badge-incoming">Authorized Action</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="app-footer" style="text-align: center;">
+    <div class="container">
+      &copy; 2026 National Engineering Services Pakistan (Pvt.) Limited. All rights reserved.
+    </div>
+  </footer>
+
+  <script src="../assets/js/app.js?v=5.3"></script>
+
+  <script>
+    function toggleProfileEdit() {
+      var isEditing = document.getElementById('profileEditActions').style.display === 'flex';
+      var fields = ['Email', 'Office', 'Ext'];
+      fields.forEach(function (f) {
+        document.getElementById('prof' + f + 'View').style.display = isEditing ? '' : 'none';
+        document.getElementById('prof' + f + 'Input').style.display = isEditing ? 'none' : 'block';
+      });
+      document.getElementById('profileEditActions').style.display = isEditing ? 'none' : 'flex';
+      document.getElementById('editProfileToggleBtn').textContent = isEditing ? '✏️ Edit Profile' : '✕ Close Edit';
+    }
+
+    function saveProfileEdits() {
+      ['Email', 'Office', 'Ext'].forEach(function (f) {
+        var val = document.getElementById('prof' + f + 'Input').value.trim();
+        if (val) document.getElementById('prof' + f + 'View').textContent = val;
+      });
+      toggleProfileEdit();
+      var toast = document.getElementById('profileSaveToast');
+      if (toast) {
+        toast.style.display = 'block';
+        setTimeout(function () { toast.style.display = 'none'; }, 3500);
+      }
+    }
+
+    function validatePasswordForm() {
+      var oldP = document.getElementById("oldpassword").value.trim();
+      var newP = document.getElementById("newpassword").value.trim();
+      var confP = document.getElementById("confirmpassword").value.trim();
+      var alertBox = document.getElementById("passwordAlert");
+
+      if (oldP === "" || newP === "" || confP === "") {
+        alertBox.style.display = "block";
+        alertBox.innerText = "All fields are required.";
+        return false;
+      }
+
+      if (newP.length < 6) {
+        alertBox.style.display = "block";
+        alertBox.innerText = "New password must be at least 6 characters long.";
+        return false;
+      }
+
+      if (newP !== confP) {
+        alertBox.style.display = "block";
+        alertBox.innerText = "New password and Confirm password do not match.";
+        return false;
+      }
+
+      alertBox.style.display = "none";
+      return true; // allows form submission to PHP
+    }
+  </script>
+
+</body>
+</html>

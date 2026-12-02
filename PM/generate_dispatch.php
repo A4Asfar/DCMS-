@@ -1,0 +1,144 @@
+<?php
+/**
+ * GENERATE & ISSUE OFFICIAL DISPATCH NUMBER
+ * Handles document archival, dispatch counter auto-increment, and file uploads.
+ */
+
+date_default_timezone_set('Asia/Karachi');
+
+$dataFile = __DIR__ . '/../data/dispatches.json';
+$uploadDir = __DIR__ . '/../uploads/';
+
+if (!is_dir($uploadDir)) {
+    mkdir($uploadDir, 0777, true);
+}
+
+// Load existing dispatches
+$dispatches = [];
+if (file_exists($dataFile)) {
+    $raw = file_get_contents($dataFile);
+    $dispatches = json_decode($raw, true) ?: [];
+}
+
+// Find highest existing dispatch counter
+$year = date('Y');
+$maxSeq = 842; // Base sequence
+
+foreach ($dispatches as $d) {
+    if (isset($d['dispatch_no']) && preg_match('/D(?:C)?MS-\d{4}-DISP-(\d+)/', $d['dispatch_no'], $matches)) {
+        $num = intval($matches[1]);
+        if ($num > $maxSeq) {
+            $maxSeq = $num;
+        }
+    }
+}
+
+// Next official dispatch sequence
+$nextSeq = $maxSeq + 1;
+$dispatchNumber = sprintf("DCMS-%s-DISP-%04d", $year, $nextSeq);
+
+// Process Form Input
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    $ref_no = trim($_POST['ref_no'] ?? '');
+    $job_no = trim($_POST['job_no'] ?? '');
+    $type = trim($_POST['type'] ?? 'Letter');
+    $sharedGM = trim($_POST['SharedGM'] ?? '1');
+    $confidential = !empty($_POST['confidential']) ? 'confidential' : 'standard';
+    $subject = trim($_POST['subject'] ?? '');
+    $sub_subject = trim($_POST['sub_subject'] ?? '');
+
+    // Collect all recipients
+    $recipients = [];
+    $primaryDocTo = '';
+    $primaryPlaceTo = '';
+
+    for ($i = 1; $i <= 50; $i++) {
+        if (!empty($_POST["doc_to$i"])) {
+            $to = trim($_POST["doc_to$i"]);
+            $place = trim($_POST["to_place$i"] ?? 'Islamabad');
+            $recipients[] = [
+                'doc_to' => $to,
+                'to_place' => $place
+            ];
+            if ($primaryDocTo === '') {
+                $primaryDocTo = $to;
+                $primaryPlaceTo = $place;
+            }
+        }
+    }
+
+    if ($primaryDocTo === '') {
+        $primaryDocTo = trim($_POST['doc_to'] ?? 'Unspecified Recipient');
+        $primaryPlaceTo = trim($_POST['to_place'] ?? 'Islamabad');
+    }
+
+    // Process file uploads
+    $savedFiles = [];
+    if (!empty($_FILES['file']['name'][0])) {
+        foreach ($_FILES['file']['tmp_name'] as $idx => $tmpName) {
+            if (!empty($tmpName) && is_uploaded_file($tmpName)) {
+                $origName = basename($_FILES['file']['name'][$idx]);
+                $safeName = time() . '_' . rand(100, 999) . '_' . preg_replace('/[^a-zA-Z0-9_\.-]/', '_', $origName);
+                if (move_uploaded_file($tmpName, $uploadDir . $safeName)) {
+                    $savedFiles[] = [
+                        'type' => 'image',
+                        'name' => $origName,
+                        'file' => $safeName
+                    ];
+                }
+            }
+        }
+    }
+
+    if (!empty($_FILES['file_pdf']['name'][0])) {
+        foreach ($_FILES['file_pdf']['tmp_name'] as $idx => $tmpName) {
+            if (!empty($tmpName) && is_uploaded_file($tmpName)) {
+                $origName = basename($_FILES['file_pdf']['name'][$idx]);
+                $safeName = time() . '_pdf_' . rand(100, 999) . '_' . preg_replace('/[^a-zA-Z0-9_\.-]/', '_', $origName);
+                if (move_uploaded_file($tmpName, $uploadDir . $safeName)) {
+                    $savedFiles[] = [
+                        'type' => 'pdf',
+                        'name' => $origName,
+                        'file' => $safeName
+                    ];
+                }
+            }
+        }
+    }
+
+    $newEntry = [
+        'id' => 'disp_' . time() . '_' . rand(100, 999),
+        'dispatch_no' => $dispatchNumber,
+        'ref_no' => $ref_no ?: 'NESPAK/' . $job_no . '/DISP-' . $nextSeq,
+        'job_no' => $job_no,
+        'type' => $type,
+        'delivery' => 'Outgoing',
+        'from_place' => 'Islamabad',
+        'doc_to' => $primaryDocTo,
+        'to_place' => $primaryPlaceTo,
+        'recipients' => $recipients,
+        'subject' => $subject,
+        'sub_subject' => $sub_subject,
+        'confidential' => $confidential,
+        'shared_gm' => $sharedGM,
+        'date' => date('Y-m-d'),
+        'issued_by' => 'Engr. Mukhtar Ahmad',
+        'created_at' => date('Y-m-d H:i:s'),
+        'files' => $savedFiles
+    ];
+
+    // Prepend new entry
+    array_unshift($dispatches, $newEntry);
+    file_put_contents($dataFile, json_encode($dispatches, JSON_PRETTY_PRINT));
+
+    // Redirect with issued details
+    $redirectUrl = 'view_Dispatch_number.html?issued=' . urlencode($dispatchNumber) 
+                 . '&ref=' . urlencode($newEntry['ref_no'])
+                 . '&status=success';
+    header("Location: $redirectUrl");
+    exit;
+}
+
+// Fallback redirect
+header("Location: view_Dispatch_number.html");
+exit;

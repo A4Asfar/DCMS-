@@ -1,0 +1,806 @@
+/**
+ * DOCUMENT MANAGEMENT SYSTEM (DMS) - CORE JAVASCRIPT
+ * Designed to be simple, organized, and easy for any developer to understand.
+ * Handles client-side interactivity, dynamic fields, and previews.
+ */
+
+document.addEventListener('DOMContentLoaded', function () {
+  // 0. UPGRADE ALL STANDARD FORM DROPDOWNS TO CUSTOM CORPORATE SELECTS
+  (function initCustomSelects() {
+    var selects = document.querySelectorAll('select.form-control');
+    selects.forEach(function (sel) {
+      if (sel.id === 'recentRowsSelect' || sel.id === 'entriesSelect' || sel.dataset.customized === '1') return;
+      sel.dataset.customized = '1';
+
+      // Clean leading/trailing dashes from empty placeholder options
+      Array.prototype.forEach.call(sel.options, function (opt) {
+        if (opt.value === '') {
+          var cleaned = opt.textContent.replace(/^[\s\-–—]+|[\s\-–—]+$/g, '').trim();
+          if (cleaned) opt.textContent = cleaned;
+        }
+      });
+
+      var wrap = document.createElement('div');
+      wrap.className = 'dcms-select-wrap';
+      if (sel.closest('.form-grid .col-12')) {
+        wrap.style.maxWidth = '440px';
+      }
+
+      sel.parentNode.insertBefore(wrap, sel);
+      wrap.appendChild(sel);
+      sel.classList.add('dcms-select-native');
+
+      var trigger = document.createElement('button');
+      trigger.type = 'button';
+      trigger.className = 'dcms-select-trigger';
+
+      var labelSpan = document.createElement('span');
+      labelSpan.style.cssText = 'overflow:hidden; text-overflow:ellipsis; white-space:nowrap;';
+      trigger.appendChild(labelSpan);
+
+      var arrowSpan = document.createElement('span');
+      arrowSpan.className = 'dcms-select-arrow';
+      arrowSpan.innerHTML = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>';
+      trigger.appendChild(arrowSpan);
+      wrap.appendChild(trigger);
+
+      var menu = document.createElement('div');
+      menu.className = 'dcms-select-menu';
+
+      var searchInput = null;
+      if (sel.options.length > 6) {
+        var searchBox = document.createElement('div');
+        searchBox.className = 'dcms-select-search';
+        searchInput = document.createElement('input');
+        searchInput.type = 'text';
+        searchInput.placeholder = 'Type to filter...';
+        searchBox.appendChild(searchInput);
+        menu.appendChild(searchBox);
+      }
+
+      var list = document.createElement('div');
+      list.className = 'dcms-select-list';
+      menu.appendChild(list);
+      wrap.appendChild(menu);
+
+      function syncDisplay() {
+        var selectedOpt = sel.options[sel.selectedIndex] || sel.options[0];
+        var txt = selectedOpt ? selectedOpt.textContent : 'Select...';
+        labelSpan.textContent = txt;
+        if (!selectedOpt || selectedOpt.value === '') {
+          trigger.classList.add('is-placeholder');
+        } else {
+          trigger.classList.remove('is-placeholder');
+        }
+
+        var items = list.querySelectorAll('.dcms-select-item');
+        items.forEach(function (item) {
+          if (item.dataset.value === sel.value) {
+            item.classList.add('is-selected');
+          } else {
+            item.classList.remove('is-selected');
+          }
+        });
+      }
+
+      function buildOptions(filterText) {
+        var q = (filterText || '').toLowerCase().trim();
+        list.innerHTML = '';
+        Array.prototype.forEach.call(sel.options, function (opt) {
+          if (q && opt.value !== '' && opt.textContent.toLowerCase().indexOf(q) === -1) return;
+          var item = document.createElement('div');
+          item.className = 'dcms-select-item' + (opt.value === '' ? ' is-placeholder-opt' : '') + (opt.value === sel.value ? ' is-selected' : '');
+          item.dataset.value = opt.value;
+
+          var txtSpan = document.createElement('span');
+          txtSpan.textContent = opt.textContent;
+          item.appendChild(txtSpan);
+
+          if (opt.value === sel.value && opt.value !== '') {
+            var chk = document.createElement('span');
+            chk.innerHTML = '&#10003;';
+            item.appendChild(chk);
+          }
+
+          item.addEventListener('click', function (e) {
+            e.stopPropagation();
+            sel.value = opt.value;
+            wrap.classList.remove('is-open');
+            sel.dispatchEvent(new Event('change', { bubbles: true }));
+            syncDisplay();
+            buildOptions('');
+            if (searchInput) searchInput.value = '';
+          });
+
+          list.appendChild(item);
+        });
+      }
+
+      trigger.addEventListener('click', function (e) {
+        e.stopPropagation();
+        var wasOpen = wrap.classList.contains('is-open');
+        document.querySelectorAll('.dcms-select-wrap.is-open').forEach(function (w) {
+          w.classList.remove('is-open');
+        });
+        if (!wasOpen) {
+          wrap.classList.add('is-open');
+          if (searchInput) {
+            searchInput.value = '';
+            buildOptions('');
+            setTimeout(function () { searchInput.focus(); }, 20);
+          }
+        }
+      });
+
+      if (searchInput) {
+        searchInput.addEventListener('click', function (e) { e.stopPropagation(); });
+        searchInput.addEventListener('input', function () {
+          buildOptions(searchInput.value);
+        });
+      }
+
+      sel.addEventListener('change', function () {
+        syncDisplay();
+        buildOptions(searchInput ? searchInput.value : '');
+      });
+
+      if (sel.form) {
+        sel.form.addEventListener('reset', function () {
+          setTimeout(function () {
+            syncDisplay();
+            buildOptions('');
+          }, 10);
+        });
+      }
+
+      buildOptions('');
+      syncDisplay();
+    });
+
+    document.addEventListener('click', function () {
+      document.querySelectorAll('.dcms-select-wrap.is-open').forEach(function (w) {
+        w.classList.remove('is-open');
+      });
+    });
+  })();
+
+  // 1. MOBILE NAVIGATION TOGGLE
+  const hamburgerBtn = document.getElementById('hamburgerBtn');
+  const navMenu = document.getElementById('navMenu');
+
+  if (hamburgerBtn && navMenu) {
+    hamburgerBtn.addEventListener('click', function () {
+      navMenu.classList.toggle('open');
+    });
+  }
+
+  // 2. LIVE IMAGE UPLOAD PREVIEW
+  const fileInput = document.getElementById('file');
+  const previewContainer = document.getElementById('imagePreviewContainer');
+
+  if (fileInput && previewContainer) {
+    fileInput.addEventListener('change', function () {
+      previewContainer.innerHTML = ''; // clear old previews
+      const files = this.files;
+
+      if (files && files.length > 0) {
+        previewContainer.style.display = 'grid';
+
+        Array.from(files).forEach((file, index) => {
+          if (file.type.startsWith('image/')) {
+            const reader = new FileReader();
+            reader.onload = function (e) {
+              const card = document.createElement('div');
+              card.className = 'preview-card';
+              card.innerHTML = `<img src="${e.target.result}" alt="Preview ${index + 1}" title="${file.name}">`;
+              previewContainer.appendChild(card);
+            };
+            reader.readAsDataURL(file);
+          }
+        });
+      } else {
+        previewContainer.style.display = 'none';
+      }
+    });
+  }
+
+  // 3. DYNAMIC RECIPIENT ROWS (DISPATCH PAGE)
+  const addRecipientBtn = document.getElementById('addRecipientBtn');
+  const removeRecipientBtn = document.getElementById('removeRecipientBtn');
+  const recipientGroup = document.getElementById('recipientGroup');
+  let recipientCount = 1;
+
+  function syncRecipientLabels() {
+    if (!recipientGroup) return;
+    const rows = recipientGroup.querySelectorAll('.recipient-row');
+    const total = rows.length;
+
+    rows.forEach((row, idx) => {
+      const num = idx + 1;
+      const docLabel = row.querySelector('.col-6:first-child .form-label');
+      const placeLabel = row.querySelector('.col-6:last-child .form-label');
+      const docInput = row.querySelector('.col-6:first-child input');
+      const placeSelect = row.querySelector('.col-6:last-child select');
+
+      if (total === 1) {
+        if (docLabel) docLabel.textContent = 'Document To:';
+        if (placeLabel) placeLabel.textContent = 'Place To (City):';
+      } else {
+        if (docLabel) docLabel.textContent = `Document To #${num}:`;
+        if (placeLabel) placeLabel.textContent = `Place To #${num}:`;
+      }
+
+      if (docInput) {
+        docInput.name = `doc_to${num}`;
+        docInput.id = `doc_to${num}`;
+      }
+      if (placeSelect) {
+        placeSelect.name = `to_place${num}`;
+        placeSelect.id = `to_place${num}`;
+      }
+      row.id = `recipientRow_${num}`;
+    });
+    recipientCount = total;
+  }
+
+  if (addRecipientBtn && recipientGroup) {
+    addRecipientBtn.addEventListener('click', function () {
+      recipientCount++;
+      const row = document.createElement('div');
+      row.className = 'form-grid recipient-row';
+      row.id = `recipientRow_${recipientCount}`;
+      row.style.marginTop = '12px';
+      row.innerHTML = `
+        <div class="col-6 form-group">
+          <label class="form-label required">Document To #${recipientCount}:</label>
+          <input name="doc_to${recipientCount}" id="doc_to${recipientCount}" type="text" class="form-control" placeholder="Recipient Name / Department" required>
+        </div>
+        <div class="col-6 form-group">
+          <label class="form-label required">Place To #${recipientCount}:</label>
+          <select name="to_place${recipientCount}" id="to_place${recipientCount}" class="form-control" required>
+            <option value="">-- Select City --</option>
+            <option value="Islamabad">Islamabad</option>
+            <option value="Lahore">Lahore</option>
+            <option value="Karachi">Karachi</option>
+            <option value="Peshawar">Peshawar</option>
+            <option value="Quetta">Quetta</option>
+          </select>
+        </div>
+      `;
+      recipientGroup.appendChild(row);
+      syncRecipientLabels();
+    });
+  }
+
+  if (removeRecipientBtn && recipientGroup) {
+    removeRecipientBtn.addEventListener('click', function () {
+      const rows = recipientGroup.querySelectorAll('.recipient-row');
+      if (rows.length > 1) {
+        rows[rows.length - 1].remove();
+        syncRecipientLabels();
+      } else {
+        alert('At least one recipient is required.');
+      }
+    });
+  }
+
+  // Initialize recipient row labels on page load
+  if (recipientGroup) {
+    syncRecipientLabels();
+  }
+
+  // 4. GM/HEAD CONSULTATION GATE (YES REQUIRED TO ISSUE DISPATCH #)
+  const sharedGMSelect = document.getElementById('SharedGM');
+  const gmModal = document.getElementById('gmConsultationModal');
+  const gmModalClose = document.getElementById('closeGmModalBtn');
+  const dispatchForm = document.getElementById('dispatchForm');
+  const dispatchSubmitBtn = document.getElementById('dispatchSubmitBtn');
+  const gmGateWarning = document.getElementById('gmGateWarning');
+
+  function syncDispatchGate() {
+    if (!sharedGMSelect) return;
+    const isApproved = sharedGMSelect.value === '1';
+
+    if (dispatchSubmitBtn) {
+      dispatchSubmitBtn.disabled = !isApproved;
+      dispatchSubmitBtn.style.opacity = isApproved ? '1' : '0.55';
+      dispatchSubmitBtn.style.cursor = isApproved ? 'pointer' : 'not-allowed';
+    }
+    if (gmGateWarning) {
+      gmGateWarning.style.display = isApproved ? 'none' : 'flex';
+    }
+  }
+
+  if (sharedGMSelect) {
+    syncDispatchGate();
+    sharedGMSelect.addEventListener('change', function () {
+      syncDispatchGate();
+      if (this.value === '0' && gmModal) {
+        gmModal.classList.add('active');
+      }
+    });
+  }
+
+  // AUTO-POPUP GM POLICY MODAL ON DISPATCH SCREEN OPEN (skip right after Save redirect ?issued=...)
+  if (gmModal && !window.location.search.includes('issued=') && (window.location.pathname.includes('Dispatch') || document.getElementById('dispatchForm'))) {
+    setTimeout(function () {
+      gmModal.classList.add('active');
+    }, 250);
+  }
+
+  if (dispatchForm && sharedGMSelect) {
+    dispatchForm.addEventListener('submit', function (e) {
+      if (sharedGMSelect.value !== '1') {
+        e.preventDefault();
+        if (gmModal) gmModal.classList.add('active');
+        sharedGMSelect.focus();
+      }
+    });
+  }
+
+  if (gmModalClose && gmModal) {
+    gmModalClose.addEventListener('click', function () {
+      gmModal.classList.remove('active');
+    });
+  }
+
+  // Close modal when clicking outside modal-card
+  if (gmModal) {
+    gmModal.addEventListener('click', function (e) {
+      if (e.target === gmModal) {
+        gmModal.classList.remove('active');
+      }
+    });
+  }
+
+  // 5. PASSWORD VISIBILITY TOGGLE HELPER
+  const togglePassBtns = document.querySelectorAll('.toggle-password');
+  togglePassBtns.forEach(btn => {
+    btn.addEventListener('click', function () {
+      const targetId = this.getAttribute('data-target');
+      const input = document.getElementById(targetId);
+      if (input) {
+        if (input.type === 'password') {
+          input.type = 'text';
+          this.textContent = 'Hide';
+        } else {
+          input.type = 'password';
+          this.textContent = 'Show';
+        }
+      }
+    });
+  });
+
+  // 6. SIMPLE CLIENT-SIDE SEARCH FILTER FOR TABLES
+  const tableSearchInput = document.getElementById('tableSearchInput');
+  if (tableSearchInput) {
+    tableSearchInput.addEventListener('keyup', function () {
+      const query = this.value.toLowerCase();
+      const rows = document.querySelectorAll('.custom-table tbody tr');
+      rows.forEach(row => {
+        const text = row.textContent.toLowerCase();
+        row.style.display = text.includes(query) ? '' : 'none';
+      });
+    });
+  }
+
+  // 7. LIVE DOCUMENT PREVIEW SLIP (ADD_DOCUMENT.HTML)
+  const docForm = document.getElementById('documentForm');
+  const liveRef = document.getElementById('livePreviewRef');
+  if (docForm && liveRef) {
+    const refInput = document.getElementById('ref_no');
+    const jobInput = document.getElementById('job_no');
+    const deliveryInput = document.getElementById('Delivery');
+    const typeInput = document.getElementById('type');
+    const confInput = document.getElementById('confidential');
+    const senderInput = document.getElementById('doc_from');
+    const fromPlaceInput = document.getElementById('from_place');
+    const recipientInput = document.getElementById('doc_to');
+    const toPlaceInput = document.getElementById('to_place');
+    const yearInput = document.getElementById('year');
+    const monthInput = document.getElementById('month');
+    const dayInput = document.getElementById('day');
+    const diaryInput = document.getElementById('File_No');
+    const subjectInput = document.getElementById('subject');
+    const fileScanInput = document.getElementById('file');
+    const filePdfInput = document.getElementById('file_pdf');
+
+    const previewJob = document.getElementById('livePreviewJob');
+    const previewDir = document.getElementById('livePreviewDirection');
+    const previewType = document.getElementById('livePreviewType');
+    const previewConf = document.getElementById('livePreviewConf');
+    const previewSender = document.getElementById('livePreviewSender');
+    const previewRecipient = document.getElementById('livePreviewRecipient');
+    const previewDate = document.getElementById('livePreviewDate');
+    const previewDiary = document.getElementById('livePreviewDiary');
+    const previewSub = document.getElementById('livePreviewSubject');
+    const previewAttach = document.getElementById('livePreviewAttach');
+    const badgeStatus = document.getElementById('liveBadgeStatus');
+
+    function updateLiveSummary() {
+      // 1. Reference
+      const r = refInput ? refInput.value.trim() : '';
+      liveRef.textContent = r || 'Not specified yet';
+      liveRef.style.color = r ? 'var(--primary)' : 'var(--navy)';
+
+      // 2. Job Number
+      const j = jobInput ? jobInput.value : '';
+      if (previewJob) {
+        previewJob.textContent = j ? `Job: ${j}` : 'Job: --';
+        previewJob.style.background = j ? 'var(--primary-light)' : '#e2e8f0';
+        previewJob.style.color = j ? 'var(--primary)' : '#334155';
+      }
+
+      // 3. Delivery Direction
+      const d = deliveryInput ? deliveryInput.value : '';
+      if (previewDir) {
+        previewDir.textContent = d ? d : 'Delivery: --';
+        previewDir.style.background = (d === 'Incoming') ? '#e0f2fe' : (d === 'Outgoing' ? '#fef3c7' : '#f1f5f9');
+        previewDir.style.color = (d === 'Incoming') ? '#0369a1' : (d === 'Outgoing' ? '#b45309' : '#475569');
+      }
+
+      // 4. Type
+      const t = typeInput ? typeInput.value : '';
+      if (previewType) {
+        previewType.textContent = t ? t : 'Type: --';
+      }
+
+      // 5. Confidential
+      const c = confInput ? confInput.value : '0';
+      if (previewConf) {
+        previewConf.style.display = (c === '1') ? 'inline-block' : 'none';
+      }
+
+      // 6. Sender
+      const s = senderInput ? senderInput.value.trim() : '';
+      const sp = fromPlaceInput ? fromPlaceInput.value : '';
+      if (previewSender) {
+        previewSender.textContent = s ? (sp && sp !== 'All' ? `${s} (${sp})` : s) : '--';
+      }
+
+      // 7. Recipient
+      const rec = recipientInput ? recipientInput.value.trim() : '';
+      const rp = toPlaceInput ? toPlaceInput.value : '';
+      if (previewRecipient) {
+        previewRecipient.textContent = rec ? (rp && rp !== 'All' ? `${rec} (${rp})` : rec) : '--';
+      }
+
+      // 8. Date
+      const yr = yearInput ? yearInput.value.trim() : '';
+      const mo = monthInput ? monthInput.value.trim() : '';
+      const dy = dayInput ? dayInput.value.trim() : '';
+      if (previewDate) {
+        previewDate.textContent = (yr && mo && dy) ? `${yr}-${mo}-${dy}` : '2026-11-25';
+      }
+
+      // 9. Diary Number
+      const df = diaryInput ? diaryInput.value.trim() : '';
+      if (previewDiary) {
+        previewDiary.textContent = df || '--';
+      }
+
+      // 10. Subject
+      const sub = subjectInput ? subjectInput.value.trim() : '';
+      if (previewSub) {
+        if (sub) {
+          previewSub.textContent = sub;
+          previewSub.style.fontStyle = 'normal';
+          previewSub.style.color = 'var(--navy)';
+        } else {
+          previewSub.textContent = 'Type subject to preview draft summary...';
+          previewSub.style.fontStyle = 'italic';
+          previewSub.style.color = 'var(--slate-600)';
+        }
+      }
+
+      // 11. Attachments
+      const scanCount = (fileScanInput && fileScanInput.files) ? fileScanInput.files.length : 0;
+      const pdfCount = (filePdfInput && filePdfInput.files) ? filePdfInput.files.length : 0;
+      if (previewAttach) {
+        if (scanCount > 0 || pdfCount > 0) {
+          const parts = [];
+          if (scanCount > 0) parts.push(`${scanCount} Image${scanCount > 1 ? 's' : ''}`);
+          if (pdfCount > 0) parts.push(`${pdfCount} PDF${pdfCount > 1 ? 's' : ''}`);
+          previewAttach.textContent = parts.join(' + ');
+          previewAttach.style.color = 'var(--primary)';
+        } else {
+          previewAttach.textContent = 'No attachments selected';
+          previewAttach.style.color = 'var(--slate-600)';
+        }
+      }
+
+      // 12. Overall status badge
+      if (badgeStatus) {
+        badgeStatus.innerHTML = r 
+          ? '<span class="pulse-dot"></span>Ready to Register' 
+          : '<span class="pulse-dot-amber"></span>Draft Slip';
+        badgeStatus.style.background = r ? 'var(--primary-light)' : '#fef3c7';
+        badgeStatus.style.color = r ? 'var(--primary)' : '#b45309';
+      }
+    }
+
+    // Attach real-time input listeners
+    docForm.addEventListener('input', updateLiveSummary);
+    docForm.addEventListener('change', updateLiveSummary);
+    if (fileScanInput) fileScanInput.addEventListener('change', updateLiveSummary);
+    if (filePdfInput) filePdfInput.addEventListener('change', updateLiveSummary);
+    updateLiveSummary();
+  }
+
+  // 8. LIVE DISPATCH VERIFICATION SLIP (VIEW_DISPATCH_NUMBER.HTML)
+  const dForm = document.getElementById('dispatchForm');
+  const liveDispRef = document.getElementById('liveDispRef');
+  if (dForm && liveDispRef) {
+    const dispRefInput = document.getElementById('ref_no');
+    const dispGmSelect = document.getElementById('SharedGM');
+    const dispJobSelect = document.getElementById('job_no');
+    const dispTypeSelect = document.getElementById('type');
+    const dispConfCheck = document.getElementById('confidential');
+    const dispSubText = document.getElementById('subject');
+    const dispScanInput = document.getElementById('file');
+    const dispPdfInput = document.getElementById('file_pdf');
+
+    const liveJob = document.getElementById('liveDispJob');
+    const liveType = document.getElementById('liveDispType');
+    const liveConf = document.getElementById('liveDispConf');
+    const liveGmBox = document.getElementById('liveDispGmBox');
+    const liveGmText = document.getElementById('liveDispGmText');
+    const liveCount = document.getElementById('liveDispRecipientsCount');
+    const livePrimary = document.getElementById('liveDispPrimaryTo');
+    const liveSub = document.getElementById('liveDispSubject');
+    const liveAttach = document.getElementById('liveDispAttach');
+    const liveBadge = document.getElementById('liveDispBadge');
+
+    function updateLiveDispatchSlip() {
+      // 1. Reference
+      const r = dispRefInput ? dispRefInput.value.trim() : '';
+      liveDispRef.textContent = r || 'Not specified';
+      liveDispRef.style.color = r ? 'var(--primary)' : 'var(--navy)';
+
+      // 2. Job Number
+      const j = dispJobSelect ? dispJobSelect.value : '';
+      if (liveJob) {
+        liveJob.textContent = j ? `Job: ${j}` : 'Job: --';
+        liveJob.style.background = j ? 'var(--primary-light)' : '#e2e8f0';
+        liveJob.style.color = j ? 'var(--primary)' : '#334155';
+      }
+
+      // 3. Document Type
+      const t = dispTypeSelect ? dispTypeSelect.value : '';
+      if (liveType) {
+        liveType.textContent = t ? t : 'Type: --';
+      }
+
+      // 4. Confidential Flag
+      const isConf = dispConfCheck && dispConfCheck.checked;
+      if (liveConf) {
+        liveConf.style.display = isConf ? 'inline-block' : 'none';
+      }
+
+      // 5. GM Gate Status
+      const isGmYes = dispGmSelect && dispGmSelect.value === '1';
+      if (liveGmBox && liveGmText) {
+        if (isGmYes) {
+          liveGmBox.style.background = '#ecfdf5';
+          liveGmBox.style.borderColor = '#a7f3d0';
+          liveGmText.style.color = '#065f46';
+          liveGmText.innerHTML = '&#10003; GM / Head Informed Verified (Dispatch Unlocked)';
+        } else {
+          liveGmBox.style.background = '#fff1f2';
+          liveGmBox.style.borderColor = '#fecdd3';
+          liveGmText.style.color = '#9f1239';
+          liveGmText.innerHTML = '&#10007; Action Required: Select "Yes &mdash; GM / Head Informed"';
+        }
+      }
+
+      // 6. Recipients Count & Primary Recipient
+      const count = document.querySelectorAll('.recipient-row').length || 1;
+      if (liveCount) {
+        liveCount.textContent = `${count} Recipient${count > 1 ? 's' : ''}`;
+      }
+      const primInput = document.querySelector('input[name="doc_to"]') || document.querySelector('input[name="doc_to1"]');
+      const prim = primInput ? primInput.value.trim() : '';
+      if (livePrimary) {
+        livePrimary.textContent = prim || '--';
+      }
+
+      // 7. Subject
+      const s = dispSubText ? dispSubText.value.trim() : '';
+      if (liveSub) {
+        if (s) {
+          liveSub.textContent = s;
+          liveSub.style.fontStyle = 'normal';
+          liveSub.style.color = 'var(--navy)';
+        } else {
+          liveSub.textContent = 'Enter subject to verify outgoing dispatch...';
+          liveSub.style.fontStyle = 'italic';
+          liveSub.style.color = 'var(--slate-600)';
+        }
+      }
+
+      // 8. Attachments
+      const scanCount = (dispScanInput && dispScanInput.files) ? dispScanInput.files.length : 0;
+      const pdfCount = (dispPdfInput && dispPdfInput.files) ? dispPdfInput.files.length : 0;
+      if (liveAttach) {
+        if (scanCount > 0 || pdfCount > 0) {
+          const parts = [];
+          if (scanCount > 0) parts.push(`${scanCount} Scanned File${scanCount > 1 ? 's' : ''}`);
+          if (pdfCount > 0) parts.push(`${pdfCount} PDF${pdfCount > 1 ? 's' : ''}`);
+          liveAttach.textContent = parts.join(' + ');
+          liveAttach.style.color = 'var(--primary)';
+        } else {
+          liveAttach.textContent = 'No scanned files attached';
+          liveAttach.style.color = 'var(--slate-600)';
+        }
+      }
+
+      // 9. Overall Dispatch Badge
+      if (liveBadge) {
+        if (isGmYes && r) {
+          liveBadge.innerHTML = '<span class="pulse-dot"></span>Ready to Issue';
+          liveBadge.style.background = 'var(--primary-light)';
+          liveBadge.style.color = 'var(--primary)';
+        } else if (!isGmYes) {
+          liveBadge.innerHTML = '<span class="pulse-dot-red"></span>Locked (GM / Head Pending)';
+          liveBadge.style.background = '#fee2e2';
+          liveBadge.style.color = 'var(--danger)';
+        } else {
+          liveBadge.innerHTML = '<span class="pulse-dot-amber"></span>Drafting';
+          liveBadge.style.background = '#fef3c7';
+          liveBadge.style.color = '#b45309';
+        }
+      }
+    }
+
+    dForm.addEventListener('input', updateLiveDispatchSlip);
+    dForm.addEventListener('change', updateLiveDispatchSlip);
+    if (dispScanInput) dispScanInput.addEventListener('change', updateLiveDispatchSlip);
+    if (dispPdfInput) dispPdfInput.addEventListener('change', updateLiveDispatchSlip);
+    if (addRecipientBtn) addRecipientBtn.addEventListener('click', () => setTimeout(updateLiveDispatchSlip, 60));
+    if (removeRecipientBtn) removeRecipientBtn.addEventListener('click', () => setTimeout(updateLiveDispatchSlip, 60));
+    updateLiveDispatchSlip();
+  }
+
+  // 9. REAL-TIME DISPATCH ISSUANCE SUCCESS HANDLER
+  const successBanner = document.getElementById('dispatchSuccessBanner');
+
+  if (successBanner) {
+    const urlParams = new URLSearchParams(window.location.search);
+    const issuedNum = urlParams.get('issued');
+    const issuedRef = urlParams.get('ref');
+
+    if (issuedNum) {
+      successBanner.style.display = 'block';
+      successBanner.innerHTML = `
+        <div style="background: #ecfdf5; border: 1.5px solid #10b981; border-radius: 8px; padding: 16px 20px; display: flex; align-items: center; justify-content: space-between; gap: 14px; box-shadow: 0 2px 6px rgba(16, 185, 129, 0.15);">
+          <div style="display: flex; align-items: center; gap: 12px;">
+            <span style="font-size: 26px;">🎉</span>
+            <div>
+              <div style="font-size: 15px; font-weight: 700; color: #065f46;">Dispatch Number Generated Successfully!</div>
+              <div style="font-size: 13px; color: #047857; margin-top: 2px;">
+                Official Dispatch No: <strong style="font-size: 14.5px; letter-spacing: 0.3px; color: #065f46;">${issuedNum}</strong> ${issuedRef ? `(Ref: <strong>${issuedRef}</strong>)` : ''} has been registered and permanently archived.
+              </div>
+            </div>
+          </div>
+          <a href="view_dispatch_report.html?preset=all" class="btn btn-primary btn-sm" style="white-space: nowrap; font-weight: 600;">
+            <span>📋</span> View in Dispatch Report &rarr;
+          </a>
+        </div>
+      `;
+    }
+  }
+
+  // 10. DYNAMIC DOCUMENTS PREPENDER FOR OUTGOING REPORT (VIEW_ALL_DOCUMENTS.HTML)
+  const docsTable = document.getElementById('documentsTable');
+  if (docsTable) {
+    const urlParams = new URLSearchParams(window.location.search);
+    if (urlParams.get('saved') === '1') {
+      const pageHeader = document.querySelector('.page-header');
+      if (pageHeader) {
+        const alertBox = document.createElement('div');
+        alertBox.innerHTML = `
+          <div style="background: #ecfdf5; border: 1.5px solid #10b981; border-radius: 8px; padding: 14px 18px; margin-bottom: 16px; display: flex; align-items: center; gap: 10px; color: #065f46; font-size: 13.5px; font-weight: 600;">
+            <span>✓</span> Document saved and archived successfully.
+          </div>
+        `;
+        pageHeader.parentNode.insertBefore(alertBox, pageHeader.nextSibling);
+      }
+    }
+
+    fetch('/api/get_dispatches.php')
+      .then(res => res.json())
+      .then(data => {
+        if (data && data.dispatches && data.dispatches.length > 0) {
+          const tbody = docsTable.querySelector('tbody');
+          if (!tbody) return;
+
+          // Check existing references in table
+          const existingText = tbody.textContent;
+          data.dispatches.forEach(item => {
+            if (!item.ref_no || existingText.includes(item.ref_no)) return;
+
+            const tr = document.createElement('tr');
+            tr.innerHTML = `
+              <td>#</td>
+              <td>
+                <strong>${item.ref_no}</strong>
+                <div style="display: flex; gap: 4px; margin-top: 4px; flex-wrap: wrap;">
+                  <span class="badge badge-outgoing">Outgoing</span>
+                  ${item.confidential === 'confidential' ? '<span class="badge badge-confidential">Confidential</span>' : ''}
+                </div>
+              </td>
+              <td>${item.dispatch_no}</td>
+              <td>${item.date}</td>
+              <td><span class="badge" style="background:#f1f5f9; color:#334155;">${item.job_no || '1001'}</span></td>
+              <td>${item.issued_by || 'Engr. Mukhtar'}</td>
+              <td>${item.doc_to || '--'}, ${item.to_place || 'Islamabad'}</td>
+              <td>${item.subject || 'Correspondence Note'}</td>
+              <td style="text-align: center;">
+                <div class="table-actions" style="justify-content: center;">
+                  <a href="view_document.html" class="action-btn" title="View Document">👁️</a>
+                  <a href="edit_document.html" class="action-btn" title="Edit Document">✏️</a>
+                </div>
+              </td>
+            `;
+            tbody.insertBefore(tr, tbody.firstChild);
+          });
+
+          // Re-index row numbers
+          tbody.querySelectorAll('tr').forEach((row, i) => {
+            const firstTd = row.querySelector('td:first-child');
+            if (firstTd && !isNaN(parseInt(firstTd.textContent)) || firstTd && firstTd.textContent === '#') {
+              firstTd.textContent = i + 1;
+            }
+          });
+        }
+      })
+      .catch(err => console.log('Docs API info:', err));
+  }
+
+  // 11. DYNAMIC DASHBOARD RECENT CORRESPONDENCE PREPENDER
+  const recentDocsTbody = document.getElementById('recentDocsTbody');
+  if (recentDocsTbody) {
+    fetch('/api/get_dispatches.php')
+      .then(res => res.json())
+      .then(data => {
+        if (data && data.dispatches && data.dispatches.length > 0) {
+          const existingText = recentDocsTbody.textContent;
+          data.dispatches.forEach(item => {
+            if (!item.ref_no || existingText.includes(item.ref_no)) return;
+
+            const tr = document.createElement('tr');
+            tr.innerHTML = `
+              <td>
+                <strong>${item.ref_no}</strong>
+                <div style="font-size: 11.5px; color: var(--slate-600);">${item.doc_to || '--'} &bull; ${item.subject || 'Dispatch Memo'}</div>
+              </td>
+              <td>${item.dispatch_no}</td>
+              <td><span class="badge badge-green">${item.job_no || '1001'}</span></td>
+              <td><span class="badge badge-outgoing">Outgoing</span></td>
+              <td>
+                <a href="view_document.html" class="btn btn-secondary btn-sm">View</a>
+              </td>
+            `;
+            recentDocsTbody.insertBefore(tr, recentDocsTbody.firstChild);
+          });
+        }
+      })
+      .catch(err => console.log('Dashboard API info:', err));
+  }
+
+  // 6. DYNAMIC ROLE-BASED TAGLINE HANDLER FOR PROFILE SCREEN
+  const roleTagline = document.getElementById('userRoleTagline');
+  if (roleTagline) {
+    const urlParams = new URLSearchParams(window.location.search);
+    const roleParam = (urlParams.get('role') || localStorage.getItem('dms_user_role') || sessionStorage.getItem('dms_user_role') || '').toLowerCase();
+    
+    if (roleParam.includes('gm') || roleParam.includes('head')) {
+      roleTagline.innerHTML = 'Active Role: <strong style="color: var(--navy);">GM / Section Head</strong> &bull; Executive correspondence oversight, policy compliance &amp; dispatch approvals';
+    } else if (roleParam.includes('admin')) {
+      roleTagline.innerHTML = 'Active Role: <strong style="color: var(--navy);">System Administrator</strong> &bull; Central user management, security policies &amp; archival audit control';
+    } else {
+      // Default / Project Manager session
+      roleTagline.innerHTML = 'Active Role: <strong style="color: var(--navy);">Project Manager</strong> &bull; Operational correspondence routing, dispatch generation &amp; central archival custody';
+    }
+  }
+});

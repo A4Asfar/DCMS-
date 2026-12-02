@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard - Document Management System</title>
+  <link rel="stylesheet" href="../assets/css/main.css?v=7.1">
+</head>
+<body>
+  <!-- ==================== TOP BANNER ==================== -->
+  <div class="top-banner-bar">
+    <div class="dms-banner-inner">
+      <div class="dms-banner-brand">
+        <div>
+          <div class="dms-banner-title">DIGITAL CORRESPONDENCE MANAGEMENT SYSTEM (DCMS)</div>
+          <div class="dms-banner-subtitle">SECURE CORRESPONDENCE</div>
+        </div>
+      </div>
+      <div class="dms-banner-tag" style="width: 164px; height: 84px; padding: 0; background: #ffffff; border: 2px solid #bbf7d0; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.2); overflow: hidden; display: flex; align-items: center; justify-content: center;">
+        <img src="../images/dcms_banner_icon.jpg" alt="DCMS Portal" style="width: 100%; height: 100%; object-fit: cover; display: block;">
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== TOP NAVIGATION BAR ==================== -->
+  <header class="app-header">
+    <div class="container navbar">
+      <a href="dashboard.html" class="brand-wrapper" title="DCMS Dashboard">
+        <div class="brand-text">DASHBOARD</div>
+      </a>
+
+      <button class="hamburger" id="hamburgerBtn" aria-label="Toggle navigation">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+
+      <!-- Navigation Links (Streamlined Corporate Order) -->
+      <nav class="nav-menu" id="navMenu">
+                <a href="view_Dispatch_number.html" class="nav-link">ADD DISPATCH NO.</a>
+        <a href="view_dispatch_report.html" class="nav-link">DISPATCH REPORTS</a>
+        <a href="add_document.html" class="nav-link">ADD DOCUMENTS</a>
+        <a href="view_search.html" class="nav-link">SEARCH DOCUMENTS</a>
+        <a href="restore_documents.html" class="nav-link">RESTORE DOCUMENTS</a>
+
+
+        <div class="user-profile">
+          <a href="profile.html" class="nav-link">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+              <circle cx="12" cy="7" r="4"></circle>
+            </svg>
+            <span>PROFILE</span>
+          </a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN CONTENT AREA ==================== -->
+  <main class="container" style="flex: 1;">
+    <div class="page-header">
+      <div>
+        <h1 class="page-title" style="display: flex; align-items: center; gap: 10px;">
+          <button type="button" id="dashboardRefreshBtn" onclick="refreshDashboardData()" title="Refresh Live Dashboard Data" style="width: 38px; height: 38px; border-radius: 10px; border: none; background: linear-gradient(135deg, #059669 0%, #0d9488 100%); color: #ffffff; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; box-shadow: 0 3px 10px rgba(5, 150, 105, 0.28); transition: transform 0.2s ease;">
+            <svg id="dashboardRefreshIcon" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="transition: transform 0.5s ease;">
+              <polyline points="23 4 23 10 17 10"></polyline>
+              <polyline points="1 20 1 14 7 14"></polyline>
+              <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path>
+            </svg>
+          </button>
+          <span>DCMS Dashboard</span>
+          <span id="dashboardLiveBadge" class="badge badge-green" style="font-size: 11px; padding: 3px 9px; font-weight: 600;"><span class="pulse-dot"></span> Live</span>
+        </h1>
+      </div>
+      <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+        <a href="view_incoming_documents.html" class="btn btn-secondary btn-sm" style="display: inline-flex; align-items: center; gap: 5px;">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color: #0284c7;"><polyline points="22 12 16 12 14 15 10 15 8 12 2 12"></polyline><path d="M5.45 5.11L2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"></path></svg>
+          Incoming Report
+        </a>
+        <a href="view_all_documents.html" class="btn btn-primary btn-sm" style="display: inline-flex; align-items: center; gap: 5px;">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+          Outgoing Report
+        </a>
+      </div>
+    </div>
+
+    <!-- 1. KEY METRICS ROW -->
+    <div class="stats-grid">
+      <a href="view_all_documents.html" class="stat-card">
+        <div>
+          <div class="stat-label">Today's Documents</div>
+          <div class="stat-value">14</div>
+          <div class="stat-meta">+3 added today &rarr;</div>
+        </div>
+        <div class="stat-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline></svg>
+        </div>
+      </a>
+
+      <a href="view_incoming_documents.html" class="stat-card">
+        <div>
+          <div class="stat-label">Incoming Mail</div>
+          <div class="stat-value">6</div>
+          <div class="stat-meta">2 pending review &rarr;</div>
+        </div>
+        <div class="stat-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 16 12 14 15 10 15 8 12 2 12"></polyline><path d="M5.45 5.11L2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"></path></svg>
+        </div>
+      </a>
+
+      <a href="view_Dispatch_number.html" class="stat-card">
+        <div>
+          <div class="stat-label">Outgoing Dispatches</div>
+          <div class="stat-value">8</div>
+          <div class="stat-meta">Latest: D-403 &rarr;</div>
+        </div>
+        <div class="stat-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+        </div>
+      </a>
+
+      <a href="../admin/view_jobs.html" class="stat-card">
+        <div>
+          <div class="stat-label">Active Project Jobs</div>
+          <div class="stat-value">23</div>
+          <div class="stat-meta">View directory &rarr;</div>
+        </div>
+        <div class="stat-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path></svg>
+        </div>
+      </a>
+    </div>
+
+    <!-- 2. QUICK LINKS HUB -->
+    <div class="section-heading">
+      <span style="display: flex; align-items: center; gap: 8px;">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color:var(--primary);"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
+        Quick Actions &amp; Navigation
+      </span>
+    </div>
+    <div class="quick-links-grid">
+      <!-- 1. Generate Dispatch No. -->
+      <a href="view_Dispatch_number.html" class="quick-link-card">
+        <div class="quick-link-icon" style="color: var(--primary);">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="3" y1="9" x2="21" y2="9"></line><line x1="9" y1="21" x2="9" y2="9"></line></svg>
+        </div>
+        <div>
+          <div class="quick-link-title">Generate Dispatch No.</div>
+          <div class="quick-link-desc">Reserve an official outgoing dispatch number for letters or memos.</div>
+        </div>
+      </a>
+
+      <!-- 2. Dispatch Report -->
+      <a href="view_dispatch_report.html" class="quick-link-card">
+        <div class="quick-link-icon" style="color: var(--primary);">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>
+        </div>
+        <div>
+          <div class="quick-link-title">Dispatch Report</div>
+          <div class="quick-link-desc">View all dispatched &amp; confidential records approved with GM / Head Informed = Yes.</div>
+        </div>
+      </a>
+
+      <!-- 3. Search Archives -->
+      <a href="view_search.html" class="quick-link-card">
+        <div class="quick-link-icon" style="color: var(--primary);">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+        </div>
+        <div>
+          <div class="quick-link-title">Search Archives</div>
+          <div class="quick-link-desc">Find records by reference number, diary no, job no, or subject.</div>
+        </div>
+      </a>
+
+      <!-- 4. Register New Document -->
+      <a href="add_document.html" class="quick-link-card">
+        <div class="quick-link-icon" style="color: var(--primary);">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+        </div>
+        <div>
+          <div class="quick-link-title">Register New Document</div>
+          <div class="quick-link-desc">Log incoming or outgoing correspondence with scanned pages &amp; PDF.</div>
+        </div>
+      </a>
+
+      <!-- 5. Incoming Correspondence -->
+      <a href="view_incoming_documents.html" class="quick-link-card">
+        <div class="quick-link-icon" style="color: var(--primary);">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 16 12 14 15 10 15 8 12 2 12"></polyline><path d="M5.45 5.11L2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"></path></svg>
+        </div>
+        <div>
+          <div class="quick-link-title">Incoming Correspondence</div>
+          <div class="quick-link-desc">Review received documents routed to your project or section.</div>
+        </div>
+      </a>
+
+      <!-- 6. Outgoing Correspondence -->
+      <a href="view_all_documents.html" class="quick-link-card">
+        <div class="quick-link-icon" style="color: var(--primary);">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+        </div>
+        <div>
+          <div class="quick-link-title">Outgoing Correspondence</div>
+          <div class="quick-link-desc">Track all outgoing letters, memos, and dispatched project records.</div>
+        </div>
+      </a>
+
+      <!-- 7. Restore Document -->
+      <a href="restore_documents.html" class="quick-link-card">
+        <div class="quick-link-icon" style="color: #dc2626; background: #fef2f2;">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="1 4 1 10 7 10"></polyline><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path></svg>
+        </div>
+        <div>
+          <div class="quick-link-title">Restore Document</div>
+          <div class="quick-link-desc">Recover any correspondence deleted by PM back into the active registry.</div>
+        </div>
+      </a>
+
+      <!-- 8. Job Directory -->
+      <div class="quick-link-card" style="cursor: pointer;" onclick="if(!event.target.closest('a')) window.location.href='../admin/view_jobs.html';">
+        <div class="quick-link-icon" style="color: var(--primary);">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path></svg>
+        </div>
+        <div style="flex: 1;">
+          <div class="quick-link-title">Job Directory</div>
+          <div class="quick-link-desc" style="margin-bottom: 10px;">Manage active project job numbers, descriptions, and assigned PMs.</div>
+          <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+            <a href="../admin/add_job.html" class="btn btn-primary btn-sm">+ Add New Job</a>
+            <a href="../admin/view_jobs.html" class="btn btn-secondary btn-sm">View Jobs</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- 9. User Directory -->
+      <div class="quick-link-card" style="cursor: pointer;" onclick="if(!event.target.closest('a')) window.location.href='../admin/view_users.html';">
+        <div class="quick-link-icon" style="color: var(--primary);">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+        </div>
+        <div style="flex: 1;">
+          <div class="quick-link-title">User Directory</div>
+          <div class="quick-link-desc" style="margin-bottom: 10px;">Add system users, assign roles, and manage departmental access.</div>
+          <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+            <a href="../admin/add_user.html" class="btn btn-primary btn-sm">+ Add New User</a>
+            <a href="../admin/view_users.html" class="btn btn-secondary btn-sm">View Users</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3. RECENT CORRESPONDENCE (FULL WIDTH) -->
+    <div class="workspace-layout" style="grid-template-columns: 1fr;">
+      <div class="card" style="margin-bottom: 0; width: 100%;">
+        <div class="card-header" style="flex-wrap: wrap; gap: 8px;">
+          <div class="card-title" style="display: flex; align-items: center; gap: 8px;">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color:var(--primary);"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+            Recent Correspondence
+          </div>
+          <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+            <label for="recentRowsSelect" style="font-size: 12px; color: var(--slate-600); font-weight: 500; margin: 0;">Show:</label>
+            <select id="recentRowsSelect" onchange="changeRecentPageSize(this.value)" class="form-control" style="width: auto; height: 30px; padding: 2px 30px 2px 10px; font-size: 12px; min-height: 30px; appearance: none; -webkit-appearance: none;">
+              <option value="5" selected>5</option>
+              <option value="10">10</option>
+              <option value="25">25</option>
+              <option value="50">50</option>
+              <option value="all">All</option>
+            </select>
+            <button type="button" id="toggleRecentCardBtn" class="btn btn-secondary btn-sm" onclick="toggleRecentCard()" style="height: 30px; padding: 0 10px;">
+              &minus; Minimize
+            </button>
+            <a href="view_all_documents.html" class="btn btn-secondary btn-sm" style="height: 30px; display: inline-flex; align-items: center;">View All &rarr;</a>
+          </div>
+        </div>
+        <div id="recentCardBodyWrap">
+        <div class="table-responsive" style="border: none; border-radius: 0;">
+          <table class="custom-table table-mint-zebra">
+            <thead>
+              <tr>
+                <th>Reference No.</th>
+                <th>Diary No.</th>
+                <th>Job No.</th>
+                <th>Type</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="recentDocsTbody">
+              <tr>
+                <td>
+                  <strong>NESPAK/INFRA/2026/01</strong>
+                  <div style="font-size: 11.5px; color: var(--slate-600);">Ministry of Works &bull; Site clearance memo</div>
+                </td>
+                <td>D-401</td>
+                <td><span class="badge badge-green">1001</span></td>
+                <td><span class="badge badge-outgoing">Outgoing</span></td>
+                <td>
+                  <a href="view_document.html" class="btn btn-secondary btn-sm">View</a>
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  <strong>GOV/WORKS/IN-992</strong>
+                  <div style="font-size: 11.5px; color: var(--slate-600);">Planning Commission &bull; Revised BOQ</div>
+                </td>
+                <td>D-402</td>
+                <td><span class="badge badge-green">1002</span></td>
+                <td><span class="badge badge-incoming">Incoming</span></td>
+                <td>
+                  <a href="view_document.html" class="btn btn-secondary btn-sm">View</a>
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  <strong>NESPAK/WATER/2026/14</strong>
+                  <div style="font-size: 11.5px; color: var(--slate-600);">CDA Islamabad &bull; Water treatment approval</div>
+                </td>
+                <td>D-403</td>
+                <td><span class="badge badge-green">1003</span></td>
+                <td><span class="badge badge-outgoing">Outgoing</span></td>
+                <td>
+                  <a href="view_document.html" class="btn btn-secondary btn-sm">View</a>
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  <strong>NESPAK/HWY/2026/18</strong>
+                  <div style="font-size: 11.5px; color: var(--slate-600);">National Highway Authority &bull; Variation notice</div>
+                </td>
+                <td>D-404</td>
+                <td><span class="badge badge-green">1004</span></td>
+                <td><span class="badge badge-outgoing">Outgoing</span></td>
+                <td>
+                  <a href="view_document.html" class="btn btn-secondary btn-sm">View</a>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div id="recentPaginationFooter" style="padding: 10px 16px; border-top: 1px solid var(--slate-200); background: #f8fafc; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
+          <span id="recentPageInfo" style="font-size: 12px; color: var(--slate-600); font-weight: 500;">Showing 1-5</span>
+          <div id="recentPageButtons" style="display: flex; gap: 4px; align-items: center; flex-wrap: wrap;"></div>
+        </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="app-footer" style="text-align: center;">
+    <div class="container">
+      &copy; 2026 National Engineering Services Pakistan (Pvt.) Limited. All rights reserved.
+    </div>
+  </footer>
+
+  <script src="../assets/js/app.js?v=5.3"></script>
+  <script>
+    (function () {
+      var currentPage = 1;
+      var pageSize = 5;
+
+      window.changeRecentPageSize = function (val) {
+        pageSize = (val === 'all') ? 999999 : parseInt(val, 10) || 5;
+        currentPage = 1;
+        renderRecentPagination();
+      };
+
+      window.goToRecentPage = function (page) {
+        currentPage = page;
+        renderRecentPagination();
+      };
+
+      window.toggleRecentCard = function () {
+        var wrap = document.getElementById('recentCardBodyWrap');
+        var btn = document.getElementById('toggleRecentCardBtn');
+        if (!wrap || !btn) return;
+        if (wrap.style.display === 'none') {
+          wrap.style.display = '';
+          btn.innerHTML = '&minus; Minimize';
+        } else {
+          wrap.style.display = 'none';
+          btn.innerHTML = '+ Expand';
+        }
+      };
+
+      function renderRecentPagination() {
+        var tbody = document.getElementById('recentDocsTbody');
+        var infoEl = document.getElementById('recentPageInfo');
+        var btnsEl = document.getElementById('recentPageButtons');
+        if (!tbody || !infoEl || !btnsEl) return;
+
+        var rows = Array.prototype.slice.call(tbody.querySelectorAll('tr'));
+        var total = rows.length;
+        var totalPages = Math.max(1, Math.ceil(total / pageSize));
+        if (currentPage > totalPages) currentPage = totalPages;
+        if (currentPage < 1) currentPage = 1;
+
+        var startIdx = (currentPage - 1) * pageSize;
+        var endIdx = Math.min(startIdx + pageSize, total);
+
+        rows.forEach(function (row, idx) {
+          row.style.display = (idx >= startIdx && idx < endIdx) ? '' : 'none';
+        });
+
+        infoEl.textContent = total === 0
+          ? 'No records found'
+          : 'Showing ' + (startIdx + 1) + '–' + endIdx + ' of ' + total;
+
+        btnsEl.innerHTML = '';
+        if (totalPages <= 1) return;
+
+        var prevBtn = document.createElement('button');
+        prevBtn.type = 'button';
+        prevBtn.className = 'btn btn-secondary btn-sm';
+        prevBtn.textContent = 'Prev';
+        prevBtn.disabled = currentPage === 1;
+        prevBtn.style.padding = '3px 9px';
+        prevBtn.onclick = function () { goToRecentPage(currentPage - 1); };
+        btnsEl.appendChild(prevBtn);
+
+        for (var p = 1; p <= totalPages; p++) {
+          (function (pageNum) {
+            var b = document.createElement('button');
+            b.type = 'button';
+            b.className = (pageNum === currentPage) ? 'btn btn-primary btn-sm' : 'btn btn-secondary btn-sm';
+            b.textContent = pageNum;
+            b.style.padding = '3px 9px';
+            b.onclick = function () { goToRecentPage(pageNum); };
+            btnsEl.appendChild(b);
+          })(p);
+        }
+
+        var nextBtn = document.createElement('button');
+        nextBtn.type = 'button';
+        nextBtn.className = 'btn btn-secondary btn-sm';
+        nextBtn.textContent = 'Next';
+        nextBtn.disabled = currentPage === totalPages;
+        nextBtn.style.padding = '3px 9px';
+        nextBtn.onclick = function () { goToRecentPage(currentPage + 1); };
+        btnsEl.appendChild(nextBtn);
+      }
+
+      window.refreshDashboardData = function () {
+        var icon = document.getElementById('dashboardRefreshIcon');
+        var badge = document.getElementById('dashboardLiveBadge');
+        if (icon) {
+          icon.style.transform = 'rotate(360deg)';
+          setTimeout(function () { icon.style.transform = 'rotate(0deg)'; }, 550);
+        }
+        if (badge) {
+          badge.innerHTML = '<span class="pulse-dot"></span> Syncing...';
+        }
+        fetch('/api/get_dispatches.php')
+          .then(function (res) { return res.json(); })
+          .then(function (data) {
+            var tbody = document.getElementById('recentDocsTbody');
+            if (tbody && data && data.dispatches && data.dispatches.length > 0) {
+              var existingText = tbody.textContent;
+              data.dispatches.forEach(function (item) {
+                if (!item.ref_no || existingText.includes(item.ref_no)) return;
+                var tr = document.createElement('tr');
+                tr.innerHTML =
+                  '<td><strong>' + item.ref_no + '</strong><div style="font-size: 11.5px; color: var(--slate-600);">' + (item.doc_to || '--') + ' &bull; ' + (item.subject || 'Dispatch Memo') + '</div></td>' +
+                  '<td>' + item.dispatch_no + '</td>' +
+                  '<td><span class="badge badge-green">' + (item.job_no || '1001') + '</span></td>' +
+                  '<td><span class="badge badge-outgoing">Outgoing</span></td>' +
+                  '<td><a href="view_document.html" class="btn btn-secondary btn-sm">View</a></td>';
+                tbody.insertBefore(tr, tbody.firstChild);
+              });
+            }
+            renderRecentPagination();
+            if (badge) {
+              badge.innerHTML = '<span class="pulse-dot"></span> Synced';
+              setTimeout(function () {
+                badge.innerHTML = '<span class="pulse-dot"></span> Live';
+              }, 1800);
+            }
+          })
+          .catch(function () {
+            renderRecentPagination();
+            if (badge) badge.innerHTML = '<span class="pulse-dot"></span> Live';
+          });
+      };
+
+      document.addEventListener('DOMContentLoaded', function () {
+        renderRecentPagination();
+        var tbody = document.getElementById('recentDocsTbody');
+        if (tbody && typeof MutationObserver !== 'undefined') {
+          var observer = new MutationObserver(function () {
+            renderRecentPagination();
+          });
+          observer.observe(tbody, { childList: true });
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

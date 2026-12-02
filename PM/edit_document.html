@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Edit Document - Document Management System</title>
+  
+  <!-- Shared Modern Stylesheet with Cache Busting -->
+  <link rel="stylesheet" href="../assets/css/main.css?v=7.3">
+</head>
+<body>
+  <!-- ==================== TOP BANNER (RESPONSIVE AUTO-ADJUST) ==================== -->
+  <div class="top-banner-bar">
+    <div class="dms-banner-inner">
+      <div class="dms-banner-brand">
+        <div>
+          <div class="dms-banner-title">Digital Correspondence Management System (DCMS)</div>
+          <div class="dms-banner-subtitle">Secure Correspondence</div>
+        </div>
+      </div>
+      <div class="dms-banner-tag" style="width: 164px; height: 84px; padding: 0; background: #ffffff; border: 2px solid #bbf7d0; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.2); overflow: hidden; display: flex; align-items: center; justify-content: center;">
+        <img src="../images/dcms_banner_icon.jpg" alt="DCMS Portal" style="width: 100%; height: 100%; object-fit: cover; display: block;">
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== TOP NAVIGATION BAR ==================== -->
+  <header class="app-header">
+    <div class="container navbar">
+      
+      <a href="dashboard.html" class="brand-wrapper" title="DCMS Dashboard">
+        <div class="brand-text">DASHBOARD</div>
+      </a>
+
+      <!-- Mobile Hamburger Button -->
+      <button class="hamburger" id="hamburgerBtn" aria-label="Toggle navigation">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+
+      <!-- Navigation Links (Streamlined Corporate Order) -->
+      <nav class="nav-menu" id="navMenu">
+        <a href="view_Dispatch_number.html" class="nav-link">ADD DISPATCH NO.</a>
+        <a href="view_dispatch_report.html" class="nav-link">DISPATCH REPORTS</a>
+        <a href="add_document.html" class="nav-link">ADD DOCUMENTS</a>
+        <a href="view_search.html" class="nav-link">SEARCH DOCUMENTS</a>
+        <a href="restore_documents.html" class="nav-link">RESTORE DOCUMENTS</a>
+        
+        <div class="user-profile">
+          <a href="profile.html" class="nav-link">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+              <circle cx="12" cy="7" r="4"></circle>
+            </svg>
+            <span>PROFILE</span>
+          </a>
+        </div>
+      </nav>
+
+    </div>
+  </header>
+
+  <!-- ==================== MAIN CONTENT AREA ==================== -->
+  <main class="container" style="flex: 1; max-width: 1080px; padding-top: 18px; padding-bottom: 30px;">
+    
+    <div class="page-header" style="margin-top: 0;">
+      <div>
+        <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 4px;">
+          <span style="font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.8px; color: #059669; background: #ecfdf5; padding: 2px 8px; border-radius: 4px; border: 1px solid #a7f3d0;">Record Modification</span>
+          <span style="font-size: 11.5px; color: var(--slate-500);">&bull; Central Correspondence Registry (11k+ Archives)</span>
+        </div>
+        <h1 class="page-title" style="display: flex; align-items: center; gap: 9px;">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color: var(--primary);">
+            <path d="M12 20h9"></path>
+            <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
+          </svg>
+          Edit Document Details &bull; Ref # 156/321/JZ/01/056
+        </h1>
+      </div>
+      <div style="display: flex; gap: 8px; align-items: center;">
+        <a href="view_document.html" class="btn btn-secondary btn-sm">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+            <circle cx="12" cy="12" r="3"></circle>
+          </svg>
+          View Dossier
+        </a>
+        <a href="view_search.html" onclick="if(document.referrer && document.referrer.indexOf(window.location.host) !== -1){ event.preventDefault(); window.history.back(); }" class="btn btn-secondary btn-sm">&larr; Back to List</a>
+      </div>
+    </div>
+
+    <!-- ========================================================
+         DOCUMENT EDIT FORM (DATABASE PRODUCTION READY)
+         Point action to your PHP update handler:
+         (e.g., action="update_document.php" or action="edit_document.php")
+         ======================================================== -->
+    <form id="editForm" name="myform" method="POST" action="update_document.php" enctype="multipart/form-data">
+      <input type="hidden" name="id" value="11086">
+      <input type="hidden" name="mode" value="edit">
+
+      <!-- SECTION 1: CORE SPECIFICATIONS & REGISTRY -->
+      <div class="card" style="margin-bottom: 20px;">
+        <div class="card-header" style="background: linear-gradient(to right, #ffffff, #f8fafc); padding: 14px 20px; display: flex; justify-content: space-between; align-items: center;">
+          <div class="card-title" style="font-size: 15px;">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color: var(--primary);">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+              <polyline points="14 2 14 8 20 8"></polyline>
+            </svg>
+            1. Document Specifications (Official Registry)
+          </div>
+          <span class="badge" style="background: var(--primary-light); color: var(--primary); font-weight: 700;">Record # 11086</span>
+        </div>
+        
+        <div class="card-body" style="padding: 22px;">
+          <div class="form-grid">
+
+            <!-- Reference Number -->
+            <div class="col-4 form-group">
+              <label for="ref_no" class="form-label required">Reference Number:</label>
+              <input type="text" name="ref_no" id="ref_no" class="form-control" value="156/321/JZ/01/056" required>
+            </div>
+
+            <!-- Job Number -->
+            <div class="col-4 form-group">
+              <label for="job_no" class="form-label required">Job Number:</label>
+              <select name="job_no" id="job_no" class="form-control" required>
+                <option value="99" selected>Job 99 - Jinnah Hall Project</option>
+                <option value="1001">Job 1001 - Infrastructure Project</option>
+                <option value="1002">Job 1002 - Highway Expansion</option>
+                <option value="1003">Job 1003 - Water Treatment Plant</option>
+              </select>
+            </div>
+
+            <!-- Diary / File No -->
+            <div class="col-4 form-group">
+              <label for="File_No" class="form-label required">Diary / File No:</label>
+              <input type="text" name="File_No" id="File_No" value="546" class="form-control" required>
+            </div>
+
+            <!-- Document Type (Classification) -->
+            <div class="col-4 form-group">
+              <label for="type" class="form-label required">Document Type (Classification):</label>
+              <select name="type" id="type" class="form-control" required>
+                <option value="Letter" selected>Letter</option>
+                <option value="Memo">Memo</option>
+                <option value="Fax">Fax</option>
+                <option value="Email">Email</option>
+              </select>
+            </div>
+
+            <!-- Delivery Direction -->
+            <div class="col-4 form-group">
+              <label for="Delivery" class="form-label required">Delivery Direction:</label>
+              <select name="Delivery" id="Delivery" class="form-control" required>
+                <option value="Incoming" selected>Incoming</option>
+                <option value="Outgoing">Outgoing</option>
+              </select>
+            </div>
+
+            <!-- Section / Discipline -->
+            <div class="col-4 form-group">
+              <label for="access" class="form-label required">Section / Discipline:</label>
+              <select name="access" id="access" class="form-control" required>
+                <option value="Civil" selected>Civil Engineering</option>
+                <option value="Highways">Highways</option>
+                <option value="Electrical">Electrical</option>
+                <option value="Mechanical">Mechanical</option>
+                <option value="Admin">Administration</option>
+              </select>
+            </div>
+
+            <!-- Document From -->
+            <div class="col-8 form-group">
+              <label for="doc_from" class="form-label required">Document From (Sender):</label>
+              <input type="text" name="doc_from" id="doc_from" class="form-control" value="Jahan zaib, Resident Engineer" required>
+            </div>
+
+            <!-- From Place -->
+            <div class="col-4 form-group">
+              <label for="from_place" class="form-label required">From Place (City):</label>
+              <select name="from_place" id="from_place" class="form-control" required>
+                <option value="Islamabad" selected>Islamabad</option>
+                <option value="Lahore">Lahore</option>
+                <option value="Karachi">Karachi</option>
+                <option value="Peshawar">Peshawar</option>
+                <option value="Quetta">Quetta</option>
+              </select>
+            </div>
+
+            <!-- Document To -->
+            <div class="col-8 form-group">
+              <label for="doc_to" class="form-label required">Document To (Recipient):</label>
+              <input type="text" name="doc_to" id="doc_to" class="form-control" value="Salman Shahid" required>
+            </div>
+
+            <!-- To Place -->
+            <div class="col-4 form-group">
+              <label for="to_place" class="form-label required">To Place (City):</label>
+              <select name="to_place" id="to_place" class="form-control" required>
+                <option value="Islamabad" selected>Islamabad</option>
+                <option value="Lahore">Lahore</option>
+                <option value="Karachi">Karachi</option>
+                <option value="Peshawar">Peshawar</option>
+                <option value="Quetta">Quetta</option>
+              </select>
+            </div>
+
+            <!-- Date of Issue -->
+            <div class="col-4 form-group">
+              <label class="form-label required">Date of Issue (YYYY - MM - DD):</label>
+              <div class="date-split-group">
+                <input type="text" name="year" id="year" maxlength="4" value="2026" class="form-control" required style="width: 35%;">
+                <input type="text" name="month" id="month" maxlength="2" value="11" class="form-control" required style="width: 30%;">
+                <input type="text" name="day" id="day" maxlength="2" value="03" class="form-control" required style="width: 35%;">
+              </div>
+            </div>
+
+            <!-- Contracts Documents -->
+            <div class="col-4 form-group">
+              <label class="form-label">Contracts / Legal Flag:</label>
+              <select name="contracts" id="contracts" class="form-control">
+                <option value="0" selected>0 (Standard Document)</option>
+                <option value="1">1 (Contracts Document)</option>
+              </select>
+            </div>
+
+            <!-- Confidential Status -->
+            <div class="col-4 form-group">
+              <label for="confidential" class="form-label">Confidential Status:</label>
+              <select name="confidential" id="confidential" class="form-control">
+                <option value="0" selected>No (Standard)</option>
+                <option value="1">Yes (Confidential)</option>
+              </select>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+      <!-- SECTION 2: SUBJECT, SUB-SUBJECT & KEYWORDS / FULL CORRESPONDENCE TEXT -->
+      <div class="card" style="margin-bottom: 20px;">
+        <div class="card-header" style="background: linear-gradient(to right, #ffffff, #f8fafc); padding: 14px 20px;">
+          <div class="card-title" style="font-size: 15px;">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color: var(--primary);">
+              <line x1="21" y1="10" x2="3" y2="10"></line>
+              <line x1="21" y1="6" x2="3" y2="6"></line>
+              <line x1="21" y1="14" x2="3" y2="14"></line>
+              <line x1="21" y1="18" x2="3" y2="18"></line>
+            </svg>
+            2. Correspondence Subject &amp; Keywords
+          </div>
+        </div>
+        <div class="card-body" style="padding: 22px;">
+          <div class="form-grid">
+            
+            <!-- Subject -->
+            <div class="col-12 form-group">
+              <label for="subject" class="form-label required">Subject:</label>
+              <textarea name="subject" id="subject" class="form-control" style="min-height: 70px; resize: vertical;" required>Sludge Tank</textarea>
+            </div>
+
+            <!-- Sub-Subject -->
+            <div class="col-12 form-group">
+              <label for="sub_subject" class="form-label">Sub-Subject / Project Title:</label>
+              <textarea name="sub_subject" id="sub_subject" class="form-control" style="min-height: 60px; resize: vertical;">RESIDENT SUPERVISION SERVICES FOR CONSTRUCTION OF JINNAH HALL AT ISLAMABAD</textarea>
+            </div>
+
+            <!-- Keywords / Full Correspondence Letter Text -->
+            <div class="col-12 form-group">
+              <label for="keywords" class="form-label required">Keywords / Correspondence Letter Text:</label>
+              <textarea name="keywords" id="keywords" class="form-control" style="min-height: 120px; resize: vertical;" required>Dear Sir, It is stated that we have received revised drawing No. AR-02 (Rev.A) - copy enclosed, via whatsapp on 02-11-2026 through Mr. Zaeem (Designer- M/s ACES), wherein sludge tank of size (8'-0" x 6'-0" x 10'-0") at Grid C-D/24-25 is marked in the valet room. However, the raft steel at the said location already executed, this belated requirement in the valet room at this time is not possible to place as per current site conditions. The same may be discussed with the designer for the decision at the earliest as no wet area is mentioned in the valet room; the necessity of the sludge tank is not clear.
+Casting of 41 pour of raft concrete from Grid: C-W/18-19 to 25 is scheduled tomorrow morning i.e. 04 November, 2026.</textarea>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+      <!-- SECTION 3: ATTACHED PDF & IMAGES MANAGEMENT -->
+      <div class="card" style="margin-bottom: 24px;">
+        <div class="card-header" style="background: linear-gradient(to right, #ffffff, #f8fafc); padding: 14px 20px;">
+          <div class="card-title" style="font-size: 15px;">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color: var(--primary);">
+              <path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"></path>
+            </svg>
+            3. PDF File &amp; Attached Images Management
+          </div>
+        </div>
+        <div class="card-body" style="padding: 22px;">
+          
+          <!-- PDF Document Handling -->
+          <div style="background: #f8fafc; border: 1.5px solid #cbd5e1; border-radius: 8px; padding: 16px; margin-bottom: 20px;">
+            <div style="font-weight: 700; font-size: 13.5px; color: var(--navy); margin-bottom: 8px; display: flex; align-items: center; justify-content: space-between;">
+              <span style="display: flex; align-items: center; gap: 7px;">
+                <span style="display: inline-block; width: 18px; height: 18px; background: #dc2626; color: #fff; font-size: 9px; font-weight: 800; border-radius: 3px; text-align: center; line-height: 18px;">PDF</span>
+                Official PDF Document (Multi-Page Explanation):
+              </span>
+              <a href="../DBDocs/12344_sample.pdf" target="_blank" style="color: #2563eb; text-decoration: underline; font-size: 12.5px; font-weight: 600;">
+                View Current PDF File &rarr;
+              </a>
+            </div>
+            
+            <div style="font-size: 12px; color: var(--slate-600); margin-bottom: 10px;">
+              Current File: <strong>12344_sample.pdf</strong> (Multi-page document attached with this record)
+            </div>
+
+            <div>
+              <label for="file_pdf" class="form-label" style="font-size: 12px;">Replace / Upload New PDF (Optional):</label>
+              <input type="file" name="file_pdf" id="file_pdf" class="form-control" accept=".pdf" style="font-size: 12px;">
+              <small style="color: var(--slate-500); font-size: 11px;">Leave empty if you want to keep the current PDF document.</small>
+            </div>
+          </div>
+
+          <!-- Existing Attached Images Table -->
+          <div style="margin-bottom: 18px;">
+            <div style="font-weight: 700; font-size: 13.5px; color: var(--navy); margin-bottom: 10px; display: flex; align-items: center; justify-content: space-between;">
+              <span>Existing Attached Images:</span>
+              <span class="badge badge-incoming">2 Files</span>
+            </div>
+
+            <div class="table-responsive" style="border: 1px solid #cbd5e1; border-radius: 8px; overflow: hidden;">
+              <table class="custom-table" style="margin: 0;">
+                <thead>
+                  <tr>
+                    <th style="width: 60px; text-align: center;">Sr#</th>
+                    <th>Image Thumbnail &bull; Filename</th>
+                    <th style="width: 120px; text-align: center;">Sort ID</th>
+                    <th style="width: 100px; text-align: center;">Delete</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td style="text-align: center; font-weight: 700;">1</td>
+                    <td>
+                      <div style="display: flex; align-items: center; gap: 10px;">
+                        <a href="../images/sample_attached_scan.jpg" target="_blank" style="display: block; width: 40px; height: 40px; border-radius: 4px; overflow: hidden; border: 1px solid #cbd5e1;">
+                          <img src="../images/sample_attached_scan.jpg" alt="Attachment 1" style="width: 100%; height: 100%; object-fit: cover;">
+                        </a>
+                        <div>
+                          <strong style="color: var(--navy); font-size: 12.5px;">156_321_JZ_01_056_page1.jpg</strong>
+                          <div style="font-size: 11px; color: var(--slate-500);">(1.25 MB &bull; Signed copy)</div>
+                        </div>
+                      </div>
+                    </td>
+                    <td style="text-align: center;">
+                      <input type="text" name="sort_id_1" value="5" class="form-control" style="width: 60px; text-align: center; margin: 0 auto; padding: 2px 6px;">
+                    </td>
+                    <td style="text-align: center;">
+                      <label style="margin: 0; cursor: pointer;">
+                        <input type="checkbox" name="delete_existing_img[]" value="1" style="width: 16px; height: 16px;">
+                      </label>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td style="text-align: center; font-weight: 700;">2</td>
+                    <td>
+                      <div style="display: flex; align-items: center; gap: 10px;">
+                        <a href="../images/sample_attached_drawing.jpg" target="_blank" style="display: block; width: 40px; height: 40px; border-radius: 4px; overflow: hidden; border: 1px solid #cbd5e1;">
+                          <img src="../images/sample_attached_drawing.jpg" alt="Attachment 2" style="width: 100%; height: 100%; object-fit: cover;">
+                        </a>
+                        <div>
+                          <strong style="color: var(--navy); font-size: 12.5px;">drawing_AR02_revA_basement.jpg</strong>
+                          <div style="font-size: 11px; color: var(--slate-500);">(2.1 MB &bull; Drawing scan)</div>
+                        </div>
+                      </div>
+                    </td>
+                    <td style="text-align: center;">
+                      <input type="text" name="sort_id_2" value="5" class="form-control" style="width: 60px; text-align: center; margin: 0 auto; padding: 2px 6px;">
+                    </td>
+                    <td style="text-align: center;">
+                      <label style="margin: 0; cursor: pointer;">
+                        <input type="checkbox" name="delete_existing_img[]" value="2" style="width: 16px; height: 16px;">
+                      </label>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Upload New Additional Images -->
+          <div>
+            <label class="form-label" style="font-size: 12.5px;">Upload Additional Images / Scans:</label>
+            <label class="upload-dropzone" for="file" style="padding: 18px; border: 2px dashed #cbd5e1; border-radius: 8px; text-align: center; display: block; cursor: pointer; background: #f8fafc;">
+              <div class="upload-icon" style="font-size: 24px; color: var(--primary); margin-bottom: 6px;">📁</div>
+              <strong style="font-size: 13px; color: var(--navy);">Click to Select More Images</strong>
+              <p style="font-size: 11px; color: var(--slate-500); margin: 3px 0 0 0;">Upload additional document pictures (.jpg, .png)</p>
+              <input type="file" name="file[]" id="file" multiple accept="image/*">
+            </label>
+            <div id="imagePreviewContainer" class="preview-grid" style="display: none; margin-top: 10px;"></div>
+          </div>
+
+        </div>
+
+        <div class="card-footer" style="padding: 14px 20px; background: #f8fafc; border-top: 1px solid var(--slate-200); display: flex; justify-content: flex-end; gap: 10px;">
+          <a href="view_document.html" class="btn btn-secondary">Cancel</a>
+          <button type="submit" class="btn btn-primary" style="padding: 8px 24px; font-weight: 600;">
+            Save Changes
+          </button>
+        </div>
+      </div>
+
+    </form>
+
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="app-footer" style="text-align: center;">
+    <div class="container">
+      &copy; 2026 National Engineering Services Pakistan (Pvt.) Limited. All rights reserved.
+    </div>
+  </footer>
+
+  <script src="../assets/js/app.js?v=5.3"></script>
+  <script>
+    (function () {
+      const p = new URLSearchParams(window.location.search);
+      const setVal = (id, val) => { const el = document.getElementById(id); if (el && val) el.value = val; };
+      setVal('ref_no', p.get('ref'));
+      setVal('File_No', p.get('diary'));
+      setVal('doc_from', p.get('from'));
+      setVal('doc_to', p.get('to'));
+      setVal('subject', p.get('subject'));
+      if (p.get('delivery')) setVal('Delivery', p.get('delivery'));
+      if (p.get('job')) {
+        const jobSel = document.getElementById('job_no');
+        if (jobSel && Array.from(jobSel.options).some(o => o.value === p.get('job'))) jobSel.value = p.get('job');
+      }
+      if (p.get('date') && p.get('date').includes('-')) {
+        const parts = p.get('date').split('-');
+        if (parts.length === 3) { setVal('year', parts[0]); setVal('month', parts[1]); setVal('day', parts[2]); }
+      }
+    })();
+  </script>
+
+</body>
+</html>

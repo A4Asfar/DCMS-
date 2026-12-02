@@ -1,0 +1,127 @@
+<?php
+/**
+ * SAVE NEW CORRESPONDENCE DOCUMENT (INCOMING / OUTGOING)
+ */
+
+date_default_timezone_set('Asia/Karachi');
+
+$dataFile = __DIR__ . '/../data/dispatches.json';
+$uploadDir = __DIR__ . '/../uploads/';
+
+if (!is_dir($uploadDir)) {
+    mkdir($uploadDir, 0777, true);
+}
+
+// Load existing documents
+$dispatches = [];
+if (file_exists($dataFile)) {
+    $raw = file_get_contents($dataFile);
+    $dispatches = json_decode($raw, true) ?: [];
+}
+
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    $ref_no = trim($_POST['ref_no'] ?? '');
+    $job_no = trim($_POST['job_no'] ?? '');
+    $access = trim($_POST['access'] ?? 'All');
+    $type = trim($_POST['type'] ?? 'Letter');
+    $delivery = trim($_POST['Delivery'] ?? 'Outgoing');
+    $file_no = trim($_POST['File_No'] ?? '');
+    $doc_from = trim($_POST['doc_from'] ?? 'NESPAK');
+    $from_place = trim($_POST['from_place'] ?? 'Islamabad');
+    $doc_to = trim($_POST['doc_to'] ?? '');
+    $to_place = trim($_POST['to_place'] ?? 'Islamabad');
+    
+    $year = trim($_POST['year'] ?? date('Y'));
+    $month = str_pad(trim($_POST['month'] ?? date('m')), 2, '0', STR_PAD_LEFT);
+    $day = str_pad(trim($_POST['day'] ?? date('d')), 2, '0', STR_PAD_LEFT);
+    $docDate = "$year-$month-$day";
+
+    $confidential = !empty($_POST['confidential']) ? 'confidential' : 'standard';
+    $contracts = !empty($_POST['contracts']) ? '1' : '0';
+    $subject = trim($_POST['subject'] ?? '');
+    $sub_subject = trim($_POST['sub_subject'] ?? '');
+
+    // Process file uploads
+    $savedFiles = [];
+    if (!empty($_FILES['file']['name'][0])) {
+        foreach ($_FILES['file']['tmp_name'] as $idx => $tmpName) {
+            if (!empty($tmpName) && is_uploaded_file($tmpName)) {
+                $origName = basename($_FILES['file']['name'][$idx]);
+                $safeName = time() . '_' . rand(100, 999) . '_' . preg_replace('/[^a-zA-Z0-9_\.-]/', '_', $origName);
+                if (move_uploaded_file($tmpName, $uploadDir . $safeName)) {
+                    $savedFiles[] = [
+                        'type' => 'image',
+                        'name' => $origName,
+                        'file' => $safeName
+                    ];
+                }
+            }
+        }
+    }
+
+    if (!empty($_FILES['file_pdf']['name'][0])) {
+        foreach ($_FILES['file_pdf']['tmp_name'] as $idx => $tmpName) {
+            if (!empty($tmpName) && is_uploaded_file($tmpName)) {
+                $origName = basename($_FILES['file_pdf']['name'][$idx]);
+                $safeName = time() . '_pdf_' . rand(100, 999) . '_' . preg_replace('/[^a-zA-Z0-9_\.-]/', '_', $origName);
+                if (move_uploaded_file($tmpName, $uploadDir . $safeName)) {
+                    $savedFiles[] = [
+                        'type' => 'pdf',
+                        'name' => $origName,
+                        'file' => $safeName
+                    ];
+                }
+            }
+        }
+    }
+
+    // Determine dispatch number if outgoing
+    $dispatchNo = 'D-' . rand(405, 999);
+    if ($delivery === 'Outgoing') {
+        $maxSeq = 842;
+        foreach ($dispatches as $d) {
+            if (isset($d['dispatch_no']) && preg_match('/DMS-\d{4}-DISP-(\d+)/', $d['dispatch_no'], $matches)) {
+                $num = intval($matches[1]);
+                if ($num > $maxSeq) $maxSeq = $num;
+            }
+        }
+        $dispatchNo = sprintf("DMS-%s-DISP-%04d", date('Y'), $maxSeq + 1);
+    }
+
+    $newEntry = [
+        'id' => 'doc_' . time() . '_' . rand(100, 999),
+        'dispatch_no' => $dispatchNo,
+        'ref_no' => $ref_no,
+        'job_no' => $job_no,
+        'access' => $access,
+        'type' => $type,
+        'delivery' => $delivery,
+        'file_no' => $file_no,
+        'doc_from' => $doc_from,
+        'from_place' => $from_place,
+        'doc_to' => $doc_to,
+        'to_place' => $to_place,
+        'date' => $docDate,
+        'confidential' => $confidential,
+        'contracts' => $contracts,
+        'subject' => $subject,
+        'sub_subject' => $sub_subject,
+        'shared_gm' => '1',
+        'issued_by' => 'Engr. Mukhtar Ahmad',
+        'created_at' => date('Y-m-d H:i:s'),
+        'files' => $savedFiles
+    ];
+
+    array_unshift($dispatches, $newEntry);
+    file_put_contents($dataFile, json_encode($dispatches, JSON_PRETTY_PRINT));
+
+    if ($delivery === 'Incoming') {
+        header("Location: view_incoming_documents.html?saved=1");
+    } else {
+        header("Location: view_all_documents.html?saved=1");
+    }
+    exit;
+}
+
+header("Location: view_all_documents.html");
+exit;

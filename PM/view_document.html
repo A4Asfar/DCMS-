@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>&#8203;</title>
+  
+  <!-- Shared Modern Stylesheet with Cache-Busting -->
+  <link rel="stylesheet" href="../assets/css/main.css?v=7.3">
+</head>
+<body>
+  <!-- ==================== TOP BANNER (RESPONSIVE AUTO-ADJUST) ==================== -->
+  <div class="top-banner-bar">
+    <div class="dms-banner-inner">
+      <div class="dms-banner-brand">
+        <div>
+          <div class="dms-banner-title">Digital Correspondence Management System (DCMS)</div>
+          <div class="dms-banner-subtitle">Secure Correspondence</div>
+        </div>
+      </div>
+      <div class="dms-banner-tag" style="width: 164px; height: 84px; padding: 0; background: #ffffff; border: 2px solid #bbf7d0; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.2); overflow: hidden; display: flex; align-items: center; justify-content: center;">
+        <img src="../images/dcms_banner_icon.jpg" alt="DCMS Portal" style="width: 100%; height: 100%; object-fit: cover; display: block;">
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== TOP NAVIGATION BAR ==================== -->
+  <header class="app-header">
+    <div class="container navbar">
+      
+      <a href="dashboard.html" class="brand-wrapper" title="DCMS Dashboard">
+        <div class="brand-text">DASHBOARD</div>
+      </a>
+
+      <!-- Mobile Hamburger Button -->
+      <button class="hamburger" id="hamburgerBtn" aria-label="Toggle navigation">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+
+      <!-- Navigation Links (Streamlined Corporate Order) -->
+      <nav class="nav-menu" id="navMenu">
+                <a href="view_Dispatch_number.html" class="nav-link">ADD DISPATCH NO.</a>
+        <a href="view_dispatch_report.html" class="nav-link">DISPATCH REPORTS</a>
+        <a href="add_document.html" class="nav-link">ADD DOCUMENTS</a>
+        <a href="view_search.html" class="nav-link">SEARCH DOCUMENTS</a>
+        <a href="restore_documents.html" class="nav-link">RESTORE DOCUMENTS</a>
+
+        
+        <div class="user-profile">
+          <a href="profile.html" class="nav-link">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+              <circle cx="12" cy="7" r="4"></circle>
+            </svg>
+            <span>PROFILE</span>
+          </a>
+        </div>
+      </nav>
+
+    </div>
+  </header>
+
+  <!-- ==================== MAIN CONTENT AREA ==================== -->
+  <main class="container" style="flex: 1;">
+    
+    <div class="page-header no-print">
+      <div></div>
+      <div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap;">
+        <button onclick="window.print()" class="btn btn-primary btn-sm">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="6 9 6 2 18 2 18 9"></polyline>
+            <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+            <rect x="6" y="14" width="12" height="8"></rect>
+          </svg>
+          Print Official Dossier
+        </button>
+        <a href="../DBDocs/" target="_blank" class="btn btn-secondary btn-sm">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="7 10 12 15 17 10"></polyline>
+            <line x1="12" y1="15" x2="12" y2="3"></line>
+          </svg>
+          Official PDF
+        </a>
+        <a href="edit_document.html" id="editDossierBtn" class="btn btn-secondary btn-sm">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 20h9"></path>
+            <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
+          </svg>
+          Edit
+        </a>
+        <a href="view_search.html" onclick="if(document.referrer && document.referrer.indexOf(window.location.host) !== -1 && document.referrer.indexOf('edit_document') === -1){ event.preventDefault(); window.history.back(); }" class="btn btn-secondary btn-sm">&larr; Back to List</a>
+      </div>
+    </div>
+
+    <!-- ==================== EXECUTIVE OFFICIAL DOSSIER SHEET (CEO READY) ==================== -->
+    <div class="executive-sheet">
+      
+      <!-- 1. Formal Letterhead Header -->
+      <div class="executive-letterhead">
+        <div class="executive-brand-block">
+          <div class="executive-crest">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+              <path d="M9 12l2 2 4-4"></path>
+            </svg>
+          </div>
+          <div>
+            <div class="executive-org-name">NATIONAL ENGINEERING SERVICES PAKISTAN (PVT.) LIMITED</div>
+            <div class="executive-org-sub" style="font-size: 13px; letter-spacing: 1.2px; font-weight: 800;">DIGITAL CORRESPONDENCE MANAGEMENT SYSTEM (DCMS)</div>
+            <div class="executive-org-meta">Islamabad Office</div>
+          </div>
+        </div>
+
+        <div class="executive-seal-block">
+          <div style="text-align: right;">
+            <div style="font-size: 10px; font-weight: 700; text-transform: uppercase; color: var(--slate-500); letter-spacing: 0.5px;">Document Type</div>
+            <div id="specType" style="font-size: 15px; font-weight: 800; color: var(--navy);">Letter</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. Hero Reference Ribbon -->
+      <div class="executive-hero-strip">
+        <div>
+          <div class="executive-ref-title">Official Document Reference Number</div>
+          <div class="executive-ref-code">
+            <span id="dossierHeroRef">156/321/JZ/01/056</span>
+          </div>
+        </div>
+
+        <div class="executive-badges-group">
+          <div style="text-align: right; margin-right: 14px;">
+            <div style="font-size: 10.5px; font-weight: 700; text-transform: uppercase; color: var(--slate-500); letter-spacing: 0.5px;">Job No.</div>
+            <div id="dossierHeroJob" style="font-size: 15px; font-weight: 800; color: var(--navy);">99</div>
+          </div>
+          <div style="text-align: right; border-left: 1px solid #cbd5e1; padding-left: 14px;">
+            <div style="font-size: 10.5px; font-weight: 700; text-transform: uppercase; color: var(--slate-500); letter-spacing: 0.5px;">Issue Date</div>
+            <div id="dossierHeroDate" style="font-size: 14px; font-weight: 700; color: #059669;">2026-11-03</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. Executive Dossier Body -->
+      <div class="executive-content-body">
+        
+        <!-- 1. Official Transmission Routing Card (From / To with Places) -->
+        <div class="executive-routing-card" style="margin-bottom: 18px;">
+          <div class="executive-route-box">
+            <span class="executive-route-role role-from">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"></circle><polyline points="12 8 8 12 12 16"></polyline><line x1="16" y1="12" x2="8" y2="12"></line></svg>
+              Document From
+            </span>
+            <div id="routeFromName" class="executive-route-title">Jahan zaib, Resident Engineer</div>
+            <div id="routeFromPlace" class="executive-route-desc">From Place: Islamabad</div>
+          </div>
+
+          <div class="executive-route-connector">
+            <span id="routeDeliveryPill" class="route-pill">Incoming</span>
+            <svg width="36" height="18" viewBox="0 0 36 18" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="2" y1="9" x2="30" y2="9" stroke-dasharray="3 3"></line>
+              <polyline points="24 3 30 9 24 15"></polyline>
+            </svg>
+          </div>
+
+          <div class="executive-route-box">
+            <span class="executive-route-role role-to">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"></circle><polyline points="12 8 16 12 12 16"></polyline><line x1="8" y1="12" x2="16" y2="12"></line></svg>
+              Document To
+            </span>
+            <div id="routeToName" class="executive-route-title">Salman Shahid</div>
+            <div id="routeToPlace" class="executive-route-desc">To Place: Islamabad</div>
+          </div>
+        </div>
+
+        <!-- 2. Official Subject & Sub-Subject Box -->
+        <div class="executive-brief-box">
+          <div class="executive-brief-label">Subject &amp; Sub-Subject</div>
+          <div id="briefSubject" class="executive-brief-heading" style="font-size: 15px; margin-bottom: 4px;">
+            Subject: Sludge Tank
+          </div>
+          <div id="briefSubSubject" style="font-size: 13px; font-weight: 600; color: #059669; margin-bottom: 8px;">
+            Sub-Subject: RESIDENT SUPERVISION SERVICES FOR CONSTRUCTION OF JINNAH HALL AT ISLAMABAD
+          </div>
+          <div class="executive-brief-remarks" style="line-height: 1.5; font-size: 12.5px;">
+            <strong style="color: var(--navy); text-transform: uppercase; letter-spacing: 0.5px;">Correspondence Text / Keywords:</strong><br>
+            <span id="briefKeywords">Dear Sir, It is stated that we have received revised drawing No. AR-02 (Rev.A) - copy enclosed, via whatsapp on 02-11-2026 through Mr. Zaeem (Designer- M/s ACES), wherein sludge tank of size (8'-0" x 6'-0" x 10'-0") at Grid C-D/24-25 is marked in the valet room. However, the raft steel at the said location already executed, this belated requirement in the valet room at this time is not possible to place as per current site conditions. The same may be discussed with the designer for the decision at the earliest as no wet area is mentioned in the valet room; the necessity of the sludge tank is not clear.<br>
+            Casting of 41 pour of raft concrete from Grid: C-W/18-19 to 25 is scheduled tomorrow morning i.e. 04 November, 2026.</span>
+          </div>
+        </div>
+
+        <!-- 3. Contracts Documents Bar (Placed below Subject/Keywords and above PDF) -->
+        <div class="spec-cell" style="margin-top: 14px; display: flex; align-items: center; justify-content: flex-start; gap: 10px; padding: 10px 16px; border-radius: 8px; page-break-inside: avoid;">
+          <div class="spec-cell-label" style="margin: 0; font-size: 11px; font-weight: 700;">Contracts Documents:</div>
+          <div id="specContracts" class="spec-cell-value" style="font-size: 13px; font-weight: 700;">0 (No)</div>
+        </div>
+
+        <!-- 4. Official PDF Document Section (Styled to match DCMS Emerald/Navy UI; shows actual PDF name on screen & print) -->
+        <div style="margin-top: 16px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; padding: 14px 18px; background: linear-gradient(135deg, #f0fdf9 0%, #ffffff 100%); border: 1.5px solid #a7f3d0; border-left: 4.5px solid #059669; border-radius: 10px; page-break-inside: avoid;">
+          <div style="display: flex; align-items: center; gap: 10px;">
+            <span class="no-print" style="display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; background: #dc2626; color: #fff; font-size: 10px; font-weight: 800; border-radius: 6px; letter-spacing: 0.5px; flex-shrink: 0; box-shadow: 0 2px 6px rgba(220,38,38,0.22);">PDF</span>
+            <div>
+              <div style="font-size: 10.5px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.7px; color: #059669;">Official PDF Document</div>
+              <div class="no-print" style="font-size: 13.5px; font-weight: 700; color: var(--navy); margin-top: 1px;">
+                <a id="dossierPdfLink" href="../DBDocs/Asfar_Amir_Simple_Resume_v3.pdf" target="_blank" style="color: var(--navy); text-decoration: none;">
+                  Asfar_Amir_Simple_Resume_v3.pdf
+                </a>
+              </div>
+              <span id="dossierPdfPrint" class="print-only" style="display: none; font-size: 9.5pt; font-weight: 700; color: #000000; margin-top: 2px;">
+                Asfar_Amir_Simple_Resume_v3.pdf (Attached with this document)
+              </span>
+            </div>
+          </div>
+          <a href="../DBDocs/Asfar_Amir_Simple_Resume_v3.pdf" target="_blank" class="btn btn-primary btn-sm no-print" style="padding: 6px 14px; font-size: 12px; font-weight: 600; display: inline-flex; align-items: center; gap: 6px;">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+            Open PDF Document
+          </a>
+        </div>
+
+        <!-- ==================== ATTACHED IMAGES INFORMATION (SAME AS PROTOTYPE) ==================== -->
+        <!-- User Requirement: Template prototype same rakho, PDF par click karne par hi open ho, aur attachments nicha show hon -->
+        <div class="card no-print" style="margin-top: 22px; border: 1.5px solid #cbd5e1; border-radius: 10px; overflow: hidden; box-shadow: none;">
+          <div class="card-header" style="background: linear-gradient(to right, #f8fafc, #edf2f7); padding: 12px 18px; border-bottom: 1.5px solid #cbd5e1; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;">
+            <div style="font-weight: 800; font-size: 14.5px; color: var(--navy); display: flex; align-items: center; gap: 8px;">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color: var(--primary);">
+                <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                <polyline points="21 15 16 10 5 21"></polyline>
+              </svg>
+              Attached Images Information
+            </div>
+            <span class="badge badge-incoming" style="font-weight: 700;">2 Files Attached</span>
+          </div>
+          <div class="card-body" style="padding: 0;">
+            <div class="table-responsive" style="margin: 0; border: none;">
+              <table class="custom-table" style="margin: 0;">
+                <thead>
+                  <tr>
+                    <th style="width: 70px; text-align: center;">Sr#</th>
+                    <th>image</th>
+                    <th style="width: 140px; text-align: center;">Sort ID</th>
+                    <th style="width: 110px; text-align: center;">Delete</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td style="text-align: center; font-weight: 700;">1</td>
+                    <td>
+                      <div style="display: flex; align-items: center; gap: 12px;">
+                        <a href="../images/sample_attached_scan.jpg" target="_blank" style="display: block; width: 48px; height: 48px; border-radius: 6px; overflow: hidden; border: 1.5px solid #cbd5e1; flex-shrink: 0; background: #ffffff;">
+                          <img src="../images/sample_attached_scan.jpg" alt="Attachment 1" style="width: 100%; height: 100%; object-fit: cover;">
+                        </a>
+                        <div>
+                          <div style="font-weight: 700; font-size: 13px; color: var(--navy);">
+                            <a href="../images/sample_attached_scan.jpg" target="_blank" style="color: var(--navy); text-decoration: underline;">
+                              156_321_JZ_01_056_page1.jpg
+                            </a>
+                          </div>
+                          <span style="font-size: 11.5px; color: var(--slate-500);">Resident Supervision Letter Signed Copy (1.25 MB)</span>
+                        </div>
+                      </div>
+                    </td>
+                    <td style="text-align: center;">
+                      <input type="text" name="sort_id_1" value="5" class="form-control" style="width: 60px; text-align: center; margin: 0 auto; padding: 3px 6px; font-weight: 700;">
+                    </td>
+                    <td style="text-align: center;">
+                      <input type="checkbox" name="delete_attach[]" value="1" class="delete-attach-chk" style="width: 16px; height: 16px; cursor: pointer;">
+                    </td>
+                  </tr>
+                  <tr>
+                    <td style="text-align: center; font-weight: 700;">2</td>
+                    <td>
+                      <div style="display: flex; align-items: center; gap: 12px;">
+                        <a href="../images/sample_attached_drawing.jpg" target="_blank" style="display: block; width: 48px; height: 48px; border-radius: 6px; overflow: hidden; border: 1.5px solid #cbd5e1; flex-shrink: 0; background: #ffffff;">
+                          <img src="../images/sample_attached_drawing.jpg" alt="Attachment 2" style="width: 100%; height: 100%; object-fit: cover;">
+                        </a>
+                        <div>
+                          <div style="font-weight: 700; font-size: 13px; color: var(--navy);">
+                            <a href="../images/sample_attached_drawing.jpg" target="_blank" style="color: var(--navy); text-decoration: underline;">
+                              drawing_AR02_revA_basement.jpg
+                            </a>
+                          </div>
+                          <span style="font-size: 11.5px; color: var(--slate-500);">Architectural Drawing &bull; Basement Plan Sludge Tank Detail (2.1 MB)</span>
+                        </div>
+                      </div>
+                    </td>
+                    <td style="text-align: center;">
+                      <input type="text" name="sort_id_2" value="5" class="form-control" style="width: 60px; text-align: center; margin: 0 auto; padding: 3px 6px; font-weight: 700;">
+                    </td>
+                    <td style="text-align: center;">
+                      <input type="checkbox" name="delete_attach[]" value="2" class="delete-attach-chk" style="width: 16px; height: 16px; cursor: pointer;">
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            
+            <!-- Table Action Buttons (Prototype Alignment) -->
+            <div style="padding: 10px 18px; background: #f8fafc; border-top: 1px solid #e2e8f0; display: flex; justify-content: flex-end; align-items: center; gap: 14px;">
+              <div style="font-size: 12px;">
+                <a href="javascript:void(0)" onclick="document.querySelectorAll('.delete-attach-chk').forEach(c=>c.checked=true)" style="color: #2563eb; text-decoration: underline; margin-right: 8px;">Check All</a>
+                <span style="color: #cbd5e1;">|</span>
+                <a href="javascript:void(0)" onclick="document.querySelectorAll('.delete-attach-chk').forEach(c=>c.checked=false)" style="color: #2563eb; text-decoration: underline; margin-left: 8px;">Uncheck All</a>
+              </div>
+              <button type="button" class="btn btn-secondary btn-sm" style="padding: 4px 14px; font-size: 12px; border-color: #fca5a5; color: #dc2626;" onclick="alert('Select items to remove or edit in Edit Document')">
+                Delete
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- ==================== SCREEN ONLY: FULL DOCUMENT VISUAL PREVIEWS ==================== -->
+        <div class="screen-only-attachments no-print" style="margin-top: 24px;">
+          <div style="font-size: 14px; font-weight: 700; color: var(--navy); margin-bottom: 14px; display: flex; align-items: center; gap: 8px;">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color: var(--primary);">
+              <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+              <circle cx="12" cy="12" r="3"></circle>
+            </svg>
+            Attached Document Images &amp; Drawings (Screen View):
+          </div>
+
+          <div style="display: flex; gap: 24px; justify-content: center; flex-wrap: wrap;">
+            <!-- Attachment 1 Card -->
+            <div class="attachment-card" style="width: 460px; max-width: 100%; box-shadow: 0 4px 14px rgba(0,0,0,0.06); border-radius: 10px; overflow: hidden; border: 1.5px solid #cbd5e1; background: #ffffff;">
+              <div style="background: #f8fafc; padding: 10px 14px; border-bottom: 1px solid #e2e8f0; font-weight: 700; font-size: 12.5px; color: var(--navy); display: flex; justify-content: space-between; align-items: center;">
+                <span>Attachment #1: Official Signed Letter</span>
+                <a href="../images/sample_attached_scan.jpg" target="_blank" class="btn btn-secondary btn-sm" style="padding: 2px 8px; font-size: 11px;">Zoom Full</a>
+              </div>
+              <a href="../images/sample_attached_scan.jpg" target="_blank" style="display: block; max-height: 480px; overflow: hidden; text-align: center; background: #f8fafc; cursor: zoom-in;">
+                <img src="../images/sample_attached_scan.jpg" alt="Attachment 1" style="width: 100%; height: auto; object-fit: contain;">
+              </a>
+            </div>
+
+            <!-- Attachment 2 Card -->
+            <div class="attachment-card" style="width: 460px; max-width: 100%; box-shadow: 0 4px 14px rgba(0,0,0,0.06); border-radius: 10px; overflow: hidden; border: 1.5px solid #cbd5e1; background: #ffffff;">
+              <div style="background: #f8fafc; padding: 10px 14px; border-bottom: 1px solid #e2e8f0; font-weight: 700; font-size: 12.5px; color: var(--navy); display: flex; justify-content: space-between; align-items: center;">
+                <span>Attachment #2: Architectural Drawing AR-02</span>
+                <a href="../images/sample_attached_drawing.jpg" target="_blank" class="btn btn-secondary btn-sm" style="padding: 2px 8px; font-size: 11px;">Zoom Full</a>
+              </div>
+              <a href="../images/sample_attached_drawing.jpg" target="_blank" style="display: block; max-height: 480px; overflow: hidden; text-align: center; background: #f8fafc; cursor: zoom-in;">
+                <img src="../images/sample_attached_drawing.jpg" alt="Attachment 2" style="width: 100%; height: auto; object-fit: contain;">
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- ==================== PRINT ONLY: CLEAN TEXT ATTACHMENTS SUMMARY (SEPARATE FROM PDF) ==================== -->
+        <!-- In print mode, heavy image pictures do not print; only this clean official attached documents list prints -->
+        <div class="print-only-attachment-summary">
+          <div style="font-weight: 800; font-size: 9.5pt; color: #000000; text-transform: uppercase; margin-bottom: 6px; border-bottom: 1.5px solid #000000; padding-bottom: 3px;">
+            Attached Documents &amp; Images (Recorded in DCMS):
+          </div>
+          <div style="font-size: 9pt; color: #000000; line-height: 1.7;">
+            <div>&bull; <strong>156_321_JZ_01_056_page1.jpg</strong> <span style="color: #334155;">(Attached with this document)</span></div>
+            <div>&bull; <strong>drawing_AR02_revA_basement.jpg</strong> <span style="color: #334155;">(Attached with this document)</span></div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="app-footer" style="text-align: center;">
+    <div class="container">
+      &copy; 2026 National Engineering Services Pakistan (Pvt.) Limited. All rights reserved.
+    </div>
+  </footer>
+
+  <script src="../assets/js/app.js?v=5.3"></script>
+  <script>
+    (function () {
+      const params = new URLSearchParams(window.location.search);
+      const ref = params.get('ref');
+      const delivery = params.get('delivery') || ((document.referrer.includes('view_all_documents') || document.referrer.includes('view_dispatch_report')) ? 'Outgoing' : '');
+      const docType = params.get('type') || 'Letter';
+      const job = params.get('job');
+      const diary = params.get('diary');
+      const date = params.get('date');
+      const from = params.get('from');
+      const to = params.get('to');
+      const subject = params.get('subject');
+
+      if (delivery) {
+        const isOut = delivery.toLowerCase() === 'outgoing';
+        const badge = document.getElementById('dossierBadgeType');
+        if (badge) {
+          badge.className = isOut ? 'badge badge-outgoing' : 'badge badge-incoming';
+          badge.textContent = (isOut ? 'Outgoing' : 'Incoming') + ' ' + docType;
+        }
+        const specDel = document.getElementById('specDelivery');
+        if (specDel) specDel.textContent = isOut ? 'Outgoing' : 'Incoming';
+        const pill = document.getElementById('routeDeliveryPill');
+        if (pill) pill.textContent = isOut ? 'Outgoing' : 'Incoming';
+      }
+
+      const setTxt = (id, val) => { const el = document.getElementById(id); if (el && val) el.textContent = val; };
+      if (ref) { setTxt('dossierHeroRef', ref); setTxt('specRef', ref); }
+      if (job) { setTxt('dossierHeroJob', job); setTxt('specJob', job); }
+      if (diary) { setTxt('dossierHeroFile', diary); setTxt('specFileNo', diary); }
+      if (date) { setTxt('dossierHeroDate', date); setTxt('specDate', date); }
+      if (from) { setTxt('routeFromName', from); setTxt('specDocFrom', from); }
+      if (to) { setTxt('routeToName', to); setTxt('specDocTo', to); }
+      if (subject) { setTxt('briefSubject', 'Subject: ' + subject); }
+
+      const editBtn = document.getElementById('editDossierBtn');
+      if (editBtn && window.location.search) {
+        editBtn.href = 'edit_document.html' + window.location.search;
+      }
+    })();
+  </script>
+
+</body>
+</html>

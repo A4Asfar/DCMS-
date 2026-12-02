@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Get Dispatch Number - DCMS (Digital Correspondence Management System)</title>
+  
+  <!-- Shared Modern Stylesheet with Cache Busting -->
+  <link rel="stylesheet" href="../assets/css/main.css?v=7.1">
+</head>
+<body>
+  <!-- ==================== TOP BANNER (RESPONSIVE AUTO-ADJUST) ==================== -->
+  <div class="top-banner-bar">
+    <div class="dms-banner-inner">
+      <div class="dms-banner-brand">
+        <div>
+          <div class="dms-banner-title">DIGITAL CORRESPONDENCE MANAGEMENT SYSTEM (DCMS)</div>
+          <div class="dms-banner-subtitle">SECURE CORRESPONDENCE</div>
+        </div>
+      </div>
+      <div class="dms-banner-tag" style="width: 164px; height: 84px; padding: 0; background: #ffffff; border: 2px solid #bbf7d0; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.2); overflow: hidden; display: flex; align-items: center; justify-content: center;">
+        <img src="../images/dcms_banner_icon.jpg" alt="DCMS Portal" style="width: 100%; height: 100%; object-fit: cover; display: block;">
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== TOP NAVIGATION BAR ==================== -->
+  <header class="app-header">
+    <div class="container navbar">
+      
+      <!-- Brand Logo & Title -->
+      <a href="dashboard.html" class="brand-wrapper" title="DCMS Dashboard">
+        <div class="brand-text">DASHBOARD</div>
+      </a>
+
+      <!-- Mobile Hamburger Button -->
+      <button class="hamburger" id="hamburgerBtn" aria-label="Toggle navigation">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+
+      <!-- Navigation Links (Streamlined Corporate Order) -->
+      <nav class="nav-menu" id="navMenu">
+                <a href="view_Dispatch_number.html" class="nav-link active">ADD DISPATCH NO.</a>
+        <a href="view_dispatch_report.html" class="nav-link">DISPATCH REPORTS</a>
+        <a href="add_document.html" class="nav-link">ADD DOCUMENTS</a>
+        <a href="view_search.html" class="nav-link">SEARCH DOCUMENTS</a>
+        <a href="restore_documents.html" class="nav-link">RESTORE DOCUMENTS</a>
+
+        
+        <div class="user-profile">
+          <a href="profile.html" class="nav-link">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+              <circle cx="12" cy="7" r="4"></circle>
+            </svg>
+            <span>PROFILE</span>
+          </a>
+        </div>
+      </nav>
+
+    </div>
+  </header>
+
+  <!-- ==================== GM CONSULTATION ADVISORY MODAL ==================== -->
+  <div class="modal-overlay" id="gmConsultationModal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>⚠️ Policy Notification: GM / Head Consultation</h3>
+        <button type="button" class="modal-close" id="closeGmModalBtn">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p style="margin-bottom: 12px;">
+          Please select <strong>"Yes"</strong> under <em><strong>"Ensure GM/Head is Informed?"</strong></em> to proceed with the issuance of the Dispatch Number for all future correspondence.
+        </p>
+        <p style="color: var(--slate-600); font-size: 13px;">
+          Furthermore, all important correspondence, including contractual letters and notices pertaining to the projects, shall be issued in consultation with the GM/Head.
+        </p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-primary btn-sm" onclick="document.getElementById('gmConsultationModal').classList.remove('active');">
+          Understood & Acknowledged
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MAIN CONTENT AREA ==================== -->
+  <main class="container" style="flex: 1;">
+    
+    <!-- DYNAMIC ISSUE SUCCESS BANNER -->
+    <div id="dispatchSuccessBanner" style="display: none; margin-bottom: 20px;"></div>
+
+    <!-- ========================================================
+         DISPATCH FORM
+         Senior Developer: Point 'action' to your PHP dispatch script
+         ======================================================== -->
+    <form id="dispatchForm" name="form1" method="POST" action="generate_dispatch.php" enctype="multipart/form-data">
+      <input type="hidden" name="id" value="">
+      <input type="hidden" name="Delivery" value="Outgoing">
+      <input type="hidden" name="From_place" value="Islamabad">
+      <input type="hidden" name="date1" value="">
+
+      <div class="workspace-layout" style="margin-bottom: 24px; align-items: stretch; margin-top: 10px;">
+        <div style="display: flex; flex-direction: column;">
+
+          <!-- CARD 1: DISPATCH DETAILS -->
+          <div class="card" style="flex: 1; display: flex; flex-direction: column; margin-bottom: 0;">
+            <div class="card-header" style="background: linear-gradient(to right, #ffffff, #f8fafc); padding: 14px 20px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
+              <div class="card-title" style="display: flex; align-items: center; gap: 8px; font-size: 15px;">
+                <span>📮</span> Official Diary / Dispatch No.
+              </div>
+              <div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap;">
+                <a href="view_dispatch_report.html" class="btn btn-secondary btn-sm" style="display: inline-flex; align-items: center; gap: 4px;">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color:var(--primary);"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline></svg>
+                  Dispatch Report
+                </a>
+                <a href="dashboard.html" class="btn btn-secondary btn-sm">&larr; Back to Dashboard</a>
+              </div>
+            </div>
+            <div class="card-body" style="flex: 1;">
+              <div class="form-grid">
+
+                <!-- ROW 1: REF NO & GM HEAD INFORMED (2-COLUMN GRID) -->
+                <div class="col-6 form-group">
+                  <label for="ref_no" class="form-label required">Reference Number:</label>
+                  <input type="text" name="ref_no" id="ref_no" class="form-control" placeholder="e.g. NESPAK/1001/01" required>
+                  <input type="hidden" name="ref_no2" id="ref_no2" value="">
+                  <span id="check-username" style="font-size: 12px; color: var(--primary);"></span>
+                </div>
+
+                <div class="col-6 form-group">
+                  <label for="SharedGM" class="form-label required">Ensure GM / Head is Informed?</label>
+                  <select name="SharedGM" id="SharedGM" class="form-control" required>
+                    <option value="">-- Select Status --</option>
+                    <option value="1">Yes — GM / Head Informed (Allow Dispatch #)</option>
+                    <option value="0">No — Not Shared with GM / Head (Blocked)</option>
+                  </select>
+                </div>
+
+                <!-- ROW 2: JOB NUMBER & DOCUMENT TYPE (2-COLUMN GRID) -->
+                <div class="col-6 form-group">
+                  <label for="job_no" class="form-label required">Job Number:</label>
+                  <select name="job_no" id="job_no" class="form-control" required>
+                    <option value="">-- Select Job Number --</option>
+                    <option value="1001">Job 1001 - Infrastructure Project</option>
+                    <option value="1002">Job 1002 - Highway Expansion</option>
+                    <option value="1003">Job 1003 - Water Treatment Plant</option>
+                  </select>
+                </div>
+
+                <div class="col-6 form-group">
+                  <label for="type" class="form-label required">Document Type:</label>
+                  <select name="type" id="type" class="form-control" required>
+                    <option value="">-- Select Document Type --</option>
+                    <option value="Letter">Letter</option>
+                    <option value="Memo">Memo</option>
+                    <option value="Fax">Fax</option>
+                    <option value="Email">Email</option>
+                  </select>
+                </div>
+
+                <!-- ROW 3: CONFIDENTIAL STATUS -->
+                <div class="col-12 form-group">
+                  <label class="form-label">Confidential Status:</label>
+                  <div style="background: var(--slate-50); border: 1px solid var(--slate-200); border-radius: var(--radius); padding: 8px 12px; display: flex; align-items: center; min-height: 40px;">
+                    <label class="checkbox-label" style="margin: 0; font-size: 13px; font-weight: 600; color: var(--navy); cursor: pointer;">
+                      <input type="checkbox" name="confidential" id="confidential" value="1">
+                      <span>🔒 Mark as Confidential Dispatch (GM / Head Report)</span>
+                    </label>
+                  </div>
+                </div>
+
+                <!-- DYNAMIC RECIPIENTS SECTION -->
+                <div class="col-12" style="border-top: 1px dashed var(--slate-200); padding-top: 14px; margin-top: 4px;">
+                  <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+                    <label class="form-label required" style="font-size: 14px; margin-bottom: 0;">
+                      Recipients List (Multi-Recipient Supported):
+                    </label>
+                    <div style="display: flex; gap: 8px;">
+                      <button type="button" class="btn btn-secondary btn-sm" id="addRecipientBtn">+ Add Recipient</button>
+                      <button type="button" class="btn btn-danger btn-sm" id="removeRecipientBtn">- Remove</button>
+                    </div>
+                  </div>
+
+                  <!-- Recipient Container (Rows inserted dynamically via JS) -->
+                  <div id="recipientGroup">
+                    <div class="form-grid recipient-row" id="recipientRow_1">
+                      <div class="col-6 form-group">
+                        <label class="form-label required">Document To:</label>
+                        <input name="doc_to1" id="doc_to1" type="text" class="form-control" placeholder="Recipient name or organization" required>
+                      </div>
+                      <div class="col-6 form-group">
+                        <label class="form-label required">Place To (City):</label>
+                        <select name="to_place1" id="to_place1" class="form-control" required>
+                          <option value="">-- Select City --</option>
+                          <option value="Islamabad">Islamabad</option>
+                          <option value="Lahore">Lahore</option>
+                          <option value="Karachi">Karachi</option>
+                          <option value="Peshawar">Peshawar</option>
+                          <option value="Quetta">Quetta</option>
+                        </select>
+                      </div>
+                    </div>
+                  </div>
+
+                </div>
+
+                <!-- Subject -->
+                <div class="col-12 form-group" style="margin-top: 10px;">
+                  <label for="subject" class="form-label required">Subject:</label>
+                  <textarea name="subject" id="subject" class="form-control" rows="3" placeholder="Enter dispatch subject" required></textarea>
+                </div>
+
+                <!-- Sub-Subject -->
+                <div class="col-12 form-group">
+                  <label for="sub_subject" class="form-label">Sub-Subject / Reference Remarks:</label>
+                  <textarea name="sub_subject" id="sub_subject" class="form-control" rows="2" placeholder="Additional remarks or notes (optional)"></textarea>
+                </div>
+
+              </div>
+            </div>
+
+            <!-- GM APPROVAL GATE NOTICE -->
+            <div id="gmGateWarning" style="margin: 0 20px 16px 20px; padding: 10px 14px; background: #fff1f2; border: 1px solid #fecdd3; border-radius: var(--radius); color: #9f1239; font-size: 12.5px; display: flex; align-items: center; justify-content: space-between; gap: 10px;">
+              <span><strong>Dispatch Locked:</strong> Select <strong>"Yes — GM / Head Informed"</strong> above to unlock and generate an official Dispatch Number.</span>
+            </div>
+
+            <div class="card-footer" style="padding: 14px 20px; min-height: 58px; display: flex; align-items: center;">
+              <button type="submit" id="dispatchSubmitBtn" class="btn btn-primary" disabled>
+                <span>💾</span> Save
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- RIGHT PRODUCTIVITY SIDEBAR: LIVE DISPATCH VERIFICATION SLIP & ATTACHMENTS -->
+        <aside class="workspace-sidebar" style="display: flex; flex-direction: column; height: 100%;">
+          <!-- LIVE DISPATCH SLIP -->
+          <div class="card" style="margin-bottom: 0;">
+            <div class="card-header" style="background: var(--white); border-bottom: 1px solid var(--slate-200); padding: 10px 14px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px;">
+              <div class="card-title" style="display: flex; align-items: center; gap: 7px; font-size: 12.5px; white-space: nowrap;">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color:var(--primary);">
+                  <polyline points="22 12 16 12 14 15 10 15 8 12 2 12"></polyline>
+                  <path d="M5.45 5.11L2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"></path>
+                </svg>
+                Live Dispatch Verification
+              </div>
+              <span class="badge" id="liveDispBadge" style="background: #fee2e2; color: var(--danger); font-size: 10.5px; padding: 2px 8px; display: inline-flex; align-items: center;"><span class="pulse-dot-red" id="liveDispDot"></span>Pending GM / Head Gate</span>
+            </div>
+            <div class="card-body" style="padding: 12px 14px;">
+
+              <!-- Dispatch Target Slip Box -->
+              <div style="background: var(--slate-50); border: 1px solid var(--slate-200); border-radius: 6px; padding: 8px 10px; margin-bottom: 8px;">
+                <div style="display: flex; gap: 5px; flex-wrap: wrap;">
+                  <span class="badge" id="liveDispJob" style="background: #e2e8f0; color: #334155; font-size: 10px; padding: 2px 6px;">Job: --</span>
+                  <span class="badge" id="liveDispType" style="background: #f1f5f9; color: #475569; font-size: 10px; padding: 2px 6px;">Type: --</span>
+                  <span class="badge" id="liveDispConf" style="display: none; background: #fef3c7; color: #b45309; font-size: 10px; padding: 2px 6px;">Confidential</span>
+                </div>
+              </div>
+
+              <!-- GM Informed Policy Status -->
+              <div id="liveDispGmBox" style="background: #fff1f2; border: 1px solid #fecdd3; border-radius: 5px; padding: 6px 8px; margin-bottom: 8px; font-size: 11px;">
+                <span id="liveDispGmText" style="color: #9f1239; font-weight: 600;">&#10007; Action Required: Select "Yes &mdash; GM / Head Informed"</span>
+              </div>
+
+              <!-- Routing Details -->
+              <div style="font-size: 11.5px; display: flex; flex-direction: column; gap: 5px; margin-bottom: 8px; border-bottom: 1px solid var(--slate-100); padding-bottom: 8px;">
+                <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 8px;">
+                  <span style="color: var(--slate-600); flex-shrink: 0;">Reference #:</span>
+                  <strong id="liveDispRef" style="color: var(--navy); text-align: right; word-break: break-word;">Not specified</strong>
+                </div>
+                <div style="display: flex; justify-content: space-between;">
+                  <span style="color: var(--slate-600);">Recipients:</span>
+                  <span id="liveDispRecipientsCount" style="color: var(--slate-700); font-weight: 600;">1 Recipient</span>
+                </div>
+                <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 8px;">
+                  <span style="color: var(--slate-600); flex-shrink: 0;">Primary Recipient:</span>
+                  <strong id="liveDispPrimaryTo" style="color: var(--navy); text-align: right; word-break: break-word;">--</strong>
+                </div>
+                <div style="display: flex; justify-content: space-between;">
+                  <span style="color: var(--slate-600);">Dispatch Date:</span>
+                  <span id="liveDispDate" style="color: var(--slate-700); font-weight: 600;">2026-11-26</span>
+                </div>
+              </div>
+
+              <!-- Subject Preview Box -->
+              <div>
+                <div style="font-size: 10px; text-transform: uppercase; font-weight: 700; color: var(--slate-600); margin-bottom: 3px;">Subject:</div>
+                <div id="liveDispSubject" style="font-size: 11.5px; color: var(--slate-600); line-height: 1.3; font-style: italic; background: #ffffff; border: 1px dashed var(--slate-200); padding: 5px 8px; border-radius: 5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">
+                  Enter subject to verify outgoing dispatch...
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+          <!-- CARD 2: ATTACH DISPATCH COPIES (ALIGNED WITH CONFIRM DISPATCH BASELINE) -->
+          <div class="card" style="flex: 1; display: flex; flex-direction: column; margin-bottom: 0; border-top: 3px solid var(--primary);">
+            <div class="card-header" style="background: linear-gradient(to right, #ffffff, #f8fafc); padding: 12px 16px; display: flex; justify-content: space-between; align-items: center;">
+              <div class="card-title" style="display: flex; align-items: center; gap: 7px; font-size: 13px;">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color: var(--primary);">
+                  <path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"></path>
+                </svg>
+                Attach Dispatch Documents
+              </div>
+              <span class="badge" style="background: var(--primary-light); color: var(--primary); font-weight: 600; font-size: 11px;">Uploads</span>
+            </div>
+            <div class="card-body" style="flex: 1; display: flex; flex-direction: column; justify-content: space-between; padding: 16px; gap: 14px;">
+
+              <!-- Scanned Dispatch Copy Dropzone (Generous Spacious Dropzone) -->
+              <div style="flex: 1; display: flex; flex-direction: column;">
+                <label class="form-label" style="font-size: 12px; margin-bottom: 6px;">Scanned Dispatch Copy (Picture):</label>
+                <label class="upload-dropzone" for="file" style="flex: 1; min-height: 120px; padding: 16px 12px; border: 2px dashed #cbd5e1; border-radius: 8px; text-align: center; display: flex; flex-direction: column; align-items: center; justify-content: center; cursor: pointer; transition: all 0.2s ease; background: #f8fafc;">
+                  <div class="upload-icon" style="color: var(--primary); margin-bottom: 8px;">
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                      <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
+                      <circle cx="12" cy="13" r="4"></circle>
+                    </svg>
+                  </div>
+                  <strong style="font-size: 12.5px; color: var(--navy); display: block;">Click to Select Images</strong>
+                  <p class="upload-hint" style="font-size: 11px; color: var(--slate-600); margin: 4px 0 0 0;">Upload scanned pictures (.jpg, .png)</p>
+                  <input type="file" name="file[]" id="file" multiple accept="image/*">
+                </label>
+                <div id="imagePreviewContainer" class="preview-grid" style="display: none; margin-top: 10px;"></div>
+              </div>
+
+              <!-- PDF Upload Box (Generous Clean Box) -->
+              <div>
+                <label for="file_pdf" class="form-label" style="font-size: 12px; margin-bottom: 6px;">Official PDF Document(s):</label>
+                <div style="padding: 12px; border: 1px solid var(--slate-200); border-radius: 8px; background: var(--slate-50);">
+                  <div style="font-size: 12px; font-weight: 600; color: var(--navy); margin-bottom: 6px; display: flex; align-items: center; gap: 6px;">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color: var(--primary);"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline></svg>
+                    Compiled PDF Document
+                  </div>
+                  <input type="file" name="file_pdf[]" id="file_pdf" class="form-control" accept=".pdf" multiple style="font-size: 12px; padding: 5px 8px;">
+                </div>
+              </div>
+
+              <!-- Live Attachment Status Indicator -->
+              <div style="background: var(--slate-50); border: 1px solid var(--slate-200); border-radius: 6px; padding: 9px 12px; font-size: 11.5px; color: var(--slate-600); display: flex; align-items: center; justify-content: space-between;">
+                <div style="display: flex; align-items: center; gap: 8px;">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color: var(--primary);">
+                    <path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"></path>
+                  </svg>
+                  <span id="liveDispAttach">No scanned files attached</span>
+                </div>
+                <span class="badge" style="background: #e2e8f0; color: #475569; font-size: 10px;">Max 25MB</span>
+              </div>
+
+            </div>
+
+            <!-- CARD FOOTER (MATCHING CONFIRM DISPATCH BASELINE EXACTLY) -->
+            <div class="card-footer" style="padding: 14px 16px; background: #f8fafc; border-top: 1px solid var(--slate-200); border-radius: 0 0 var(--radius-lg) var(--radius-lg); display: flex; align-items: center; justify-content: space-between; min-height: 58px;">
+              <span style="font-size: 12px; color: var(--slate-600); display: flex; align-items: center; gap: 6px;">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color: var(--primary);"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+                Secure Archive Ready
+              </span>
+              <span style="font-size: 11.5px; font-weight: 600; color: var(--primary);">DCMS &bull; Attachments</span>
+            </div>
+
+          </div>
+        </aside>
+    </div>
+    </form>
+
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="app-footer" style="text-align: center;">
+    <div class="container">
+      &copy; 2026 National Engineering Services Pakistan (Pvt.) Limited. All rights reserved.
+    </div>
+  </footer>
+
+  <!-- Core JavaScript with Cache Busting -->
+  <script src="../assets/js/app.js?v=5.3"></script>
+
+</body>
+</html>

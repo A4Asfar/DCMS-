@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Restore Documents - DCMS (Digital Correspondence Management System)</title>
+
+  <!-- Shared Modern Stylesheet -->
+  <link rel="stylesheet" href="../assets/css/main.css?v=7.1">
+</head>
+<body>
+  <!-- ==================== TOP BANNER ==================== -->
+  <div class="top-banner-bar">
+    <div class="dms-banner-inner">
+      <div class="dms-banner-brand">
+        <div>
+          <div class="dms-banner-title">DIGITAL CORRESPONDENCE MANAGEMENT SYSTEM (DCMS)</div>
+          <div class="dms-banner-subtitle">SECURE CORRESPONDENCE</div>
+        </div>
+      </div>
+      <div class="dms-banner-tag" style="width: 164px; height: 84px; padding: 0; background: #ffffff; border: 2px solid #bbf7d0; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.2); overflow: hidden; display: flex; align-items: center; justify-content: center;">
+        <img src="../images/dcms_banner_icon.jpg" alt="DCMS Portal" style="width: 100%; height: 100%; object-fit: cover; display: block;">
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== TOP NAVIGATION BAR ==================== -->
+  <header class="app-header">
+    <div class="container navbar">
+
+      <a href="dashboard.html" class="brand-wrapper" title="DCMS Dashboard">
+        <div class="brand-text">DASHBOARD</div>
+      </a>
+
+      <!-- Mobile Hamburger Button -->
+      <button class="hamburger" id="hamburgerBtn" aria-label="Toggle navigation">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+
+      <!-- Navigation Links -->
+      <nav class="nav-menu" id="navMenu">
+                <a href="view_Dispatch_number.html" class="nav-link">ADD DISPATCH NO.</a>
+        <a href="view_dispatch_report.html" class="nav-link">DISPATCH REPORTS</a>
+        <a href="add_document.html" class="nav-link">ADD DOCUMENTS</a>
+        <a href="view_search.html" class="nav-link">SEARCH DOCUMENTS</a>
+        <a href="restore_documents.html" class="nav-link active">RESTORE DOCUMENTS</a>
+
+
+        <div class="user-profile">
+          <a href="profile.html" class="nav-profile-btn">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+            PROFILE
+          </a>
+        </div>
+      </nav>
+
+    </div>
+  </header>
+
+  <!-- ==================== MAIN CONTENT AREA ==================== -->
+  <main class="container" style="flex: 1; padding-top: 16px;">
+
+    <!-- RESTORE STATUS BANNER -->
+    <div id="restoreAlertBanner" style="display: none; margin-bottom: 16px;"></div>
+
+    <!-- HEADER & FILTER CARD -->
+    <div class="card" style="margin-bottom: 18px;">
+      <div class="card-header" style="padding: 14px 20px; background: linear-gradient(to right, #ffffff, #f8fafc); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
+        <div style="display: flex; align-items: center; gap: 10px;">
+          <div style="background: #fef2f2; color: #dc2626; width: 34px; height: 34px; border-radius: 8px; display: flex; align-items: center; justify-content: center;">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="1 4 1 10 7 10"></polyline>
+              <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path>
+            </svg>
+          </div>
+          <div>
+            <div style="font-weight: 700; font-size: 16px; color: var(--navy); line-height: 1.2;">Restore Documents</div>
+            <span style="font-size: 11.5px; color: var(--slate-600);">Recover correspondence deleted by Project Manager</span>
+          </div>
+          <span class="badge" id="deletedCountBadge" style="background: #fee2e2; color: #991b1b; font-size: 11px; padding: 2px 8px; font-weight: 600;">0 Deleted</span>
+        </div>
+        <div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap;">
+          <button type="button" class="btn btn-primary btn-sm" onclick="restoreAllDocuments()" id="restoreAllBtn">
+            &#8634; Restore All
+          </button>
+          <a href="dashboard.html" class="btn btn-secondary btn-sm">&larr; Back to Dashboard</a>
+        </div>
+      </div>
+      <div class="card-body" style="padding: 14px 20px;">
+        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;">
+          <input type="text" id="restoreSearchInput" class="form-control" placeholder="Search by reference no, diary no, or subject..." style="max-width: 420px;" oninput="renderRestoreTable()">
+          <span style="font-size: 12px; color: var(--slate-600);">Deleted records remain here until restored or permanently removed.</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- DELETED DOCUMENTS TABLE CARD -->
+    <div class="card" style="margin-bottom: 24px;">
+      <div class="table-responsive" style="border: none; border-radius: 0;">
+        <table class="custom-table table-mint-zebra">
+          <thead>
+            <tr>
+              <th style="width: 55px;">Sr.</th>
+              <th>Reference No.</th>
+              <th>Job No.</th>
+              <th>Diary No.</th>
+              <th>Section</th>
+              <th>Date</th>
+              <th>Subject</th>
+              <th>Deleted On</th>
+              <th style="text-align: center; width: 170px;">Actions</th>
+            </tr>
+          </thead>
+          <tbody id="restoreTableBody">
+            <!-- Populated dynamically from localStorage -->
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="app-footer" style="text-align: center;">
+    <div class="container">
+      &copy; 2026 National Engineering Services Pakistan (Pvt.) Limited. All rights reserved.
+    </div>
+  </footer>
+
+  <!-- Core JavaScript -->
+  <script src="../assets/js/app.js?v=5.3"></script>
+  <script>
+    var STORAGE_KEY = 'dcms_deleted_documents';
+
+    function getDeletedDocs() {
+      try {
+        var raw = localStorage.getItem(STORAGE_KEY);
+        return raw ? JSON.parse(raw) : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function saveDeletedDocs(list) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+    }
+
+    function showRestoreBanner(msg, isError) {
+      var banner = document.getElementById('restoreAlertBanner');
+      if (!banner) return;
+      banner.style.display = 'block';
+      banner.innerHTML =
+        '<div style="background: ' + (isError ? '#fff1f2' : '#ecfdf5') + '; border: 1.5px solid ' + (isError ? '#fecdd3' : '#10b981') + '; border-radius: 8px; padding: 12px 16px; display: flex; align-items: center; justify-content: space-between; color: ' + (isError ? '#9f1239' : '#065f46') + '; font-size: 13px; font-weight: 600;">' +
+        '<span>' + (isError ? '🗑️ ' : '✓ ') + msg + '</span>' +
+        '<button type="button" onclick="this.parentElement.parentElement.style.display=\'none\'" style="background:transparent; border:none; font-size:16px; cursor:pointer; color:inherit;">&times;</button>' +
+        '</div>';
+    }
+
+    function restoreSingleDocument(idx) {
+      var list = getDeletedDocs();
+      if (!list[idx]) return;
+      var item = list.splice(idx, 1)[0];
+      saveDeletedDocs(list);
+      renderRestoreTable();
+      showRestoreBanner('Document "' + (item.ref_no || 'Record') + '" has been restored successfully.', false);
+    }
+
+    function permanentDeleteDocument(idx) {
+      var list = getDeletedDocs();
+      if (!list[idx]) return;
+      var ref = list[idx].ref_no || 'this document';
+      if (!confirm('Permanently delete "' + ref + '"? This cannot be undone.')) return;
+      list.splice(idx, 1);
+      saveDeletedDocs(list);
+      renderRestoreTable();
+      showRestoreBanner('Document "' + ref + '" permanently deleted.', true);
+    }
+
+    function restoreAllDocuments() {
+      var list = getDeletedDocs();
+      if (list.length === 0) return;
+      if (!confirm('Restore all ' + list.length + ' deleted document(s)?')) return;
+      var count = list.length;
+      saveDeletedDocs([]);
+      renderRestoreTable();
+      showRestoreBanner(count + ' document(s) restored successfully.', false);
+    }
+
+    function renderRestoreTable() {
+      var tbody = document.getElementById('restoreTableBody');
+      var badge = document.getElementById('deletedCountBadge');
+      var restoreAllBtn = document.getElementById('restoreAllBtn');
+      var q = (document.getElementById('restoreSearchInput').value || '').toLowerCase().trim();
+      var list = getDeletedDocs();
+
+      if (badge) badge.textContent = list.length + ' Deleted';
+      if (restoreAllBtn) restoreAllBtn.disabled = list.length === 0;
+
+      var filtered = list.map(function (item, idx) { return { item: item, idx: idx }; }).filter(function (entry) {
+        if (!q) return true;
+        var hay = [
+          entry.item.ref_no, entry.item.job_no, entry.item.diary_no,
+          entry.item.section, entry.item.subject
+        ].join(' ').toLowerCase();
+        return hay.indexOf(q) !== -1;
+      });
+
+      if (filtered.length === 0) {
+        tbody.innerHTML =
+          '<tr>' +
+          '<td colspan="9" style="text-align: center; padding: 42px 20px; background: #ffffff;">' +
+          '<div style="font-size: 14.5px; font-weight: 600; color: var(--navy); margin-bottom: 4px;">' +
+          (list.length === 0 ? 'Trash is Empty — No Deleted Documents' : 'No matching deleted documents found') +
+          '</div>' +
+          '<div style="font-size: 12.5px; color: var(--slate-600);">' +
+          (list.length === 0 ? 'Any document deleted by PM from Search Documents or Outgoing Report will appear here for recovery.' : 'Try another search keyword.') +
+          '</div>' +
+          '</td>' +
+          '</tr>';
+        return;
+      }
+
+      tbody.innerHTML = filtered.map(function (entry, i) {
+        var d = entry.item;
+        return '<tr>' +
+          '<td>' + (i + 1) + '</td>' +
+          '<td><strong style="color: var(--primary);">' + (d.ref_no || '--') + '</strong></td>' +
+          '<td><span class="badge badge-green">' + (d.job_no || '--') + '</span></td>' +
+          '<td>' + (d.diary_no || '--') + '</td>' +
+          '<td>' + (d.section || '--') + '</td>' +
+          '<td>' + (d.date || '--') + '</td>' +
+          '<td>' + (d.subject || '--') + '</td>' +
+          '<td style="font-size: 11.5px; color: var(--slate-600);">' + (d.deleted_at || '--') + '</td>' +
+          '<td style="text-align: center; white-space: nowrap;">' +
+            '<div style="display: inline-flex; gap: 6px;">' +
+              '<button type="button" class="btn btn-primary btn-sm" onclick="restoreSingleDocument(' + entry.idx + ')" style="padding: 4px 10px; font-size: 11.5px;">&#8634; Restore</button>' +
+              '<button type="button" class="btn btn-danger btn-sm" onclick="permanentDeleteDocument(' + entry.idx + ')" style="padding: 4px 8px; font-size: 11.5px;" title="Permanent Delete">🗑️</button>' +
+            '</div>' +
+          '</td>' +
+        '</tr>';
+      }).join('');
+    }
+
+    document.addEventListener('DOMContentLoaded', renderRestoreTable);
+  </script>
+</body>
+</html>
