@@ -148,9 +148,14 @@
           '</div></td>';
         inTbody.appendChild(tr);
       });
+      const inBadge = document.querySelector('.badge-incoming');
+      if (inBadge && inBadge.textContent.includes('Total Incoming')) {
+        inBadge.textContent = 'Total Incoming Records: ' + inRows.length;
+      }
     }
   }
-  // 4. Populate Dashboard Recent Correspondence (#recentDocsTbody on dashboard.html)
+
+  // 4. Populate Dashboard Recent Correspondence (#recentDocsTbody on dashboard.html) & Dynamic Stat Counts
   const recentTbody = document.getElementById('recentDocsTbody');
   if (recentTbody) {
     recentTbody.innerHTML = '';
@@ -167,5 +172,23 @@
         '<td><a href="view_document.html?' + q + '" class="btn btn-secondary btn-sm">View</a></td>';
       recentTbody.appendChild(tr);
     });
+
+    // Update Dashboard KPI stat cards with real Total / Incoming / Outgoing counts
+    const totalCount = DCMS_RECORDS.length;
+    const inCount = DCMS_RECORDS.filter(r => r.dir === 'Incoming').length;
+    const outCount = DCMS_RECORDS.filter(r => r.dir === 'Outgoing').length;
+    const statCards = document.querySelectorAll('.stats-grid .stat-card');
+    if (statCards.length >= 3) {
+      const v0 = statCards[0].querySelector('.stat-value');
+      const l0 = statCards[0].querySelector('.stat-label');
+      if (l0) l0.textContent = 'Total Documents';
+      if (v0) v0.textContent = totalCount;
+
+      const v1 = statCards[1].querySelector('.stat-value');
+      if (v1) v1.textContent = inCount;
+
+      const v2 = statCards[2].querySelector('.stat-value');
+      if (v2) v2.textContent = outCount;
+    }
   }
 })();
