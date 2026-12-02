@@ -55,9 +55,7 @@
   // 1. Populate Search Documents (#searchResultsTable)
   const searchTbody = document.querySelector('#searchResultsTable tbody');
   if (searchTbody) {
-    const emptyRow = document.getElementById('emptySearchRow');
-    searchTbody.innerHTML = '';
-    if (emptyRow) searchTbody.appendChild(emptyRow);
+    searchTbody.querySelectorAll('.search-data-row').forEach(function (el) { el.remove(); });
 
     DCMS_RECORDS.forEach(function (r, i) {
       const q = buildQuery(r);

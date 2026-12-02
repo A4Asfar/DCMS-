@@ -346,7 +346,7 @@
   </footer>
 
   <!-- Core JavaScript with Cache Busting -->
-  <script src="../assets/js/mock_records.js?v=1.0"></script>
+  <script src="../assets/js/mock_records.js?v=1.1"></script>
   <script src="../assets/js/app.js?v=5.3"></script>
 
   <!-- Search Engine Script with Initial Empty State -->
@@ -442,20 +442,7 @@
 
         const hasCriteria = qRef || qJob || qSec || qDir || qPm || qKw;
 
-        // If no search has been performed yet, show clean initial empty state!
-        if (!hasCriteria) {
-          dataRows.forEach(r => r.style.display = 'none');
-          if (emptyRow) emptyRow.style.display = '';
-          if (noMatchRow) noMatchSearchRow.style.display = 'none';
-          if (badgeEl) {
-            badgeEl.textContent = 'Criteria Required';
-            badgeEl.style.background = 'var(--slate-100)';
-            badgeEl.style.color = 'var(--slate-700)';
-          }
-          return;
-        }
-
-        // Hide the initial empty state
+        // Hide the initial empty state and show all matching records (all 32 by default)
         if (emptyRow) emptyRow.style.display = 'none';
 
         let matches = 0;
