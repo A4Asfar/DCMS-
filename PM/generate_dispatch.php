@@ -127,14 +127,39 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         'files' => $savedFiles
     ];
 
-    // Prepend new entry
-    array_unshift($dispatches, $newEntry);
+    // Editing an issued dispatch keeps its number, date and files
+    $editId = trim($_POST['id'] ?? '');
+    $updated = false;
+    if ($editId !== '') {
+        foreach ($dispatches as $i => $d) {
+            if (($d['id'] ?? '') !== $editId) {
+                continue;
+            }
+            foreach (['id', 'dispatch_no', 'date', 'issued_by', 'created_at'] as $key) {
+                $newEntry[$key] = $d[$key] ?? $newEntry[$key];
+            }
+            $newEntry['files'] = array_merge($d['files'] ?? [], $savedFiles);
+            $newEntry['updated_at'] = date('Y-m-d H:i:s');
+            $dispatches[$i] = $newEntry;
+            $dispatchNumber = $newEntry['dispatch_no'];
+            $updated = true;
+            break;
+        }
+        if (!$updated) {
+            header("Location: view_Dispatch_number.html");
+            exit;
+        }
+    } else {
+        // Prepend new entry
+        array_unshift($dispatches, $newEntry);
+    }
     file_put_contents($dataFile, json_encode($dispatches, JSON_PRETTY_PRINT));
 
     // Redirect with issued details
     $redirectUrl = 'view_Dispatch_number.html?issued=' . urlencode($dispatchNumber) 
                  . '&ref=' . urlencode($newEntry['ref_no'])
-                 . '&status=success';
+                 . '&status=success'
+                 . ($updated ? '&updated=1' : '');
     header("Location: $redirectUrl");
     exit;
 }

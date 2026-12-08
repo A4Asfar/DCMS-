@@ -334,6 +334,32 @@
     </div>
     </form>
 
+    <!-- LAST DISPATCHED DOCUMENTS (EDITABLE) -->
+    <div class="card" style="margin-bottom: 24px;">
+      <div class="card-header" style="padding: 12px 18px;">
+        <div class="card-title" style="font-size: 14px;">Recently Dispatched Documents</div>
+      </div>
+      <div class="table-responsive" style="border: none; border-radius: 0;">
+        <table class="custom-table table-mint-zebra">
+          <thead>
+            <tr>
+              <th>Dispatch No.</th>
+              <th>Reference No.</th>
+              <th>Job No.</th>
+              <th>Doc. Type</th>
+              <th>Document To</th>
+              <th>Date</th>
+              <th>Subject</th>
+              <th style="text-align: center;">Action</th>
+            </tr>
+          </thead>
+          <tbody id="lastDispatchTbody">
+            <tr><td colspan="8" style="text-align: center;">No documents dispatched yet.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
   </main>
 
   <!-- ==================== FOOTER ==================== -->
@@ -344,7 +370,90 @@
   </footer>
 
   <!-- Core JavaScript with Cache Busting -->
-  <script src="../assets/js/app.js?v=5.9"></script>
+  <script src="../assets/js/app.js?v=6.2"></script>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      const esc = window.DCMS.escape;
+      const form = document.getElementById('dispatchForm');
+      const tbody = document.getElementById('lastDispatchTbody');
+      const submitBtn = document.getElementById('dispatchSubmitBtn');
+
+      // The success banner from app.js says "generated"; reword it after an edit
+      if (new URLSearchParams(window.location.search).get('updated') === '1') {
+        const title = document.querySelector('#dispatchSuccessBanner div div div');
+        if (title) title.textContent = 'Dispatch Updated Successfully!';
+      }
+
+      function setValue(id, value) {
+        const el = document.getElementById(id);
+        el.value = value || '';
+        el.dispatchEvent(new Event('change', { bubbles: true }));
+      }
+
+      function editDispatch(item) {
+        form.elements.id.value = item.id;
+        setValue('ref_no', item.ref_no);
+        setValue('SharedGM', item.shared_gm);
+        setValue('job_no', item.job_no);
+        setValue('type', item.type);
+        setValue('subject', item.subject);
+        setValue('sub_subject', item.sub_subject);
+        document.getElementById('confidential').checked = item.confidential === 'confidential';
+
+        const list = (item.recipients && item.recipients.length) ? item.recipients : [item];
+        const rowCount = () => document.querySelectorAll('.recipient-row').length;
+        while (rowCount() < list.length) document.getElementById('addRecipientBtn').click();
+        while (rowCount() > list.length) document.getElementById('removeRecipientBtn').click();
+        list.forEach(function (r, i) {
+          setValue('doc_to' + (i + 1), r.doc_to);
+          setValue('to_place' + (i + 1), r.to_place);
+        });
+
+        submitBtn.innerHTML = '<span>💾</span> Update ' + esc(item.dispatch_no);
+        if (!document.getElementById('cancelEditBtn')) {
+          const cancel = document.createElement('a');
+          cancel.id = 'cancelEditBtn';
+          cancel.href = 'view_Dispatch_number.html';
+          cancel.className = 'btn btn-secondary';
+          cancel.style.marginLeft = '8px';
+          cancel.textContent = 'Cancel Edit';
+          submitBtn.after(cancel);
+        }
+        form.scrollIntoView({ behavior: 'smooth' });
+      }
+
+      fetch(window.DCMS.API_URL)
+        .then(res => res.json())
+        .then(function (data) {
+          // Only entries issued from this page ("disp_"), newest first
+          const items = (data.dispatches || [])
+            .filter(d => String(d.id).startsWith('disp_') && !window.DCMS.isDeleted(d.ref_no))
+            .slice(0, 5);
+          if (!items.length) return;
+
+          tbody.innerHTML = '';
+          items.forEach(function (item) {
+            const to = (item.recipients && item.recipients.length)
+              ? item.recipients.map(r => r.doc_to).join(', ')
+              : item.doc_to;
+            const tr = document.createElement('tr');
+            tr.innerHTML = `
+              <td><strong>${esc(item.dispatch_no)}</strong></td>
+              <td>${esc(item.ref_no)}</td>
+              <td><span class="badge badge-green">${esc(item.job_no || '--')}</span></td>
+              <td>${esc(item.type || '--')}</td>
+              <td>${esc(to || '--')}</td>
+              <td style="white-space: nowrap;">${esc(item.date || '--')}</td>
+              <td>${esc(item.subject || '--')}</td>
+              <td style="text-align: center;"><button type="button" class="btn btn-secondary btn-sm">✏️ Edit</button></td>`;
+            tr.querySelector('button').addEventListener('click', () => editDispatch(item));
+            tbody.appendChild(tr);
+          });
+        })
+        .catch(err => console.log('Dispatch list info:', err));
+    });
+  </script>
 
 </body>
 </html>
