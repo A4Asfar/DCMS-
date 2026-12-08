@@ -388,16 +388,11 @@ document.addEventListener('DOMContentLoaded', function () {
 
   if (sharedGMSelect) {
     syncDispatchGate();
-    sharedGMSelect.addEventListener('change', function () {
-      syncDispatchGate();
-      if (this.value === '0' && gmModal) {
-        gmModal.classList.add('active');
-      }
-    });
+    sharedGMSelect.addEventListener('change', syncDispatchGate);
   }
 
-  // AUTO-POPUP GM POLICY MODAL ON DISPATCH SCREEN OPEN (skip right after Save redirect ?issued=...)
-  if (gmModal && !window.location.search.includes('issued=') && (window.location.pathname.includes('Dispatch') || document.getElementById('dispatchForm'))) {
+  // AUTO-POPUP GM POLICY MODAL ON DISPATCH SCREEN OPEN (once per visit; skipped after Save ?issued= and Cancel Edit ?nopopup=)
+  if (gmModal && !/issued=|nopopup=/.test(window.location.search) && (window.location.pathname.includes('Dispatch') || document.getElementById('dispatchForm'))) {
     setTimeout(function () {
       gmModal.classList.add('active');
     }, 250);

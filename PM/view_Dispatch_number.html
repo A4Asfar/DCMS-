@@ -369,7 +369,7 @@
   </footer>
 
   <!-- Core JavaScript with Cache Busting -->
-  <script src="../assets/js/app.js?v=6.2"></script>
+  <script src="../assets/js/app.js?v=6.3"></script>
 
   <script>
     document.addEventListener('DOMContentLoaded', function () {
@@ -417,7 +417,7 @@
         if (!document.getElementById('cancelEditBtn')) {
           const cancel = document.createElement('a');
           cancel.id = 'cancelEditBtn';
-          cancel.href = 'view_Dispatch_number.html';
+          cancel.href = 'view_Dispatch_number.html?nopopup=1';
           cancel.className = 'btn btn-secondary';
           cancel.style.marginLeft = '8px';
           cancel.textContent = 'Cancel Edit';
