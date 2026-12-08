@@ -334,10 +334,10 @@
     </div>
     </form>
 
-    <!-- LAST DISPATCHED DOCUMENTS (EDITABLE) -->
-    <div class="card" style="margin-bottom: 24px;">
+    <!-- THE DOCUMENT JUST SAVED, SHOWN ONCE FOR DOUBLE-CHECKING -->
+    <div class="card" id="lastDispatchCard" style="display: none; margin-bottom: 24px;">
       <div class="card-header" style="padding: 12px 18px;">
-        <div class="card-title" style="font-size: 14px;">Recently Dispatched Documents</div>
+        <div class="card-title" style="font-size: 14px;">Please Check Your Dispatched Document</div>
       </div>
       <div class="table-responsive" style="border: none; border-radius: 0;">
         <table class="custom-table table-mint-zebra">
@@ -354,7 +354,6 @@
             </tr>
           </thead>
           <tbody id="lastDispatchTbody">
-            <tr><td colspan="8" style="text-align: center;">No documents dispatched yet.</td></tr>
           </tbody>
         </table>
       </div>
@@ -379,8 +378,12 @@
       const tbody = document.getElementById('lastDispatchTbody');
       const submitBtn = document.getElementById('dispatchSubmitBtn');
 
+      // Present only on the redirect right after Save / Update
+      const params = new URLSearchParams(window.location.search);
+      const issued = params.get('issued');
+
       // The success banner from app.js says "generated"; reword it after an edit
-      if (new URLSearchParams(window.location.search).get('updated') === '1') {
+      if (params.get('updated') === '1') {
         const title = document.querySelector('#dispatchSuccessBanner div div div');
         if (title) title.textContent = 'Dispatch Updated Successfully!';
       }
@@ -423,17 +426,15 @@
         form.scrollIntoView({ behavior: 'smooth' });
       }
 
+      if (!issued) return;
+      // Drop the query so a refresh does not show the document again
+      window.history.replaceState({}, document.title, window.location.pathname);
+
       fetch(window.DCMS.API_URL)
         .then(res => res.json())
         .then(function (data) {
-          // Only entries issued from this page ("disp_"), newest first
-          const items = (data.dispatches || [])
-            .filter(d => String(d.id).startsWith('disp_') && !window.DCMS.isDeleted(d.ref_no))
-            .slice(0, 5);
-          if (!items.length) return;
-
-          tbody.innerHTML = '';
-          items.forEach(function (item) {
+          const item = (data.dispatches || []).find(d => d.dispatch_no === issued);
+          if (item) {
             const to = (item.recipients && item.recipients.length)
               ? item.recipients.map(r => r.doc_to).join(', ')
               : item.doc_to;
@@ -449,7 +450,8 @@
               <td style="text-align: center;"><button type="button" class="btn btn-secondary btn-sm">✏️ Edit</button></td>`;
             tr.querySelector('button').addEventListener('click', () => editDispatch(item));
             tbody.appendChild(tr);
-          });
+            document.getElementById('lastDispatchCard').style.display = '';
+          }
         })
         .catch(err => console.log('Dispatch list info:', err));
     });
