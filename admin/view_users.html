@@ -6,7 +6,7 @@
   <title>View Users - DCMS (Digital Correspondence Management System)</title>
   
   <!-- Shared Modern Stylesheet -->
-  <link rel="stylesheet" href="../assets/css/main.css?v=7.1">
+  <link rel="stylesheet" href="../assets/css/main.css?v=8.1">
 </head>
 <body>
   <!-- ==================== TOP BANNER ==================== -->
@@ -172,7 +172,7 @@
   </footer>
 
   <!-- Shared App JS -->
-  <script src="../assets/js/app.js?v=5.4"></script>
+  <script src="../assets/js/app.js?v=5.6"></script>
   <script>
     function filterUsersTable() {
       var q = (document.getElementById('userSearchInput').value || '').toLowerCase().trim();
@@ -186,6 +186,19 @@
       var badge = document.getElementById('userCountBadge');
       if (badge) badge.textContent = visible + ' Registered Users';
     }
+  </script>
+  <script>
+    // Edit links carry the row's details so the form and live summary open filled in
+    document.querySelectorAll('a[title="Edit User"]').forEach(function (link) {
+      var cells = link.closest('tr').cells;
+      link.href = 'add_user.html?' + new URLSearchParams({
+        user: cells[2].textContent.trim(),
+        name: cells[1].textContent.trim(),
+        group: cells[3].textContent.trim(),
+        section: cells[4].textContent.trim(),
+        active: cells[5].textContent.trim() === 'Active' ? 'Yes' : 'No'
+      });
+    });
   </script>
 </body>
 </html>

@@ -1,4 +1,4 @@
 <?php
-header("Location: view_all_documents.html");
+header("Location: dashboard.html");
 exit;
 ?>

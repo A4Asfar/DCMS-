@@ -6,7 +6,7 @@
   <title>View DCS Jobs & Users - Document Management System</title>
   
   <!-- Shared Modern Stylesheet -->
-  <link rel="stylesheet" href="../assets/css/main.css?v=7.1">
+  <link rel="stylesheet" href="../assets/css/main.css?v=8.1">
 </head>
 <body>
   <!-- ==================== TOP BANNER (RESPONSIVE AUTO-ADJUST) ==================== -->
@@ -101,7 +101,7 @@
           </div>
 
           <div>
-            <span class="badge badge-green">Total Jobs: 23 Active</span>
+            <span class="badge badge-green">Total Jobs: 18 Active</span>
           </div>
         </div>
       </div>
@@ -298,6 +298,17 @@
   </footer>
 
   <!-- Shared App JS -->
-  <script src="../assets/js/app.js?v=5.4"></script>
+  <script src="../assets/js/app.js?v=5.6"></script>
+  <script>
+    // Edit links carry the row's details so the form and live summary open filled in
+    document.querySelectorAll('a[title="Edit Job"]').forEach(function (link) {
+      var cells = link.closest('tr').cells;
+      link.href = 'add_job.html?' + new URLSearchParams({
+        id: cells[2].textContent.trim(),
+        pm: cells[1].textContent.trim(),
+        description: cells[3].textContent.trim()
+      });
+    });
+  </script>
 </body>
 </html>

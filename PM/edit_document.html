@@ -6,7 +6,7 @@
   <title>Edit Document - Document Management System</title>
   
   <!-- Shared Modern Stylesheet with Cache Busting -->
-  <link rel="stylesheet" href="../assets/css/main.css?v=7.3">
+  <link rel="stylesheet" href="../assets/css/main.css?v=8.1">
 </head>
 <body>
   <!-- ==================== TOP BANNER (RESPONSIVE AUTO-ADJUST) ==================== -->
@@ -67,7 +67,7 @@
   </header>
 
   <!-- ==================== MAIN CONTENT AREA ==================== -->
-  <main class="container" style="flex: 1; max-width: 1080px; padding-top: 18px; padding-bottom: 30px;">
+  <main class="container" style="flex: 1; padding-top: 18px; padding-bottom: 30px;">
     
     <div class="page-header" style="margin-top: 0;">
       <div>
@@ -104,8 +104,10 @@
       <input type="hidden" name="id" value="11086">
       <input type="hidden" name="mode" value="edit">
 
+      <div class="workspace-layout edit-workspace" style="margin-bottom: 24px;">
+
       <!-- SECTION 1: CORE SPECIFICATIONS & REGISTRY -->
-      <div class="card" style="margin-bottom: 20px;">
+      <div class="card" style="margin-bottom: 0;">
         <div class="card-header" style="background: linear-gradient(to right, #ffffff, #f8fafc); padding: 14px 20px; display: flex; justify-content: space-between; align-items: center;">
           <div class="card-title" style="font-size: 15px;">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color: var(--primary);">
@@ -243,8 +245,63 @@
         </div>
       </div>
 
+        <!-- LIVE DOCUMENT SUMMARY (beside section 1) -->
+        <div class="card" style="display: flex; flex-direction: column; height: 100%; margin-bottom: 0; border-top: 3px solid var(--primary);">
+          <div class="card-header" style="background: var(--white); border-bottom: 1px solid var(--slate-200); padding: 12px 16px;">
+            <div class="card-title" style="display: flex; align-items: center; gap: 7px; font-size: 13px; white-space: nowrap;">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color:var(--primary);">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                <polyline points="14 2 14 8 20 8"></polyline>
+                <line x1="16" y1="13" x2="8" y2="13"></line>
+                <line x1="16" y1="17" x2="8" y2="17"></line>
+              </svg>
+              Live Document Summary
+            </div>
+            <span class="badge" id="liveBadgeStatus" style="background: var(--primary-light); color: var(--primary); font-size: 11px; padding: 3px 9px; display: inline-flex; align-items: center;"><span class="pulse-dot"></span>Draft Slip</span>
+          </div>
+          <div class="card-body" style="flex: 1; display: flex; flex-direction: column; justify-content: space-between; padding: 16px; gap: 16px;">
+
+            <!-- Reference & Badges Strip -->
+            <div style="background: linear-gradient(135deg, #f8fafc 0%, #ecfdf5 100%); border: 1px solid #a7f3d0; border-radius: 8px; padding: 14px;">
+              <div style="font-size: 10.5px; text-transform: uppercase; font-weight: 700; color: var(--slate-600); letter-spacing: 0.3px;">Document Reference</div>
+              <div id="livePreviewRef" style="font-size: 15px; font-weight: 700; color: var(--navy); margin-top: 4px; word-break: break-all;">
+                Not specified yet
+              </div>
+
+              <div style="display: flex; gap: 6px; margin-top: 10px; flex-wrap: wrap;">
+                <span class="badge" id="livePreviewJob" style="background: #e2e8f0; color: #334155; font-size: 11px;">Job: --</span>
+                <span class="badge" id="livePreviewDirection" style="background: #e0f2fe; color: #0369a1; font-size: 11px;">Delivery: --</span>
+                <span class="badge" id="livePreviewType" style="background: #f1f5f9; color: #475569; font-size: 11px;">Type: --</span>
+                <span class="badge" id="livePreviewConf" style="display: none; background: #fef3c7; color: #b45309; font-size: 11px;">Confidential</span>
+              </div>
+            </div>
+
+            <!-- Routing Details -->
+            <div style="flex: 1; font-size: 12.5px; display: flex; flex-direction: column; justify-content: space-evenly; gap: 12px; padding: 4px 0;">
+              <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; border-bottom: 1px solid var(--slate-100); padding-bottom: 10px;">
+                <span style="color: var(--slate-600); flex-shrink: 0;">Sender (From):</span>
+                <strong id="livePreviewSender" style="color: var(--navy); text-align: right; word-break: break-word;">--</strong>
+              </div>
+              <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; border-bottom: 1px solid var(--slate-100); padding-bottom: 10px;">
+                <span style="color: var(--slate-600); flex-shrink: 0;">Recipient (To):</span>
+                <strong id="livePreviewRecipient" style="color: var(--navy); text-align: right; word-break: break-word;">--</strong>
+              </div>
+              <div style="display: flex; justify-content: space-between; border-bottom: 1px solid var(--slate-100); padding-bottom: 10px;">
+                <span style="color: var(--slate-600);">Date of Issue:</span>
+                <span id="livePreviewDate" style="color: var(--slate-700); font-weight: 600;">2026-11-25</span>
+              </div>
+              <div style="display: flex; justify-content: space-between;">
+                <span style="color: var(--slate-600);">Diary / File #:</span>
+                <span id="livePreviewDiary" style="color: var(--slate-700); font-weight: 600;">--</span>
+              </div>
+            </div>
+
+          </div>
+          <div class="card-footer" style="display: none;"></div>
+        </div>
+
       <!-- SECTION 2: SUBJECT, SUB-SUBJECT & KEYWORDS / FULL CORRESPONDENCE TEXT -->
-      <div class="card" style="margin-bottom: 20px;">
+      <div class="card" style="margin-bottom: 0;">
         <div class="card-header" style="background: linear-gradient(to right, #ffffff, #f8fafc); padding: 14px 20px;">
           <div class="card-title" style="font-size: 15px;">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color: var(--primary);">
@@ -282,8 +339,51 @@ Casting of 41 pour of raft concrete from Grid: C-W/18-19 to 25 is scheduled tomo
         </div>
       </div>
 
+        <!-- LIVE SUBJECT & KEYWORDS SUMMARY (beside section 2) -->
+        <div class="card" style="display: flex; flex-direction: column; height: 100%; margin-bottom: 0; border-top: 3px solid var(--primary);">
+          <div class="card-header" style="background: linear-gradient(to right, #ffffff, #f8fafc); padding: 12px 16px; display: flex; justify-content: space-between; align-items: center;">
+            <div class="card-title" style="display: flex; align-items: center; gap: 7px; font-size: 13px;">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color: var(--primary);">
+                <line x1="21" y1="10" x2="3" y2="10"></line>
+                <line x1="21" y1="6" x2="3" y2="6"></line>
+                <line x1="21" y1="14" x2="3" y2="14"></line>
+                <line x1="21" y1="18" x2="3" y2="18"></line>
+              </svg>
+              Subject &amp; Keywords Summary
+            </div>
+            <span class="badge" style="background: var(--primary-light); color: var(--primary); font-weight: 600; font-size: 11px;">Live Preview</span>
+          </div>
+          <div class="card-body" style="flex: 1; display: flex; flex-direction: column; justify-content: space-between; gap: 12px; padding: 16px;">
+
+            <!-- Subject Preview -->
+            <div>
+              <div style="font-size: 10.5px; text-transform: uppercase; font-weight: 700; color: var(--slate-600); margin-bottom: 4px; letter-spacing: 0.3px;">Subject</div>
+              <div id="livePreviewSubject" style="font-size: 12px; color: var(--slate-600); line-height: 1.45; font-style: italic; background: #f8fafc; border: 1px dashed var(--slate-200); padding: 8px 10px; border-radius: 6px; min-height: 60px; max-height: 110px; overflow-y: auto; word-break: break-word;">
+                Type subject to preview draft summary...
+              </div>
+            </div>
+
+            <!-- Sub-Subject Preview -->
+            <div>
+              <div style="font-size: 10.5px; text-transform: uppercase; font-weight: 700; color: var(--slate-600); margin-bottom: 4px; letter-spacing: 0.3px;">Sub-Subject / Project Title</div>
+              <div id="livePreviewSubSubject" style="font-size: 12px; color: var(--slate-600); line-height: 1.45; font-style: italic; background: #f8fafc; border: 1px dashed var(--slate-200); padding: 8px 10px; border-radius: 6px; min-height: 46px; max-height: 84px; overflow-y: auto; word-break: break-word;">
+                Optional sub-subject or project title...
+              </div>
+            </div>
+
+            <!-- Keywords / Correspondence Text Preview -->
+            <div style="flex: 1; display: flex; flex-direction: column;">
+              <div style="font-size: 10.5px; text-transform: uppercase; font-weight: 700; color: var(--slate-600); margin-bottom: 4px; letter-spacing: 0.3px;">Keywords / Correspondence Text</div>
+              <div id="livePreviewKeywords" style="flex: 1; font-size: 12px; color: var(--slate-600); line-height: 1.45; font-style: italic; background: #f8fafc; border: 1px dashed var(--slate-200); padding: 8px 10px; border-radius: 6px; min-height: 70px; max-height: 130px; overflow-y: auto; word-break: break-word;">
+                Type keywords or correspondence text to preview...
+              </div>
+            </div>
+
+          </div>
+        </div>
+
       <!-- SECTION 3: ATTACHED PDF & IMAGES MANAGEMENT -->
-      <div class="card" style="margin-bottom: 24px;">
+      <div class="card" style="margin-bottom: 0;">
         <div class="card-header" style="background: linear-gradient(to right, #ffffff, #f8fafc); padding: 14px 20px;">
           <div class="card-title" style="font-size: 15px;">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color: var(--primary);">
@@ -406,6 +506,8 @@ Casting of 41 pour of raft concrete from Grid: C-W/18-19 to 25 is scheduled tomo
         </div>
       </div>
 
+      </div>
+
     </form>
 
   </main>
@@ -417,7 +519,7 @@ Casting of 41 pour of raft concrete from Grid: C-W/18-19 to 25 is scheduled tomo
     </div>
   </footer>
 
-  <script src="../assets/js/app.js?v=5.4"></script>
+  <script src="../assets/js/app.js?v=5.6"></script>
   <script>
     (function () {
       const p = new URLSearchParams(window.location.search);

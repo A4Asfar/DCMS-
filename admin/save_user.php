@@ -1,4 +1,4 @@
 <?php
-header("Location: view_jobs.html");
+header("Location: view_users.html");
 exit;
 ?>

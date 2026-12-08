@@ -453,8 +453,9 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   }
 
-  // 7. LIVE DOCUMENT PREVIEW SLIP (ADD_DOCUMENT.HTML)
-  const docForm = document.getElementById('documentForm');
+  // 7. LIVE DOCUMENT PREVIEW SLIP (ADD_DOCUMENT.HTML & EDIT_DOCUMENT.HTML)
+  const editForm = document.getElementById('editForm');
+  const docForm = document.getElementById('documentForm') || editForm;
   const liveRef = document.getElementById('livePreviewRef');
   if (docForm && liveRef) {
     const refInput = document.getElementById('ref_no');
@@ -556,7 +557,7 @@ document.addEventListener('DOMContentLoaded', function () {
       const mo = monthInput ? monthInput.value.trim() : '';
       const dy = dayInput ? dayInput.value.trim() : '';
       if (previewDate) {
-        previewDate.textContent = (yr && mo && dy) ? `${yr}-${mo}-${dy}` : '2026-11-25';
+        previewDate.textContent = (yr && mo && dy) ? `${yr}-${mo}-${dy}` : '--';
       }
 
       // 9. Diary Number
@@ -581,7 +582,7 @@ document.addEventListener('DOMContentLoaded', function () {
           previewAttach.textContent = parts.join(' + ');
           previewAttach.style.color = 'var(--primary)';
         } else {
-          previewAttach.textContent = 'No attachments selected';
+          previewAttach.textContent = editForm ? 'No new files selected' : 'No attachments selected';
           previewAttach.style.color = 'var(--slate-600)';
         }
       }
@@ -589,7 +590,7 @@ document.addEventListener('DOMContentLoaded', function () {
       // 12. Overall status badge
       if (badgeStatus) {
         badgeStatus.innerHTML = r 
-          ? '<span class="pulse-dot"></span>Ready to Register' 
+          ? '<span class="pulse-dot"></span>' + (editForm ? 'Ready to Update' : 'Ready to Register') 
           : '<span class="pulse-dot-amber"></span>Draft Slip';
         badgeStatus.style.background = r ? 'var(--primary-light)' : '#fef3c7';
         badgeStatus.style.color = r ? 'var(--primary)' : '#b45309';

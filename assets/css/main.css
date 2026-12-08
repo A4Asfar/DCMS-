@@ -1873,6 +1873,7 @@ body:has(.login-wrapper) {
 .quick-link-card {
   background: var(--white);
   border: 1px solid var(--slate-200);
+  border-left: 3px solid var(--primary);
   border-radius: var(--radius-lg);
   padding: 16px 18px;
   display: flex;
@@ -2763,4 +2764,39 @@ body:has(.login-wrapper) {
     padding: 1px 5px !important;
     font-size: 8pt !important;
   }
+}
+
+/* Edit Document: keep long keyword text inside its summary box */
+.edit-workspace #livePreviewKeywords { max-height: 220px; overflow-y: auto; white-space: pre-line; }
+@media print { .edit-workspace #livePreviewKeywords { max-height: none; } }
+
+/* --- PRINT LAYOUT: no browser URL/date lines, own page margins, table fits the sheet --- */
+@media print {
+  /* A zero page margin leaves the browser no room for its date / URL lines */
+  @page { margin: 0; }
+
+  body {
+    display: block !important;
+    min-height: 0 !important;
+    padding: 16mm 12mm !important;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone; /* same margins on every printed page */
+  }
+
+  main.container { padding: 0 !important; }
+
+  .filter-preset-row,
+  #dispatchReportTable .table-actions-col,
+  #dispatchReportTable tr[data-date] > td:last-child { display: none !important; }
+
+  #dispatchReportTable { width: 100% !important; min-width: 0 !important; }
+  #dispatchReportTable th,
+  #dispatchReportTable td {
+    padding: 4px 5px !important;
+    font-size: 7.5pt !important;
+    white-space: normal !important;
+    overflow-wrap: anywhere;
+  }
+  #dispatchReportTable th { overflow-wrap: normal; } #dispatchReportTable th:nth-child(7) { width: 24%; }
+  .table-responsive { overflow: visible !important; }
 }

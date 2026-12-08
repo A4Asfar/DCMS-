@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Dashboard - Document Management System</title>
-  <link rel="stylesheet" href="../assets/css/main.css?v=7.1">
+  <link rel="stylesheet" href="../assets/css/main.css?v=8.1">
 </head>
 <body>
   <!-- ==================== TOP BANNER ==================== -->
@@ -90,60 +90,6 @@
       </div>
     </div>
 
-    <!-- 1. KEY METRICS ROW -->
-    <div class="stats-grid">
-      <a href="view_all_documents.html" class="stat-card">
-        <div>
-          <div class="stat-label">Today's Documents</div>
-          <div class="stat-value">14</div>
-          <div class="stat-meta">+3 added today &rarr;</div>
-        </div>
-        <div class="stat-icon">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline></svg>
-        </div>
-      </a>
-
-      <a href="view_incoming_documents.html" class="stat-card">
-        <div>
-          <div class="stat-label">Incoming Mail</div>
-          <div class="stat-value">6</div>
-          <div class="stat-meta">2 pending review &rarr;</div>
-        </div>
-        <div class="stat-icon">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 16 12 14 15 10 15 8 12 2 12"></polyline><path d="M5.45 5.11L2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"></path></svg>
-        </div>
-      </a>
-
-      <a href="view_Dispatch_number.html" class="stat-card">
-        <div>
-          <div class="stat-label">Outgoing Dispatches</div>
-          <div class="stat-value">8</div>
-          <div class="stat-meta">Latest: D-403 &rarr;</div>
-        </div>
-        <div class="stat-icon">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
-        </div>
-      </a>
-
-      <a href="../admin/view_jobs.html" class="stat-card">
-        <div>
-          <div class="stat-label">Active Project Jobs</div>
-          <div class="stat-value">23</div>
-          <div class="stat-meta">View directory &rarr;</div>
-        </div>
-        <div class="stat-icon">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path></svg>
-        </div>
-      </a>
-    </div>
-
-    <!-- 2. QUICK LINKS HUB -->
-    <div class="section-heading">
-      <span style="display: flex; align-items: center; gap: 8px;">
-        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color:var(--primary);"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
-        Quick Actions &amp; Navigation
-      </span>
-    </div>
     <div class="quick-links-grid">
       <!-- 1. Generate Dispatch No. -->
       <a href="view_Dispatch_number.html" class="quick-link-card">
@@ -173,7 +119,7 @@
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
         </div>
         <div>
-          <div class="quick-link-title">Search Archives</div>
+          <div class="quick-link-title">Search Archives Documents</div>
           <div class="quick-link-desc">Find records by reference number, diary no, job no, or subject.</div>
         </div>
       </a>
@@ -273,7 +219,7 @@
             <button type="button" id="toggleRecentCardBtn" class="btn btn-secondary btn-sm" onclick="toggleRecentCard()" style="height: 30px; padding: 0 10px;">
               &minus; Minimize
             </button>
-            <a href="view_all_documents.html" class="btn btn-secondary btn-sm" style="height: 30px; display: inline-flex; align-items: center;">View All &rarr;</a>
+            <a href="view_search.html" class="btn btn-secondary btn-sm" style="height: 30px; display: inline-flex; align-items: center;">View All &rarr;</a>
           </div>
         </div>
         <div id="recentCardBodyWrap">
@@ -357,7 +303,7 @@
   </footer>
 
   <script src="../assets/js/mock_records.js?v=1.3"></script>
-  <script src="../assets/js/app.js?v=5.4"></script>
+  <script src="../assets/js/app.js?v=5.6"></script>
   <script>
     (function () {
       var currentPage = 1;

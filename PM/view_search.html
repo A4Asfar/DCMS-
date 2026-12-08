@@ -6,7 +6,7 @@
   <title>Search Archives - Document Management System</title>
   
   <!-- Shared Modern Stylesheet with Cache Busting -->
-  <link rel="stylesheet" href="../assets/css/main.css?v=7.8">
+  <link rel="stylesheet" href="../assets/css/main.css?v=8.1">
 </head>
 <body>
   <!-- ==================== TOP BANNER (RESPONSIVE AUTO-ADJUST) ==================== -->
@@ -349,7 +349,7 @@
 
   <!-- Core JavaScript with Cache Busting -->
   <script src="../assets/js/mock_records.js?v=1.3"></script>
-  <script src="../assets/js/app.js?v=5.4"></script>
+  <script src="../assets/js/app.js?v=5.6"></script>
 
   <!-- Search Engine Script with Initial Empty State -->
   <script>
@@ -415,8 +415,6 @@
       const badgeEl = document.getElementById('searchMatchesBadge');
       const emptyRow = document.getElementById('emptySearchPrompt');
       const noMatchRow = document.getElementById('noMatchSearchRow');
-      const dataRows = document.querySelectorAll('.search-data-row');
-
       // 1. Read URL query parameters
       const urlParams = new URLSearchParams(window.location.search);
       const urlRef = (urlParams.get('ref_no') || '').trim();
@@ -448,8 +446,7 @@
         if (emptyRow) emptyRow.style.display = 'none';
 
         let matches = 0;
-        dataRows.forEach(row => {
-          if (!row.isConnected) return; // deleted since page load
+        document.querySelectorAll('.search-data-row').forEach(row => {
           const rRef = (row.getAttribute('data-ref') || '').toLowerCase();
           const rJob = row.getAttribute('data-job') || '';
           const rSec = (row.getAttribute('data-sec') || '').toLowerCase();
@@ -488,6 +485,51 @@
           badgeEl.style.color = matches > 0 ? 'var(--primary)' : 'var(--danger)';
         }
       }
+
+      // Documents saved through "Add Documents" appear at the top of the results
+      fetch(window.DCMS.API_URL)
+        .then(res => res.json())
+        .then(data => {
+          const tbody = document.querySelector('#searchResultsTable tbody');
+          const esc = window.DCMS.escape;
+          const known = Array.from(tbody.querySelectorAll('.search-data-row'), r => r.dataset.ref);
+          (data.dispatches || []).slice().reverse().forEach(item => {
+            const ref = (item.ref_no || '').toLowerCase();
+            if (!ref || known.includes(ref) || window.DCMS.isDeleted(item.ref_no)) return;
+
+            const query = esc(window.DCMS.recordQuery(item));
+            const tr = document.createElement('tr');
+            tr.className = 'search-data-row';
+            tr.dataset.ref = ref;
+            tr.dataset.job = item.job_no || '';
+            tr.dataset.sec = (item.section || item.access || '').toLowerCase();
+            tr.dataset.dir = (item.delivery || 'Outgoing').toLowerCase();
+            tr.dataset.pm = (item.issued_by || '').toLowerCase();
+            tr.dataset.subject = (item.subject || '').toLowerCase();
+            const status = item.confidential === 'confidential' ? 'Confidential' : 'Standard';
+            tr.innerHTML = `
+              <td></td>
+              <td><strong style="color: var(--primary);">${esc(item.ref_no)}</strong>
+                <span class="badge ${status === 'Confidential' ? 'badge-confidential' : ''}" style="display: block; margin-top: 4px; width: fit-content; font-size: 10.5px;">${status}</span></td>
+              <td><span class="badge badge-green">${esc(item.job_no || '--')}</span></td>
+              <td>${esc(item.file_no || item.dispatch_no || '--')}</td>
+              <td>${esc(item.section || item.access || '--')}</td>
+              <td>${esc(item.date || '--')}</td>
+              <td>${esc(item.doc_from || item.issued_by || '--')}</td>
+              <td>${esc(item.doc_to || '--')}</td>
+              <td>${esc(item.subject || '--')}</td>
+              <td style="text-align: center; white-space: nowrap;">
+                <div style="display: inline-flex; align-items: center; gap: 6px;">
+                  <a href="view_document.html${query}" class="action-btn" title="View Document">👁️</a>
+                  <a href="edit_document.html${query}" class="action-btn" title="Edit Document">✏️</a>
+                  <button type="button" class="action-btn" title="Delete Document" onclick="deleteSearchRow(this)" style="background: transparent; border: none; cursor: pointer;">🗑️</button>
+                </div>
+              </td>`;
+            tbody.insertBefore(tr, tbody.querySelector('.search-data-row'));
+          });
+          executeSearch(false);
+        })
+        .catch(err => console.log('Search API info:', err));
 
       window.resetSearchForm = function () {
         if (refInput) refInput.value = '';

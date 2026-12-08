@@ -6,7 +6,7 @@
   <title>Add New User - Document Management System</title>
   
   <!-- Shared Modern Stylesheet -->
-  <link rel="stylesheet" href="../assets/css/main.css?v=7.1">
+  <link rel="stylesheet" href="../assets/css/main.css?v=8.1">
 </head>
 <body>
   <!-- ==================== TOP BANNER (RESPONSIVE AUTO-ADJUST) ==================== -->
@@ -245,7 +245,45 @@
   </footer>
 
   <!-- Shared App JS -->
-  <script src="../assets/js/app.js?v=5.4"></script>
+  <script src="../assets/js/app.js?v=5.6"></script>
+  <script>
+    // Edit mode: opened from the list with the record in the link
+    (function () {
+      var p = new URLSearchParams(window.location.search);
+      if (!p.get('user')) return;
+      // set defaults too, so "Reset" returns to the loaded record
+      function setText(id, value) {
+        var el = document.getElementById(id);
+        if (el && value) { el.value = value; el.defaultValue = value; }
+      }
+      function setChoice(id, value) {
+        var el = document.getElementById(id);
+        if (!el || !value) return;
+        var opt = Array.prototype.find.call(el.options, function (o) { return o.value === value || o.textContent.trim() === value; });
+        if (!opt) { opt = new Option(value, value); el.add(opt); }
+        Array.prototype.forEach.call(el.options, function (o) { o.defaultSelected = o === opt; });
+        opt.selected = true;
+      }
+      function setHeading(from, to) {
+        document.title = document.title.replace(from, to);
+        document.querySelectorAll('.card-header div').forEach(function (d) {
+          if (!d.children.length && d.textContent.trim() === from) d.textContent = to;
+        });
+      }
+
+      setHeading('Add New User', 'Edit User');
+      setText('user_id', p.get('user'));
+      setText('user_name', p.get('name'));
+      setChoice('user_group', p.get('group'));
+      setChoice('section', p.get('section'));
+      setChoice('active', p.get('active'));
+
+      var pass = document.getElementById('user_password');
+      pass.required = false;
+      pass.placeholder = 'Leave blank to keep current password';
+      document.querySelector('label[for="user_password"]').classList.remove('required');
+    })();
+  </script>
 
   <script>
     function validateUserForm() {
@@ -286,7 +324,7 @@
           passStatus.textContent = 'Configured (' + passEl.value.length + ' chars)';
           passStatus.style.color = 'var(--primary)';
         } else {
-          passStatus.textContent = 'Pending';
+          passStatus.textContent = passEl.required ? 'Pending' : 'Unchanged';
           passStatus.style.color = 'var(--slate-600)';
         }
       }
