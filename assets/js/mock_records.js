@@ -211,10 +211,15 @@
       const tr = document.createElement('tr');
       tr.dataset.date = r.date;
       tr.innerHTML =
-        '<td><strong>' + r.ref + '</strong><div style="font-size: 11.5px; color: var(--slate-600);">' + (isOut ? r.to : r.from) + ' &bull; ' + r.subject + '</div></td>' +
-        '<td>' + r.diary + '</td>' +
+        '<td></td>' +
+        '<td><strong>' + r.ref + '</strong></td>' +
         '<td><span class="badge badge-green">' + r.job + '</span></td>' +
+        '<td>' + (r.type || 'Letter') + '</td>' +
         '<td><span class="badge ' + badgeCls + '">' + r.dir + '</span></td>' +
+        '<td>' + r.from + '</td>' +
+        '<td>' + r.to + '</td>' +
+        '<td style="white-space: nowrap;">' + r.date + '</td>' +
+        '<td>' + r.subject + '</td>' +
         '<td><a href="view_document.html?' + q + '" class="btn btn-secondary btn-sm">View</a></td>';
       recentTbody.appendChild(tr);
     });

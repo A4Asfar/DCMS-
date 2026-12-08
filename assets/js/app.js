@@ -58,10 +58,15 @@ window.DCMS = {
       var tr = document.createElement('tr');
       tr.dataset.date = item.date || '';
       tr.innerHTML =
-        '<td><strong>' + esc(item.ref_no) + '</strong><div style="font-size: 11.5px; color: var(--slate-600);">' + esc((incoming ? item.doc_from : item.doc_to) || '--') + ' &bull; ' + esc(item.subject || 'Dispatch Memo') + '</div></td>' +
-        '<td>' + esc(item.dispatch_no) + '</td>' +
-        '<td><span class="badge badge-green">' + esc(item.job_no || '1001') + '</span></td>' +
+        '<td></td>' +
+        '<td><strong>' + esc(item.ref_no) + '</strong></td>' +
+        '<td><span class="badge badge-green">' + esc(item.job_no || '--') + '</span></td>' +
+        '<td>' + esc(item.type || '--') + '</td>' +
         '<td><span class="badge ' + (incoming ? 'badge-incoming">Incoming' : 'badge-outgoing">Outgoing') + '</span></td>' +
+        '<td>' + esc(item.doc_from || item.issued_by || '--') + '</td>' +
+        '<td>' + esc(item.doc_to || '--') + '</td>' +
+        '<td style="white-space: nowrap;">' + esc(item.date || '--') + '</td>' +
+        '<td>' + esc(item.subject || '--') + '</td>' +
         '<td><a href="view_document.html' + esc(window.DCMS.recordQuery(item)) + '" class="btn btn-secondary btn-sm">View</a></td>';
       tbody.insertBefore(tr, tbody.firstChild);
 

@@ -214,62 +214,19 @@
           <table class="custom-table table-mint-zebra">
             <thead>
               <tr>
+                <th>Sr.</th>
                 <th>Reference No.</th>
-                <th>Diary No.</th>
                 <th>Job No.</th>
-                <th>Type</th>
+                <th>Doc Type</th>
+                <th>Delivery Type</th>
+                <th>Document From</th>
+                <th>Document To</th>
+                <th>Date</th>
+                <th>Subject</th>
                 <th>Action</th>
               </tr>
             </thead>
             <tbody id="recentDocsTbody">
-              <tr>
-                <td>
-                  <strong>NESPAK/INFRA/2026/01</strong>
-                  <div style="font-size: 11.5px; color: var(--slate-600);">Ministry of Works &bull; Site clearance memo</div>
-                </td>
-                <td>D-401</td>
-                <td><span class="badge badge-green">1001</span></td>
-                <td><span class="badge badge-outgoing">Outgoing</span></td>
-                <td>
-                  <a href="view_document.html" class="btn btn-secondary btn-sm">View</a>
-                </td>
-              </tr>
-              <tr>
-                <td>
-                  <strong>GOV/WORKS/IN-992</strong>
-                  <div style="font-size: 11.5px; color: var(--slate-600);">Planning Commission &bull; Revised BOQ</div>
-                </td>
-                <td>D-402</td>
-                <td><span class="badge badge-green">1002</span></td>
-                <td><span class="badge badge-incoming">Incoming</span></td>
-                <td>
-                  <a href="view_document.html" class="btn btn-secondary btn-sm">View</a>
-                </td>
-              </tr>
-              <tr>
-                <td>
-                  <strong>NESPAK/WATER/2026/14</strong>
-                  <div style="font-size: 11.5px; color: var(--slate-600);">CDA Islamabad &bull; Water treatment approval</div>
-                </td>
-                <td>D-403</td>
-                <td><span class="badge badge-green">1003</span></td>
-                <td><span class="badge badge-outgoing">Outgoing</span></td>
-                <td>
-                  <a href="view_document.html" class="btn btn-secondary btn-sm">View</a>
-                </td>
-              </tr>
-              <tr>
-                <td>
-                  <strong>NESPAK/HWY/2026/18</strong>
-                  <div style="font-size: 11.5px; color: var(--slate-600);">National Highway Authority &bull; Variation notice</div>
-                </td>
-                <td>D-404</td>
-                <td><span class="badge badge-green">1004</span></td>
-                <td><span class="badge badge-outgoing">Outgoing</span></td>
-                <td>
-                  <a href="view_document.html" class="btn btn-secondary btn-sm">View</a>
-                </td>
-              </tr>
             </tbody>
           </table>
         </div>
@@ -289,8 +246,8 @@
     </div>
   </footer>
 
-  <script src="../assets/js/mock_records.js?v=1.4"></script>
-  <script src="../assets/js/app.js?v=6.0"></script>
+  <script src="../assets/js/mock_records.js?v=1.6"></script>
+  <script src="../assets/js/app.js?v=6.1"></script>
   <script>
     (function () {
       var currentPage = 1;
@@ -344,6 +301,7 @@
         var endIdx = Math.min(startIdx + pageSize, total);
 
         rows.forEach(function (row, idx) {
+          row.cells[0].textContent = idx + 1;
           row.style.display = (idx >= startIdx && idx < endIdx) ? '' : 'none';
         });
 
