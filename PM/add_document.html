@@ -84,9 +84,8 @@
       <input type="hidden" name="mode" value="add">
 
       <div class="workspace-layout" style="margin-bottom: 24px; align-items: stretch;">
-        <div style="display: flex; flex-direction: column; gap: 16px; height: 100%;">
 
-          <!-- SECTION 1: REGISTER NEW DOCUMENT -->
+        <!-- ROW 1, COL 1: SECTION 1 - REGISTER NEW DOCUMENT -->
           <div class="card" style="margin-bottom: 0;">
             <div class="card-header" style="background: linear-gradient(to right, #ffffff, #f8fafc); padding: 14px 20px; display: flex; justify-content: space-between; align-items: center;">
               <div class="card-title" style="display: flex; align-items: center; gap: 8px; font-size: 15px;">
@@ -241,7 +240,65 @@
         </div>
       </div>
 
-      <!-- SECTION 2: DOCUMENT CONTENT -->
+        <!-- ROW 1, COL 2: LIVE DOCUMENT SUMMARY (EXPANDS TO MATCH SECTION 1) -->
+        <div class="card" style="display: flex; flex-direction: column; height: 100%; margin-bottom: 0; border-top: 3px solid var(--primary);">
+          <div class="card-header" style="background: var(--white); border-bottom: 1px solid var(--slate-200); padding: 12px 16px;">
+            <div class="card-title" style="display: flex; align-items: center; gap: 7px; font-size: 13px; white-space: nowrap;">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color:var(--primary);">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                <polyline points="14 2 14 8 20 8"></polyline>
+                <line x1="16" y1="13" x2="8" y2="13"></line>
+                <line x1="16" y1="17" x2="8" y2="17"></line>
+              </svg>
+              Live Document Summary
+            </div>
+            <span class="badge" id="liveBadgeStatus" style="background: var(--primary-light); color: var(--primary); font-size: 11px; padding: 3px 9px; display: inline-flex; align-items: center;"><span class="pulse-dot"></span>Draft Slip</span>
+          </div>
+          <div class="card-body" style="flex: 1; display: flex; flex-direction: column; justify-content: space-between; padding: 16px; gap: 16px;">
+
+            <!-- Reference & Badges Strip -->
+            <div style="background: linear-gradient(135deg, #f8fafc 0%, #ecfdf5 100%); border: 1px solid #a7f3d0; border-radius: 8px; padding: 14px;">
+              <div style="font-size: 10.5px; text-transform: uppercase; font-weight: 700; color: var(--slate-600); letter-spacing: 0.3px;">Document Reference</div>
+              <div id="livePreviewRef" style="font-size: 15px; font-weight: 700; color: var(--navy); margin-top: 4px; word-break: break-all;">
+                Not specified yet
+              </div>
+
+              <div style="display: flex; gap: 6px; margin-top: 10px; flex-wrap: wrap;">
+                <span class="badge" id="livePreviewJob" style="background: #e2e8f0; color: #334155; font-size: 11px;">Job: --</span>
+                <span class="badge" id="livePreviewDirection" style="background: #e0f2fe; color: #0369a1; font-size: 11px;">Delivery: --</span>
+                <span class="badge" id="livePreviewType" style="background: #f1f5f9; color: #475569; font-size: 11px;">Type: --</span>
+                <span class="badge" id="livePreviewConf" style="display: none; background: #fef3c7; color: #b45309; font-size: 11px;">Confidential</span>
+              </div>
+            </div>
+
+            <!-- Routing Details -->
+            <div style="flex: 1; font-size: 12.5px; display: flex; flex-direction: column; justify-content: space-evenly; gap: 12px; padding: 4px 0;">
+              <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; border-bottom: 1px solid var(--slate-100); padding-bottom: 10px;">
+                <span style="color: var(--slate-600); flex-shrink: 0;">Sender (From):</span>
+                <strong id="livePreviewSender" style="color: var(--navy); text-align: right; word-break: break-word;">--</strong>
+              </div>
+              <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; border-bottom: 1px solid var(--slate-100); padding-bottom: 10px;">
+                <span style="color: var(--slate-600); flex-shrink: 0;">Recipient (To):</span>
+                <strong id="livePreviewRecipient" style="color: var(--navy); text-align: right; word-break: break-word;">--</strong>
+              </div>
+              <div style="display: flex; justify-content: space-between; border-bottom: 1px solid var(--slate-100); padding-bottom: 10px;">
+                <span style="color: var(--slate-600);">Date of Issue:</span>
+                <span id="livePreviewDate" style="color: var(--slate-700); font-weight: 600;">2026-11-25</span>
+              </div>
+              <div style="display: flex; justify-content: space-between;">
+                <span style="color: var(--slate-600);">Diary / File #:</span>
+                <span id="livePreviewDiary" style="color: var(--slate-700); font-weight: 600;">--</span>
+              </div>
+            </div>
+
+          </div>
+          <div class="card-footer" style="padding: 12px 16px; background: #f8fafc; border-top: 1px solid var(--slate-200); border-radius: 0 0 var(--radius-lg) var(--radius-lg); display: flex; align-items: center; justify-content: space-between; font-size: 11.5px; color: var(--slate-600);">
+            <span>Routing &amp; Metadata</span>
+            <span style="font-weight: 600; color: var(--primary);">DMS &bull; Summary</span>
+          </div>
+        </div>
+
+      <!-- ROW 2, COL 1: SECTION 2 - DOCUMENT CONTENT -->
       <div class="card" style="flex: 1; display: flex; flex-direction: column; margin-bottom: 0;">
         <div class="card-header" style="background: linear-gradient(to right, #ffffff, #f8fafc);">
           <div class="card-title">
@@ -284,115 +341,108 @@
         </div>
       </div>
 
-      </div>
-
-      <!-- RIGHT PRODUCTIVITY SIDEBAR: LIVE DOCUMENT SUMMARY & ATTACHMENTS -->
-      <aside class="workspace-sidebar" style="display: flex; flex-direction: column; height: 100%;">
-
-        <!-- CARD 1: LIVE DOSSIER SUMMARY -->
-        <div class="card" style="margin-bottom: 0; border-top: 3px solid var(--primary);">
-          <div class="card-header" style="background: var(--white); border-bottom: 1px solid var(--slate-200); padding: 12px 16px;">
-            <div class="card-title" style="display: flex; align-items: center; gap: 7px; font-size: 13px; white-space: nowrap;">
-              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color:var(--primary);">
-                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
-                <polyline points="14 2 14 8 20 8"></polyline>
-                <line x1="16" y1="13" x2="8" y2="13"></line>
-                <line x1="16" y1="17" x2="8" y2="17"></line>
+        <!-- ROW 2, COL 2: LIVE SUBJECT & KEYWORDS SUMMARY (OPPOSITE 2. SUBJECT) -->
+        <div class="card" style="display: flex; flex-direction: column; height: 100%; margin-bottom: 0; border-top: 3px solid var(--primary);">
+          <div class="card-header" style="background: linear-gradient(to right, #ffffff, #f8fafc); padding: 12px 16px; display: flex; justify-content: space-between; align-items: center;">
+            <div class="card-title" style="display: flex; align-items: center; gap: 7px; font-size: 13px;">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color: var(--primary);">
+                <line x1="21" y1="10" x2="3" y2="10"></line>
+                <line x1="21" y1="6" x2="3" y2="6"></line>
+                <line x1="21" y1="14" x2="3" y2="14"></line>
+                <line x1="21" y1="18" x2="3" y2="18"></line>
               </svg>
-              Live Document Summary
+              Subject &amp; Keywords Summary
             </div>
-            <span class="badge" id="liveBadgeStatus" style="background: var(--primary-light); color: var(--primary); font-size: 11px; padding: 3px 9px; display: inline-flex; align-items: center;"><span class="pulse-dot"></span>Draft Slip</span>
+            <span class="badge" style="background: var(--primary-light); color: var(--primary); font-weight: 600; font-size: 11px;">Live Preview</span>
           </div>
-          <div class="card-body" style="padding: 16px;">
-            
-            <!-- Reference & Badges Strip -->
-            <div style="background: linear-gradient(135deg, #f8fafc 0%, #ecfdf5 100%); border: 1px solid #a7f3d0; border-radius: 8px; padding: 12px; margin-bottom: 14px;">
-              <div style="font-size: 10.5px; text-transform: uppercase; font-weight: 700; color: var(--slate-600); letter-spacing: 0.3px;">Document Reference</div>
-              <div id="livePreviewRef" style="font-size: 14.5px; font-weight: 700; color: var(--navy); margin-top: 2px; word-break: break-all;">
-                Not specified yet
-              </div>
-              
-              <div style="display: flex; gap: 6px; margin-top: 8px; flex-wrap: wrap;">
-                <span class="badge" id="livePreviewJob" style="background: #e2e8f0; color: #334155; font-size: 11px;">Job: --</span>
-                <span class="badge" id="livePreviewDirection" style="background: #e0f2fe; color: #0369a1; font-size: 11px;">Delivery: --</span>
-                <span class="badge" id="livePreviewType" style="background: #f1f5f9; color: #475569; font-size: 11px;">Type: --</span>
-                <span class="badge" id="livePreviewConf" style="display: none; background: #fef3c7; color: #b45309; font-size: 11px;">Confidential</span>
-              </div>
-            </div>
+          <div class="card-body" style="flex: 1; display: flex; flex-direction: column; justify-content: space-between; gap: 12px; padding: 16px;">
 
-            <!-- Routing Details -->
-            <div style="font-size: 12px; display: flex; flex-direction: column; gap: 8px; margin-bottom: 12px; border-bottom: 1px solid var(--slate-100); padding-bottom: 12px;">
-              <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 10px;">
-                <span style="color: var(--slate-600); flex-shrink: 0;">Sender (From):</span>
-                <strong id="livePreviewSender" style="color: var(--navy); text-align: right; word-break: break-word;">--</strong>
-              </div>
-              <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 10px;">
-                <span style="color: var(--slate-600); flex-shrink: 0;">Recipient (To):</span>
-                <strong id="livePreviewRecipient" style="color: var(--navy); text-align: right; word-break: break-word;">--</strong>
-              </div>
-              <div style="display: flex; justify-content: space-between;">
-                <span style="color: var(--slate-600);">Date of Issue:</span>
-                <span id="livePreviewDate" style="color: var(--slate-700); font-weight: 600;">2026-11-25</span>
-              </div>
-              <div style="display: flex; justify-content: space-between;">
-                <span style="color: var(--slate-600);">Diary / File #:</span>
-                <span id="livePreviewDiary" style="color: var(--slate-700); font-weight: 600;">--</span>
-              </div>
-            </div>
-
-            <!-- Subject Preview Box -->
+            <!-- Subject Preview -->
             <div>
               <div style="font-size: 10.5px; text-transform: uppercase; font-weight: 700; color: var(--slate-600); margin-bottom: 4px; letter-spacing: 0.3px;">Subject</div>
-              <div id="livePreviewSubject" style="font-size: 12px; color: var(--slate-600); line-height: 1.4; font-style: italic; background: #ffffff; border: 1px dashed var(--slate-200); padding: 8px 10px; border-radius: 6px;">
+              <div id="livePreviewSubject" style="font-size: 12px; color: var(--slate-600); line-height: 1.45; font-style: italic; background: #f8fafc; border: 1px dashed var(--slate-200); padding: 8px 10px; border-radius: 6px; min-height: 60px; max-height: 110px; overflow-y: auto; word-break: break-word;">
                 Type subject to preview draft summary...
               </div>
             </div>
 
+            <!-- Sub-Subject Preview -->
+            <div>
+              <div style="font-size: 10.5px; text-transform: uppercase; font-weight: 700; color: var(--slate-600); margin-bottom: 4px; letter-spacing: 0.3px;">Sub-Subject / Project Title</div>
+              <div id="livePreviewSubSubject" style="font-size: 12px; color: var(--slate-600); line-height: 1.45; font-style: italic; background: #f8fafc; border: 1px dashed var(--slate-200); padding: 8px 10px; border-radius: 6px; min-height: 46px; max-height: 84px; overflow-y: auto; word-break: break-word;">
+                Optional sub-subject or project title...
+              </div>
+            </div>
+
+            <!-- Keywords / Correspondence Text Preview -->
+            <div style="flex: 1; display: flex; flex-direction: column;">
+              <div style="font-size: 10.5px; text-transform: uppercase; font-weight: 700; color: var(--slate-600); margin-bottom: 4px; letter-spacing: 0.3px;">Keywords / Correspondence Text</div>
+              <div id="livePreviewKeywords" style="flex: 1; font-size: 12px; color: var(--slate-600); line-height: 1.45; font-style: italic; background: #f8fafc; border: 1px dashed var(--slate-200); padding: 8px 10px; border-radius: 6px; min-height: 70px; max-height: 130px; overflow-y: auto; word-break: break-word;">
+                Type keywords or correspondence text to preview...
+              </div>
+            </div>
+
+          </div>
+          <div class="card-footer" style="padding: 12px 16px; background: #f8fafc; border-top: 1px solid var(--slate-200); border-radius: 0 0 var(--radius-lg) var(--radius-lg); display: flex; align-items: center; justify-content: space-between; font-size: 11.5px; color: var(--slate-600);">
+            <span>Content Preview</span>
+            <span style="font-weight: 600; color: var(--primary);">DMS &bull; Subject</span>
           </div>
         </div>
 
-        <!-- CARD 2: ATTACH DOCUMENTS (EXTENDED DOWN TO SUB-SUBJECT BASELINE) -->
-        <div class="card" style="flex: 1; display: flex; flex-direction: column; margin-bottom: 0; border-top: 3px solid var(--primary);">
+      <!-- ROW 3, COL 1: SECTION 3 - ATTACHMENTS (LEFT: IMAGES, RIGHT: PDF DOCUMENTS) -->
+      <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px;">
+
+        <!-- LEFT CARD: SCANNED DOCUMENT PICTURE(S) -->
+        <div class="card" style="display: flex; flex-direction: column; margin-bottom: 0; border-top: 3px solid var(--primary);">
           <div class="card-header" style="background: linear-gradient(to right, #ffffff, #f8fafc); padding: 12px 16px; display: flex; justify-content: space-between; align-items: center;">
-            <div class="card-title" style="display: flex; align-items: center; gap: 7px; font-size: 13px;">
+            <div class="card-title" style="display: flex; align-items: center; gap: 7px; font-size: 13.5px;">
               <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color: var(--primary);">
-                <path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"></path>
+                <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
+                <circle cx="12" cy="13" r="4"></circle>
               </svg>
-              Attach Documents
+              Scanned Document Picture(s) <span style="color: #ef4444;">*</span>
             </div>
-            <span class="badge" style="background: var(--primary-light); color: var(--primary); font-weight: 600; font-size: 11px;">Uploads</span>
+            <span class="badge" style="background: var(--primary-light); color: var(--primary); font-weight: 600; font-size: 11px;">Images</span>
           </div>
-          <div class="card-body" style="flex: 1; display: flex; flex-direction: column; justify-content: space-between; padding: 16px; gap: 14px;">
-
-            <!-- Scanned Image Upload Dropzone -->
-            <div style="flex: 1; display: flex; flex-direction: column;">
-              <label class="form-label required" style="font-size: 12px; margin-bottom: 6px;">Scanned Document Picture(s):</label>
-              <label class="upload-dropzone" for="file" style="flex: 1; min-height: 120px; padding: 16px 12px; border: 2px dashed #cbd5e1; border-radius: 8px; text-align: center; display: flex; flex-direction: column; align-items: center; justify-content: center; cursor: pointer; transition: all 0.2s ease; background: #f8fafc;">
-                <div class="upload-icon" style="color: var(--primary); margin-bottom: 8px;">
-                  <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-                    <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
-                    <circle cx="12" cy="13" r="4"></circle>
-                  </svg>
-                </div>
-                <strong style="font-size: 12.5px; color: var(--navy); display: block;">Click to Select Images</strong>
-                <p class="upload-hint" style="font-size: 11px; color: var(--slate-600); margin: 4px 0 0 0;">Upload scanned pictures (.jpg, .png)</p>
-                <input type="file" name="file[]" id="file" multiple accept="image/*">
-              </label>
-
-              <!-- Live preview area -->
-              <div id="imagePreviewContainer" class="preview-grid" style="display: none; margin-top: 10px;"></div>
-            </div>
-
-            <!-- PDF Upload Box -->
-            <div>
-              <label for="file_pdf" class="form-label" style="font-size: 12px; margin-bottom: 6px;">Official PDF Document(s):</label>
-              <div style="padding: 12px; border: 1px solid var(--slate-200); border-radius: 8px; background: var(--slate-50);">
-                <div style="font-size: 12px; font-weight: 600; color: var(--navy); margin-bottom: 6px; display: flex; align-items: center; gap: 6px;">
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color: var(--primary);"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline></svg>
-                  Official PDF File(s)
-                </div>
-                <input type="file" name="file_pdf[]" id="file_pdf" class="form-control" accept=".pdf" multiple style="font-size: 12px; padding: 5px 8px;">
+          <div class="card-body" style="flex: 1; display: flex; flex-direction: column; padding: 16px;">
+            <label class="upload-dropzone" for="file" style="flex: 1; min-height: 130px; padding: 16px 12px; border: 2px dashed #cbd5e1; border-radius: 8px; text-align: center; display: flex; flex-direction: column; align-items: center; justify-content: center; cursor: pointer; transition: all 0.2s ease; background: #f8fafc;">
+              <div class="upload-icon" style="color: var(--primary); margin-bottom: 8px;">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path>
+                  <circle cx="12" cy="13" r="4"></circle>
+                </svg>
               </div>
+              <strong style="font-size: 12.5px; color: var(--navy); display: block;">Click to Select Images</strong>
+              <p class="upload-hint" style="font-size: 11px; color: var(--slate-600); margin: 4px 0 0 0;">Upload scanned pictures (.jpg, .png)</p>
+              <input type="file" name="file[]" id="file" multiple accept="image/*">
+            </label>
+            <div id="imagePreviewContainer" class="preview-grid" style="display: none; margin-top: 10px;"></div>
+          </div>
+          <div class="card-footer" style="padding: 10px 16px; background: #f8fafc; border-top: 1px solid var(--slate-200); border-radius: 0 0 var(--radius-lg) var(--radius-lg); display: flex; align-items: center; justify-content: space-between; font-size: 11.5px; color: var(--slate-600);">
+            <span>Formats: .jpg, .jpeg, .png</span>
+            <span class="badge" style="background: #e2e8f0; color: #475569; font-size: 10px;">Max 25MB</span>
+          </div>
+        </div>
+
+        <!-- RIGHT CARD: OFFICIAL PDF DOCUMENT(S) -->
+        <div class="card" style="display: flex; flex-direction: column; margin-bottom: 0; border-top: 3px solid var(--primary);">
+          <div class="card-header" style="background: linear-gradient(to right, #ffffff, #f8fafc); padding: 12px 16px; display: flex; justify-content: space-between; align-items: center;">
+            <div class="card-title" style="display: flex; align-items: center; gap: 7px; font-size: 13.5px;">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color: var(--primary);">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                <polyline points="14 2 14 8 20 8"></polyline>
+              </svg>
+              Official PDF Document(s)
+            </div>
+            <span class="badge" style="background: var(--primary-light); color: var(--primary); font-weight: 600; font-size: 11px;">PDF</span>
+          </div>
+          <div class="card-body" style="flex: 1; display: flex; flex-direction: column; justify-content: space-between; padding: 16px; gap: 12px;">
+            <div style="padding: 14px; border: 1px solid var(--slate-200); border-radius: 8px; background: var(--slate-50); flex: 1; display: flex; flex-direction: column; justify-content: center;">
+              <label for="file_pdf" style="font-size: 12px; font-weight: 600; color: var(--navy); margin-bottom: 8px; display: flex; align-items: center; gap: 6px;">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color: var(--primary);"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline></svg>
+                Official PDF File(s)
+              </label>
+              <input type="file" name="file_pdf[]" id="file_pdf" class="form-control" accept=".pdf" multiple style="font-size: 12px; padding: 6px 8px; background: #ffffff;">
+              <p style="font-size: 11px; color: var(--slate-600); margin: 8px 0 0 0;">Attach compiled or supporting PDF documents (optional).</p>
             </div>
 
             <!-- Live Attachment Status Indicator -->
@@ -405,22 +455,19 @@
               </div>
               <span class="badge" style="background: #e2e8f0; color: #475569; font-size: 10px;">Max 25MB</span>
             </div>
-
           </div>
-
-          <!-- FORM SUBMISSION ACTIONS (INSIDE ATTACH DOCUMENTS CARD FOOTER) -->
-          <div class="card-footer" style="padding: 14px 16px; background: #f8fafc; border-top: 1px solid var(--slate-200); border-radius: 0 0 var(--radius-lg) var(--radius-lg); display: flex; flex-direction: column; gap: 8px;">
-            <button type="submit" class="btn btn-primary" style="width: 100%; justify-content: center; font-weight: 700; font-size: 13.5px; padding: 11px 16px; white-space: nowrap; box-shadow: 0 2px 4px rgba(5,150,105,0.25);">
+          <div class="card-footer" style="padding: 12px 16px; background: #f8fafc; border-top: 1px solid var(--slate-200); border-radius: 0 0 var(--radius-lg) var(--radius-lg); display: flex; gap: 10px; align-items: center;">
+            <button type="submit" class="btn btn-primary" style="flex: 2; justify-content: center; font-weight: 700; font-size: 13.5px; padding: 10px 16px; white-space: nowrap; box-shadow: 0 2px 4px rgba(5,150,105,0.25);">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path><polyline points="17 21 17 13 7 13 7 21"></polyline><polyline points="7 3 7 8 15 8"></polyline></svg>
               Save
             </button>
-            <button type="reset" class="btn btn-secondary" style="width: 100%; justify-content: center; font-size: 12.5px; padding: 7px 14px; color: var(--slate-600); background: #ffffff;">
+            <button type="reset" class="btn btn-secondary" style="flex: 1; justify-content: center; font-size: 12.5px; padding: 10px 12px; color: var(--slate-600); background: #ffffff; white-space: nowrap;">
               Reset Form
             </button>
           </div>
         </div>
 
-      </aside>
+      </div>
     </div>
   </form>
 

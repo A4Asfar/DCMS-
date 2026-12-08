@@ -402,6 +402,8 @@ document.addEventListener('DOMContentLoaded', function () {
     const dayInput = document.getElementById('day');
     const diaryInput = document.getElementById('File_No');
     const subjectInput = document.getElementById('subject');
+    const subSubjectInput = document.getElementById('sub_subject');
+    const keywordsInput = document.getElementById('keywords');
     const fileScanInput = document.getElementById('file');
     const filePdfInput = document.getElementById('file_pdf');
 
@@ -414,8 +416,23 @@ document.addEventListener('DOMContentLoaded', function () {
     const previewDate = document.getElementById('livePreviewDate');
     const previewDiary = document.getElementById('livePreviewDiary');
     const previewSub = document.getElementById('livePreviewSubject');
+    const previewSubSubject = document.getElementById('livePreviewSubSubject');
+    const previewKeywords = document.getElementById('livePreviewKeywords');
     const previewAttach = document.getElementById('livePreviewAttach');
     const badgeStatus = document.getElementById('liveBadgeStatus');
+
+    function setPreviewText(el, value, placeholder) {
+      if (!el) return;
+      if (value) {
+        el.textContent = value;
+        el.style.fontStyle = 'normal';
+        el.style.color = 'var(--navy)';
+      } else {
+        el.textContent = placeholder;
+        el.style.fontStyle = 'italic';
+        el.style.color = 'var(--slate-600)';
+      }
+    }
 
     function updateLiveSummary() {
       // 1. Reference
@@ -479,19 +496,10 @@ document.addEventListener('DOMContentLoaded', function () {
         previewDiary.textContent = df || '--';
       }
 
-      // 10. Subject
-      const sub = subjectInput ? subjectInput.value.trim() : '';
-      if (previewSub) {
-        if (sub) {
-          previewSub.textContent = sub;
-          previewSub.style.fontStyle = 'normal';
-          previewSub.style.color = 'var(--navy)';
-        } else {
-          previewSub.textContent = 'Type subject to preview draft summary...';
-          previewSub.style.fontStyle = 'italic';
-          previewSub.style.color = 'var(--slate-600)';
-        }
-      }
+      // 10. Subject, Sub-Subject & Keywords
+      setPreviewText(previewSub, subjectInput ? subjectInput.value.trim() : '', 'Type subject to preview draft summary...');
+      setPreviewText(previewSubSubject, subSubjectInput ? subSubjectInput.value.trim() : '', 'Optional sub-subject or project title...');
+      setPreviewText(previewKeywords, keywordsInput ? keywordsInput.value.trim() : '', 'Type keywords or correspondence text to preview...');
 
       // 11. Attachments
       const scanCount = (fileScanInput && fileScanInput.files) ? fileScanInput.files.length : 0;
@@ -522,6 +530,7 @@ document.addEventListener('DOMContentLoaded', function () {
     // Attach real-time input listeners
     docForm.addEventListener('input', updateLiveSummary);
     docForm.addEventListener('change', updateLiveSummary);
+    docForm.addEventListener('reset', () => setTimeout(updateLiveSummary, 0));
     if (fileScanInput) fileScanInput.addEventListener('change', updateLiveSummary);
     if (filePdfInput) filePdfInput.addEventListener('change', updateLiveSummary);
     updateLiveSummary();
