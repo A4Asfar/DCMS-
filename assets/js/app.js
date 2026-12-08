@@ -889,7 +889,9 @@ document.addEventListener('DOMContentLoaded', function () {
   }
 });
 
-// Clicking the banner logo reloads the current page
+// Clicking the banner logo opens the dashboard (login screens have none, so they reload)
 document.addEventListener('click', function (e) {
-  if (e.target.closest('.dms-banner-brand > div:first-child')) window.location.reload();
+  if (!e.target.closest('.dms-banner-brand > div:first-child')) return;
+  var home = document.querySelector('a.brand-wrapper[href$="dashboard.html"]');
+  if (home) window.location.href = home.href; else window.location.reload();
 });
