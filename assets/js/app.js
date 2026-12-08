@@ -772,20 +772,6 @@ document.addEventListener('DOMContentLoaded', function () {
     : document.getElementById('documentsTable');
 
   if (docsTable) {
-    const urlParams = new URLSearchParams(window.location.search);
-    if (urlParams.get('saved') === '1') {
-      const pageHeader = document.querySelector('.page-header');
-      if (pageHeader) {
-        const alertBox = document.createElement('div');
-        alertBox.innerHTML = `
-          <div style="background: #ecfdf5; border: 1.5px solid #10b981; border-radius: 8px; padding: 14px 18px; margin-bottom: 16px; display: flex; align-items: center; gap: 10px; color: #065f46; font-size: 13.5px; font-weight: 600;">
-            <span>✓</span> Document saved and archived successfully.
-          </div>
-        `;
-        pageHeader.parentNode.insertBefore(alertBox, pageHeader.nextSibling);
-      }
-    }
-
     fetch(window.DCMS.API_URL)
       .then(res => res.json())
       .then(data => {
@@ -965,7 +951,13 @@ document.addEventListener('submit', function (e) {
       } else {
         saved.unshift(record);
       }
-      localStorage.setItem(KEY, JSON.stringify(saved));
+      try {
+        localStorage.setItem(KEY, JSON.stringify(saved));
+      } catch (err) {
+        e.preventDefault();
+        window.DCMS.showResult(false, 'The record could not be saved in this browser.');
+        return;
+      }
       target = isDispatch
         ? 'view_Dispatch_number.html?' + new URLSearchParams({ issued: record.dispatch_no, ref: record.ref_no, updated: index > -1 ? '1' : '0' })
         : (record.delivery === 'Incoming' ? 'view_incoming_documents.html' : 'view_all_documents.html') + '?saved=1';
@@ -984,3 +976,65 @@ document.addEventListener('submit', function (e) {
     window.location.href = target;
   });
 })();
+
+// SAVE RESULT POPUP (Add Dispatch No. and Add Document)
+window.DCMS.showResult = function (ok, message) {
+  var overlay = document.createElement('div');
+  overlay.className = 'modal-overlay active';
+  overlay.id = 'saveResultPopup';
+  overlay.innerHTML =
+    '<div class="modal-card" role="alertdialog" style="max-width: 380px; text-align: center; padding: 28px 24px;">' +
+      '<div style="width: 56px; height: 56px; margin: 0 auto 14px; border-radius: 50%; font-size: 28px; font-weight: 800; line-height: 56px; ' +
+        (ok ? 'background: #d1fae5; color: #059669;">&#10003;' : 'background: #fee2e2; color: #dc2626;">&#10007;') + '</div>' +
+      '<div style="font-size: 19px; font-weight: 800; color: var(--navy); margin-bottom: 6px;">' + (ok ? 'Success' : 'Failed') + '</div>' +
+      '<div style="font-size: 14px; color: #475569; margin-bottom: 20px;">' + window.DCMS.escape(message) + '</div>' +
+      '<button type="button" class="btn btn-primary" style="min-width: 110px; justify-content: center;">OK</button>' +
+    '</div>';
+  overlay.addEventListener('click', function (e) {
+    if (e.target === overlay || e.target.closest('button')) overlay.remove();
+  });
+  document.body.appendChild(overlay);
+  overlay.querySelector('button').focus();
+};
+
+// Success: the save handler sends the browser back with ?issued= or ?saved=1
+(function () {
+  // Read now, before the page's own script clears the address bar
+  var params = new URLSearchParams(window.location.search);
+  var issued = params.get('issued');
+  if (!issued && params.get('saved') !== '1') return;
+  var message = issued
+    ? 'Dispatch No. ' + issued + (params.get('updated') === '1' ? ' updated successfully.' : ' saved successfully.')
+    : 'Document saved successfully.';
+  if (params.get('filefail') === '1') message += ' Some attachments could not be uploaded.';
+
+  document.addEventListener('DOMContentLoaded', function () {
+    window.DCMS.showResult(true, message);
+    // A refresh must not show the popup again
+    if (!issued) window.history.replaceState({}, document.title, window.location.pathname);
+  });
+})();
+
+// Failure: send the form in the background, so a failed save keeps everything typed
+document.addEventListener('submit', function (e) {
+  if (e.defaultPrevented) return;
+  var form = e.target;
+  var action = form.getAttribute('action') || '';
+  if (!/(generate_dispatch|save_document)\.php$/.test(action)) return;
+  e.preventDefault();
+
+  var buttons = form.querySelectorAll('[type="submit"]');
+  var setBusy = function (busy) { buttons.forEach(function (b) { b.disabled = busy; }); };
+  var data = new FormData(form);
+  setBusy(true);
+
+  fetch(action, { method: 'POST', body: data })
+    .then(function (res) {
+      if (!res.ok || !/[?&](issued|saved)=/.test(res.url)) throw new Error('not saved');
+      window.location.href = res.url;
+    })
+    .catch(function () {
+      setBusy(false);
+      window.DCMS.showResult(false, 'The record was not saved. Please try again.');
+    });
+});

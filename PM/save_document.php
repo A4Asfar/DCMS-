@@ -21,6 +21,11 @@ if (file_exists($dataFile)) {
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $ref_no = trim($_POST['ref_no'] ?? '');
+    // Empty here also means the upload was too large and PHP dropped the whole form
+    if ($ref_no === '') {
+        http_response_code(400);
+        exit('Reference number is missing.');
+    }
     $job_no = trim($_POST['job_no'] ?? '');
     $access = trim($_POST['access'] ?? 'All');
     $type = trim($_POST['type'] ?? 'Letter');
@@ -115,12 +120,19 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     ];
 
     array_unshift($dispatches, $newEntry);
-    file_put_contents($dataFile, json_encode($dispatches, JSON_PRETTY_PRINT));
+    if (file_put_contents($dataFile, json_encode($dispatches, JSON_PRETTY_PRINT)) === false) {
+        http_response_code(500);
+        exit('Could not save the record.');
+    }
+
+    // Tell the page if a chosen attachment did not upload
+    $chosen = count(array_filter($_FILES['file']['name'] ?? [])) + count(array_filter($_FILES['file_pdf']['name'] ?? []));
+    $fileFail = $chosen > count($savedFiles) ? '&filefail=1' : '';
 
     if ($delivery === 'Incoming') {
-        header("Location: view_incoming_documents.html?saved=1");
+        header("Location: view_incoming_documents.html?saved=1$fileFail");
     } else {
-        header("Location: view_all_documents.html?saved=1");
+        header("Location: view_all_documents.html?saved=1$fileFail");
     }
     exit;
 }

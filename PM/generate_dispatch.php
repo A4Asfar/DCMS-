@@ -39,6 +39,11 @@ $dispatchNumber = (string) $nextSeq;
 // Process Form Input
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $ref_no = trim($_POST['ref_no'] ?? '');
+    // Empty here also means the upload was too large and PHP dropped the whole form
+    if ($ref_no === '') {
+        http_response_code(400);
+        exit('Reference number is missing.');
+    }
     $job_no = trim($_POST['job_no'] ?? '');
     $type = trim($_POST['type'] ?? 'Letter');
     $sharedGM = trim($_POST['SharedGM'] ?? '1');
@@ -108,7 +113,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $newEntry = [
         'id' => 'disp_' . time() . '_' . rand(100, 999),
         'dispatch_no' => $dispatchNumber,
-        'ref_no' => $ref_no ?: 'NESPAK/' . $job_no . '/DISP-' . $nextSeq,
+        'ref_no' => $ref_no,
         'job_no' => $job_no,
         'type' => $type,
         'delivery' => 'Outgoing',
@@ -145,20 +150,28 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             break;
         }
         if (!$updated) {
-            header("Location: view_Dispatch_number.html");
-            exit;
+            http_response_code(404);
+            exit('Dispatch to update was not found.');
         }
     } else {
         // Prepend new entry
         array_unshift($dispatches, $newEntry);
     }
-    file_put_contents($dataFile, json_encode($dispatches, JSON_PRETTY_PRINT));
+    if (file_put_contents($dataFile, json_encode($dispatches, JSON_PRETTY_PRINT)) === false) {
+        http_response_code(500);
+        exit('Could not save the record.');
+    }
+
+    // Tell the page if a chosen attachment did not upload
+    $chosen = count(array_filter($_FILES['file']['name'] ?? [])) + count(array_filter($_FILES['file_pdf']['name'] ?? []));
+    $fileFail = $chosen > count($savedFiles) ? '&filefail=1' : '';
 
     // Redirect with issued details
     $redirectUrl = 'view_Dispatch_number.html?issued=' . urlencode($dispatchNumber) 
                  . '&ref=' . urlencode($newEntry['ref_no'])
                  . '&status=success'
-                 . ($updated ? '&updated=1' : '');
+                 . ($updated ? '&updated=1' : '')
+                 . $fileFail;
     header("Location: $redirectUrl");
     exit;
 }
