@@ -152,7 +152,7 @@
         </div>
         <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
           <button type="button" id="editProfileToggleBtn" class="btn btn-primary btn-sm" onclick="toggleProfileEdit()">
-            ✏️ Edit Profile
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path></svg> Edit Profile
           </button>
           <a href="dashboard.html" class="btn btn-secondary btn-sm">&larr; Back to Dashboard</a>
           <a href="../login.html" class="logout-btn" style="padding: 6px 12px; font-size: 12.5px;">Logout</a>
@@ -398,7 +398,7 @@
     </div>
   </footer>
 
-  <script src="../assets/js/app.js?v=6.7"></script>
+  <script src="../assets/js/app.js?v=6.8"></script>
 
   <script>
     function toggleProfileEdit() {
@@ -409,7 +409,7 @@
         document.getElementById('prof' + f + 'Input').style.display = isEditing ? 'none' : 'block';
       });
       document.getElementById('profileEditActions').style.display = isEditing ? 'none' : 'flex';
-      document.getElementById('editProfileToggleBtn').textContent = isEditing ? '✏️ Edit Profile' : '✕ Close Edit';
+      document.getElementById('editProfileToggleBtn').innerHTML = isEditing ? '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path></svg> Edit Profile' : '✕ Close Edit';
     }
 
     function saveProfileEdits() {
