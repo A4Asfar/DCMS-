@@ -67,7 +67,7 @@ window.DCMS = {
         '<td>' + esc(item.doc_to || '--') + '</td>' +
         '<td style="white-space: nowrap;">' + esc(item.date || '--') + '</td>' +
         '<td>' + esc(item.subject || '--') + '</td>' +
-        '<td><a href="view_document.html' + esc(window.DCMS.recordQuery(item)) + '" class="btn btn-secondary btn-sm">View</a></td>';
+        '<td><a href="view_document.html' + esc(window.DCMS.recordQuery(item)) + '" class="action-btn" title="View Document" style="color: var(--primary);"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg></a></td>';
       tbody.insertBefore(tr, tbody.firstChild);
 
       if (stats.length >= 3) {
