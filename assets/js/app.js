@@ -533,8 +533,8 @@ document.addEventListener('DOMContentLoaded', function () {
       const d = deliveryInput ? deliveryInput.value : '';
       if (previewDir) {
         previewDir.textContent = d ? d : 'Delivery: --';
-        previewDir.style.background = (d === 'Incoming') ? '#e0f2fe' : (d === 'Outgoing' ? '#fef3c7' : '#f1f5f9');
-        previewDir.style.color = (d === 'Incoming') ? '#0369a1' : (d === 'Outgoing' ? '#b45309' : '#475569');
+        previewDir.style.background = (d === 'Incoming') ? '#e0f2fe' : (d === 'Outgoing' ? '#fee2e2' : '#f1f5f9');
+        previewDir.style.color = (d === 'Incoming') ? '#0369a1' : (d === 'Outgoing' ? '#991b1b' : '#475569');
       }
 
       // 4. Type

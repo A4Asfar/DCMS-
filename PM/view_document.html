@@ -375,7 +375,7 @@
     </div>
   </footer>
 
-  <script src="../assets/js/app.js?v=6.6"></script>
+  <script src="../assets/js/app.js?v=6.7"></script>
   <script>
     (function () {
       const params = new URLSearchParams(window.location.search);
@@ -401,7 +401,7 @@
       if (specConfEl) {
         const isConf = conf === '1' || conf === 'yes' || conf === 'true' || conf === 'confidential';
         specConfEl.innerHTML = isConf
-          ? '<span class="badge" style="background: #fef3c7; color: #b45309; font-size: 10.5px; padding: 2px 8px; font-weight: 700;">&#128274; Confidential</span>'
+          ? '<span class="badge" style="background: #fee2e2; color: #991b1b; font-size: 10.5px; padding: 2px 8px; font-weight: 700;">&#128274; Confidential</span>'
           : '<span class="badge" style="background: #f1f5f9; color: #475569; font-size: 10.5px; padding: 2px 8px;">Standard</span>';
       }
 
@@ -416,6 +416,7 @@
         if (specDel) specDel.textContent = isOut ? 'Outgoing' : 'Incoming';
         const pill = document.getElementById('routeDeliveryPill');
         if (pill) pill.textContent = isOut ? 'Outgoing' : 'Incoming';
+        if (pill && isOut) { pill.style.background = '#fee2e2'; pill.style.color = '#991b1b'; pill.style.borderColor = '#fecaca'; }
       }
 
       const setTxt = (id, val) => { const el = document.getElementById(id); if (el && val) el.textContent = val; };
