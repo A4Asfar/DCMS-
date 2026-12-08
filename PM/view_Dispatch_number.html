@@ -138,8 +138,8 @@
                   <label for="SharedGM" class="form-label required">Ensure GM / Head is Informed?</label>
                   <select name="SharedGM" id="SharedGM" class="form-control" required>
                     <option value="">-- Select Status --</option>
-                    <option value="1">Yes — GM / Head Informed (Allow Dispatch #)</option>
-                    <option value="0">No — Not Shared with GM / Head (Blocked)</option>
+                    <option value="1">Yes — GM / Head Informed</option>
+                    <option value="0">No — Not Shared with GM / Head</option>
                   </select>
                 </div>
 
@@ -369,7 +369,7 @@
   </footer>
 
   <!-- Core JavaScript with Cache Busting -->
-  <script src="../assets/js/app.js?v=6.3"></script>
+  <script src="../assets/js/app.js?v=6.4"></script>
 
   <script>
     document.addEventListener('DOMContentLoaded', function () {
@@ -417,7 +417,7 @@
         if (!document.getElementById('cancelEditBtn')) {
           const cancel = document.createElement('a');
           cancel.id = 'cancelEditBtn';
-          cancel.href = 'view_Dispatch_number.html?nopopup=1';
+          cancel.href = 'view_Dispatch_number.html';
           cancel.className = 'btn btn-secondary';
           cancel.style.marginLeft = '8px';
           cancel.textContent = 'Cancel Edit';

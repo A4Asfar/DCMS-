@@ -391,11 +391,21 @@ document.addEventListener('DOMContentLoaded', function () {
     sharedGMSelect.addEventListener('change', syncDispatchGate);
   }
 
-  // AUTO-POPUP GM POLICY MODAL ON DISPATCH SCREEN OPEN (once per visit; skipped after Save ?issued= and Cancel Edit ?nopopup=)
-  if (gmModal && !/issued=|nopopup=/.test(window.location.search) && (window.location.pathname.includes('Dispatch') || document.getElementById('dispatchForm'))) {
-    setTimeout(function () {
-      gmModal.classList.add('active');
-    }, 250);
+  // GM POLICY POPUP: once closed it stays closed while the user remains on the dispatch
+  // screen (refresh, Save, Edit); visiting any other screen brings it back next time
+  const GM_SEEN_KEY = 'dcms_gm_popup_closed';
+  if (!document.getElementById('dispatchForm')) {
+    sessionStorage.removeItem(GM_SEEN_KEY);
+  } else if (gmModal) {
+    // Close button, acknowledge button or a click outside the card
+    gmModal.addEventListener('click', function (e) {
+      if (e.target === gmModal || e.target.closest('button')) sessionStorage.setItem(GM_SEEN_KEY, '1');
+    });
+    if (!sessionStorage.getItem(GM_SEEN_KEY)) {
+      setTimeout(function () {
+        gmModal.classList.add('active');
+      }, 250);
+    }
   }
 
   if (dispatchForm && sharedGMSelect) {
