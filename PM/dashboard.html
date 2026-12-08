@@ -289,8 +289,8 @@
     </div>
   </footer>
 
-  <script src="../assets/js/mock_records.js?v=1.3"></script>
-  <script src="../assets/js/app.js?v=5.9"></script>
+  <script src="../assets/js/mock_records.js?v=1.4"></script>
+  <script src="../assets/js/app.js?v=6.0"></script>
   <script>
     (function () {
       var currentPage = 1;
@@ -326,7 +326,15 @@
         var btnsEl = document.getElementById('recentPageButtons');
         if (!tbody || !infoEl || !btnsEl) return;
 
-        var rows = Array.prototype.slice.call(tbody.querySelectorAll('tr'));
+        // Only documents dated today are listed; the stat cards still count everything
+        var now = new Date();
+        var today = [now.getFullYear(), now.getMonth() + 1, now.getDate()]
+          .map(function (n) { return String(n).padStart(2, '0'); }).join('-');
+        var rows = Array.prototype.filter.call(tbody.querySelectorAll('tr'), function (row) {
+          if (row.dataset.date === today) return true;
+          row.style.display = 'none';
+          return false;
+        });
         var total = rows.length;
         var totalPages = Math.max(1, Math.ceil(total / pageSize));
         if (currentPage > totalPages) currentPage = totalPages;
@@ -340,7 +348,7 @@
         });
 
         infoEl.textContent = total === 0
-          ? 'No records found'
+          ? 'No documents dated today'
           : 'Showing ' + (startIdx + 1) + '–' + endIdx + ' of ' + total;
 
         btnsEl.innerHTML = '';

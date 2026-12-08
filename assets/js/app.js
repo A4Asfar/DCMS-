@@ -56,6 +56,7 @@ window.DCMS = {
       if (!item.ref_no || existing.includes(item.ref_no) || window.DCMS.isDeleted(item.ref_no)) return;
       var incoming = item.delivery === 'Incoming';
       var tr = document.createElement('tr');
+      tr.dataset.date = item.date || '';
       tr.innerHTML =
         '<td><strong>' + esc(item.ref_no) + '</strong><div style="font-size: 11.5px; color: var(--slate-600);">' + esc((incoming ? item.doc_from : item.doc_to) || '--') + ' &bull; ' + esc(item.subject || 'Dispatch Memo') + '</div></td>' +
         '<td>' + esc(item.dispatch_no) + '</td>' +

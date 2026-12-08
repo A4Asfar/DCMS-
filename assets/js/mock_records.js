@@ -105,6 +105,10 @@
       tr.setAttribute('data-dir', r.dir.toLowerCase());
       tr.setAttribute('data-pm', r.pm.toLowerCase());
       tr.setAttribute('data-subject', r.subject.toLowerCase());
+      tr.setAttribute('data-record', JSON.stringify({
+        ref_no: r.ref, job_no: r.job, diary_no: r.diary, section: r.sec, date: r.date,
+        issued_by: r.from, issued_to: r.to, subject: r.subject
+      }));
       const confBadge = r.conf
         ? '<span class="badge badge-confidential" style="display: block; margin-top: 4px; width: fit-content; font-size: 10.5px;">Confidential</span>'
         : '<span class="badge" style="display: block; margin-top: 4px; width: fit-content; font-size: 10.5px; background: #f1f5f9; color: #475569; border: 1px solid #cbd5e1;">Standard</span>';
@@ -112,11 +116,11 @@
         '<td>' + (i + 1) + '</td>' +
         '<td><strong style="color: var(--primary);">' + r.ref + '</strong>' + confBadge + '</td>' +
         '<td><span class="badge badge-green">' + r.job + '</span></td>' +
-        '<td>' + r.diary + '</td>' +
-        '<td>' + r.sec + '</td>' +
-        '<td>' + r.date + '</td>' +
+        '<td>' + (r.type || 'Letter') + '</td>' +
+        '<td>' + r.dir + '</td>' +
         '<td>' + r.from + '</td>' +
         '<td>' + r.to + '</td>' +
+        '<td>' + r.date + '</td>' +
         '<td>' + r.subject + '</td>' +
         '<td style="text-align: center; white-space: nowrap;">' +
           '<div style="display: inline-flex; align-items: center; gap: 6px;">' +
@@ -205,6 +209,7 @@
       const isOut = r.dir === 'Outgoing';
       const badgeCls = isOut ? 'badge-outgoing' : 'badge-incoming';
       const tr = document.createElement('tr');
+      tr.dataset.date = r.date;
       tr.innerHTML =
         '<td><strong>' + r.ref + '</strong><div style="font-size: 11.5px; color: var(--slate-600);">' + (isOut ? r.to : r.from) + ' &bull; ' + r.subject + '</div></td>' +
         '<td>' + r.diary + '</td>' +
