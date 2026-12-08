@@ -148,7 +148,12 @@
     }
 
     function saveDeletedDocs(list) {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+        return true;
+      } catch (e) {
+        return false;
+      }
     }
 
     function showRestoreBanner(msg, isError) {
@@ -164,11 +169,12 @@
 
     function restoreSingleDocument(idx) {
       var list = getDeletedDocs();
-      if (!list[idx]) return;
       var item = list.splice(idx, 1)[0];
-      saveDeletedDocs(list);
+      var ok = !!item && saveDeletedDocs(list);
       renderRestoreTable();
-      showRestoreBanner('Document "' + (item.ref_no || 'Record') + '" has been restored successfully.', false);
+      window.DCMS.showResult(ok, ok
+        ? 'Document "' + (item.ref_no || 'Record') + '" has been restored successfully.'
+        : 'The document could not be restored. Please try again.');
     }
 
     function permanentDeleteDocument(idx) {
@@ -187,9 +193,11 @@
       if (list.length === 0) return;
       if (!confirm('Restore all ' + list.length + ' deleted document(s)?')) return;
       var count = list.length;
-      saveDeletedDocs([]);
+      var ok = saveDeletedDocs([]);
       renderRestoreTable();
-      showRestoreBanner(count + ' document(s) restored successfully.', false);
+      window.DCMS.showResult(ok, ok
+        ? count + ' document(s) restored successfully.'
+        : 'The documents could not be restored. Please try again.');
     }
 
     function renderRestoreTable() {
