@@ -106,7 +106,7 @@
       <!-- 1. Formal Letterhead Header -->
       <div class="executive-letterhead">
         <div class="executive-brand-block">
-          <div class="executive-crest" style="background: #ffffff; padding: 5px; border: 1px solid var(--slate-200); box-shadow: 0 2px 6px rgba(0,0,0,0.08);">
+          <div class="executive-crest" style="width: 92px; height: 64px; background: #ffffff; padding: 6px 8px; border: 1px solid var(--slate-200); box-shadow: 0 2px 6px rgba(0,0,0,0.08); flex-shrink: 0;">
             <img src="../images/nespak-logo.png" alt="NESPAK" style="width: 100%; height: 100%; object-fit: contain; display: block;">
           </div>
           <div>
@@ -121,7 +121,7 @@
             <div style="font-size: 10px; font-weight: 700; text-transform: uppercase; color: var(--slate-500); letter-spacing: 0.5px;">Document Type</div>
             <div id="specType" style="font-size: 15px; font-weight: 800; color: var(--navy);">Letter</div>
             <div id="specConfidential" style="margin-top: 4px;">
-              <span class="badge" style="background: #f1f5f9; color: #475569; font-size: 10.5px; padding: 2px 8px;">Non-Confidential</span>
+              <span class="badge" style="background: #f1f5f9; color: #475569; font-size: 10.5px; padding: 2px 8px;">Standard</span>
             </div>
           </div>
         </div>
@@ -400,7 +400,7 @@
         const isConf = conf === '1' || conf === 'yes' || conf === 'true' || conf === 'confidential';
         specConfEl.innerHTML = isConf
           ? '<span class="badge" style="background: #fef3c7; color: #b45309; font-size: 10.5px; padding: 2px 8px; font-weight: 700;">&#128274; Confidential</span>'
-          : '<span class="badge" style="background: #f1f5f9; color: #475569; font-size: 10.5px; padding: 2px 8px;">Non-Confidential</span>';
+          : '<span class="badge" style="background: #f1f5f9; color: #475569; font-size: 10.5px; padding: 2px 8px;">Standard</span>';
       }
 
       if (delivery) {
