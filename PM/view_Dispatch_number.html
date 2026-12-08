@@ -105,10 +105,9 @@
       <input type="hidden" name="date1" value="">
 
       <div class="workspace-layout" style="margin-bottom: 24px; align-items: stretch; margin-top: 10px;">
-        <div style="display: flex; flex-direction: column;">
 
-          <!-- CARD 1: DISPATCH DETAILS -->
-          <div class="card" style="flex: 1; display: flex; flex-direction: column; margin-bottom: 0;">
+        <!-- ROW 1, COL 1: CARD 1 - DISPATCH DETAILS (UP TO DOCUMENT TO & PLACE TO) -->
+        <div class="card" style="display: flex; flex-direction: column; height: 100%; margin-bottom: 0;">
             <div class="card-header" style="background: linear-gradient(to right, #ffffff, #f8fafc); padding: 14px 20px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
               <div class="card-title" style="display: flex; align-items: center; gap: 8px; font-size: 15px;">
                 <span>📮</span> Official Diary / Dispatch No.
@@ -209,95 +208,126 @@
 
                 </div>
 
-                <!-- Subject -->
-                <div class="col-12 form-group" style="margin-top: 10px;">
-                  <label for="subject" class="form-label required">Subject:</label>
-                  <textarea name="subject" id="subject" class="form-control" rows="3" placeholder="Enter dispatch subject" required></textarea>
-                </div>
+              </div>
+            </div>
+          </div>
 
-                <!-- Sub-Subject -->
-                <div class="col-12 form-group">
-                  <label for="sub_subject" class="form-label">Sub-Subject / Reference Remarks:</label>
-                  <textarea name="sub_subject" id="sub_subject" class="form-control" rows="2" placeholder="Additional remarks or notes (optional)"></textarea>
-                </div>
+        <!-- ROW 1, COL 2: LIVE DISPATCH VERIFICATION (EXPANDS TO MATCH CARD 1) -->
+        <div class="card" style="display: flex; flex-direction: column; height: 100%; margin-bottom: 0; border-top: 3px solid var(--primary);">
+          <div class="card-header" style="background: var(--white); border-bottom: 1px solid var(--slate-200); padding: 12px 16px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px;">
+            <div class="card-title" style="display: flex; align-items: center; gap: 7px; font-size: 13px; white-space: nowrap;">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color:var(--primary);">
+                <polyline points="22 12 16 12 14 15 10 15 8 12 2 12"></polyline>
+                <path d="M5.45 5.11L2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"></path>
+              </svg>
+              Live Dispatch Verification
+            </div>
+            <span class="badge" id="liveDispBadge" style="background: #fee2e2; color: var(--danger); font-size: 10.5px; padding: 2px 8px; display: inline-flex; align-items: center;"><span class="pulse-dot-red" id="liveDispDot"></span>Pending GM / Head Gate</span>
+          </div>
+          <div class="card-body" style="flex: 1; display: flex; flex-direction: column; justify-content: space-between; padding: 16px; gap: 14px;">
 
+            <!-- Dispatch Target Slip Box -->
+            <div style="background: var(--slate-50); border: 1px solid var(--slate-200); border-radius: 8px; padding: 12px;">
+              <div style="font-size: 10.5px; text-transform: uppercase; font-weight: 700; color: var(--slate-600); letter-spacing: 0.3px; margin-bottom: 6px;">Dispatch Reference</div>
+              <strong id="liveDispRef" style="font-size: 14.5px; color: var(--navy); word-break: break-word; display: block;">Not specified</strong>
+              <div style="display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px;">
+                <span class="badge" id="liveDispJob" style="background: #e2e8f0; color: #334155; font-size: 10.5px; padding: 2px 7px;">Job: --</span>
+                <span class="badge" id="liveDispType" style="background: #f1f5f9; color: #475569; font-size: 10.5px; padding: 2px 7px;">Type: --</span>
+                <span class="badge" id="liveDispConf" style="display: none; background: #fef3c7; color: #b45309; font-size: 10.5px; padding: 2px 7px;">Confidential</span>
               </div>
             </div>
 
-            <!-- GM APPROVAL GATE NOTICE -->
-            <div id="gmGateWarning" style="margin: 0 20px 16px 20px; padding: 10px 14px; background: #fff1f2; border: 1px solid #fecdd3; border-radius: var(--radius); color: #9f1239; font-size: 12.5px; display: flex; align-items: center; justify-content: space-between; gap: 10px;">
-              <span><strong>Dispatch Locked:</strong> Select <strong>"Yes — GM / Head Informed"</strong> above to unlock and generate an official Dispatch Number.</span>
+            <!-- GM Informed Policy Status -->
+            <div id="liveDispGmBox" style="background: #fff1f2; border: 1px solid #fecdd3; border-radius: 6px; padding: 10px 12px; font-size: 11.5px;">
+              <span id="liveDispGmText" style="color: #9f1239; font-weight: 600;">&#10007; Action Required: Select "Yes &mdash; GM / Head Informed"</span>
             </div>
 
-            <div class="card-footer" style="padding: 14px 20px; min-height: 58px; display: flex; align-items: center;">
-              <button type="submit" id="dispatchSubmitBtn" class="btn btn-primary" disabled>
-                <span>💾</span> Save
-              </button>
+            <!-- Routing Details -->
+            <div style="flex: 1; font-size: 12.5px; display: flex; flex-direction: column; justify-content: space-evenly; gap: 12px; padding: 4px 0;">
+              <div style="display: flex; justify-content: space-between; border-bottom: 1px solid var(--slate-100); padding-bottom: 10px;">
+                <span style="color: var(--slate-600);">Recipients:</span>
+                <span id="liveDispRecipientsCount" style="color: var(--slate-700); font-weight: 600;">1 Recipient</span>
+              </div>
+              <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; border-bottom: 1px solid var(--slate-100); padding-bottom: 10px;">
+                <span style="color: var(--slate-600); flex-shrink: 0;">Primary Recipient:</span>
+                <strong id="liveDispPrimaryTo" style="color: var(--navy); text-align: right; word-break: break-word;">--</strong>
+              </div>
+              <div style="display: flex; justify-content: space-between;">
+                <span style="color: var(--slate-600);">Dispatch Date:</span>
+                <span id="liveDispDate" style="color: var(--slate-700); font-weight: 600;">2026-11-26</span>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- ROW 2, COL 1: CARD 2 - SUBJECT & REMARKS -->
+        <div class="card" style="display: flex; flex-direction: column; height: 100%; margin-bottom: 0;">
+          <div class="card-header" style="background: linear-gradient(to right, #ffffff, #f8fafc); padding: 14px 20px; display: flex; justify-content: space-between; align-items: center;">
+            <div class="card-title" style="display: flex; align-items: center; gap: 8px; font-size: 15px;">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color: var(--primary);">
+                <line x1="21" y1="10" x2="3" y2="10"></line>
+                <line x1="21" y1="6" x2="3" y2="6"></line>
+                <line x1="21" y1="14" x2="3" y2="14"></line>
+                <line x1="21" y1="18" x2="3" y2="18"></line>
+              </svg>
+              2. Subject &amp; Remarks
+            </div>
+          </div>
+          <div class="card-body" style="flex: 1; display: flex; flex-direction: column; gap: 14px; padding: 20px;">
+            <div class="form-group" style="margin-bottom: 0;">
+              <label for="subject" class="form-label required">Subject:</label>
+              <textarea name="subject" id="subject" class="form-control" rows="3" placeholder="Enter dispatch subject" required></textarea>
+            </div>
+
+            <div class="form-group" style="margin-bottom: 0;">
+              <label for="sub_subject" class="form-label">Sub-Subject / Reference Remarks:</label>
+              <textarea name="sub_subject" id="sub_subject" class="form-control" rows="2" placeholder="Additional remarks or notes (optional)"></textarea>
+            </div>
+          </div>
+
+          <!-- GM APPROVAL GATE NOTICE -->
+          <div id="gmGateWarning" style="margin: 0 20px 16px 20px; padding: 10px 14px; background: #fff1f2; border: 1px solid #fecdd3; border-radius: var(--radius); color: #9f1239; font-size: 12.5px; display: flex; align-items: center; justify-content: space-between; gap: 10px;">
+            <span><strong>Dispatch Locked:</strong> Select <strong>"Yes — GM / Head Informed"</strong> above to unlock and generate an official Dispatch Number.</span>
+          </div>
+
+          <div class="card-footer" style="padding: 14px 20px; min-height: 58px; display: flex; align-items: center;">
+            <button type="submit" id="dispatchSubmitBtn" class="btn btn-primary" disabled>
+              <span>💾</span> Save
+            </button>
+          </div>
+        </div>
+
+        <!-- ROW 2, COL 2: SUBJECT & REMARKS SUMMARY (OPPOSITE SUBJECT) -->
+        <div class="card" style="display: flex; flex-direction: column; height: 100%; margin-bottom: 0; border-top: 3px solid var(--primary);">
+          <div class="card-header" style="background: linear-gradient(to right, #ffffff, #f8fafc); padding: 12px 16px; display: flex; justify-content: space-between; align-items: center;">
+            <div class="card-title" style="display: flex; align-items: center; gap: 7px; font-size: 13px;">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color: var(--primary);">
+                <line x1="21" y1="10" x2="3" y2="10"></line>
+                <line x1="21" y1="6" x2="3" y2="6"></line>
+                <line x1="21" y1="14" x2="3" y2="14"></line>
+                <line x1="21" y1="18" x2="3" y2="18"></line>
+              </svg>
+              Subject &amp; Remarks Summary
+            </div>
+            <span class="badge" style="background: var(--primary-light); color: var(--primary); font-weight: 600; font-size: 11px;">Live Preview</span>
+          </div>
+          <div class="card-body" style="flex: 1; display: flex; flex-direction: column; justify-content: space-between; gap: 12px; padding: 16px;">
+            <div>
+              <div style="font-size: 10.5px; text-transform: uppercase; font-weight: 700; color: var(--slate-600); margin-bottom: 4px; letter-spacing: 0.3px;">Subject</div>
+              <div id="liveDispSubject" style="font-size: 12px; color: var(--slate-600); line-height: 1.45; font-style: italic; background: #f8fafc; border: 1px dashed var(--slate-200); padding: 8px 10px; border-radius: 6px; min-height: 68px; max-height: 120px; overflow-y: auto; word-break: break-word;">
+                Enter subject to verify outgoing dispatch...
+              </div>
+            </div>
+            <div style="flex: 1; display: flex; flex-direction: column;">
+              <div style="font-size: 10.5px; text-transform: uppercase; font-weight: 700; color: var(--slate-600); margin-bottom: 4px; letter-spacing: 0.3px;">Sub-Subject / Reference Remarks</div>
+              <div id="liveDispRemarks" style="flex: 1; font-size: 12px; color: var(--slate-600); line-height: 1.45; font-style: italic; background: #f8fafc; border: 1px dashed var(--slate-200); padding: 8px 10px; border-radius: 6px; min-height: 60px; max-height: 120px; overflow-y: auto; word-break: break-word;">
+                Optional remarks or notes...
+              </div>
             </div>
           </div>
         </div>
 
-        <!-- RIGHT PRODUCTIVITY SIDEBAR: LIVE DISPATCH VERIFICATION SLIP & ATTACHMENTS -->
-        <aside class="workspace-sidebar" style="display: flex; flex-direction: column; height: 100%;">
-          <!-- LIVE DISPATCH SLIP -->
-          <div class="card" style="margin-bottom: 0;">
-            <div class="card-header" style="background: var(--white); border-bottom: 1px solid var(--slate-200); padding: 10px 14px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px;">
-              <div class="card-title" style="display: flex; align-items: center; gap: 7px; font-size: 12.5px; white-space: nowrap;">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color:var(--primary);">
-                  <polyline points="22 12 16 12 14 15 10 15 8 12 2 12"></polyline>
-                  <path d="M5.45 5.11L2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"></path>
-                </svg>
-                Live Dispatch Verification
-              </div>
-              <span class="badge" id="liveDispBadge" style="background: #fee2e2; color: var(--danger); font-size: 10.5px; padding: 2px 8px; display: inline-flex; align-items: center;"><span class="pulse-dot-red" id="liveDispDot"></span>Pending GM / Head Gate</span>
-            </div>
-            <div class="card-body" style="padding: 12px 14px;">
-
-              <!-- Dispatch Target Slip Box -->
-              <div style="background: var(--slate-50); border: 1px solid var(--slate-200); border-radius: 6px; padding: 8px 10px; margin-bottom: 8px;">
-                <div style="display: flex; gap: 5px; flex-wrap: wrap;">
-                  <span class="badge" id="liveDispJob" style="background: #e2e8f0; color: #334155; font-size: 10px; padding: 2px 6px;">Job: --</span>
-                  <span class="badge" id="liveDispType" style="background: #f1f5f9; color: #475569; font-size: 10px; padding: 2px 6px;">Type: --</span>
-                  <span class="badge" id="liveDispConf" style="display: none; background: #fef3c7; color: #b45309; font-size: 10px; padding: 2px 6px;">Confidential</span>
-                </div>
-              </div>
-
-              <!-- GM Informed Policy Status -->
-              <div id="liveDispGmBox" style="background: #fff1f2; border: 1px solid #fecdd3; border-radius: 5px; padding: 6px 8px; margin-bottom: 8px; font-size: 11px;">
-                <span id="liveDispGmText" style="color: #9f1239; font-weight: 600;">&#10007; Action Required: Select "Yes &mdash; GM / Head Informed"</span>
-              </div>
-
-              <!-- Routing Details -->
-              <div style="font-size: 11.5px; display: flex; flex-direction: column; gap: 5px; margin-bottom: 8px; border-bottom: 1px solid var(--slate-100); padding-bottom: 8px;">
-                <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 8px;">
-                  <span style="color: var(--slate-600); flex-shrink: 0;">Reference #:</span>
-                  <strong id="liveDispRef" style="color: var(--navy); text-align: right; word-break: break-word;">Not specified</strong>
-                </div>
-                <div style="display: flex; justify-content: space-between;">
-                  <span style="color: var(--slate-600);">Recipients:</span>
-                  <span id="liveDispRecipientsCount" style="color: var(--slate-700); font-weight: 600;">1 Recipient</span>
-                </div>
-                <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 8px;">
-                  <span style="color: var(--slate-600); flex-shrink: 0;">Primary Recipient:</span>
-                  <strong id="liveDispPrimaryTo" style="color: var(--navy); text-align: right; word-break: break-word;">--</strong>
-                </div>
-                <div style="display: flex; justify-content: space-between;">
-                  <span style="color: var(--slate-600);">Dispatch Date:</span>
-                  <span id="liveDispDate" style="color: var(--slate-700); font-weight: 600;">2026-11-26</span>
-                </div>
-              </div>
-
-              <!-- Subject Preview Box -->
-              <div>
-                <div style="font-size: 10px; text-transform: uppercase; font-weight: 700; color: var(--slate-600); margin-bottom: 3px;">Subject:</div>
-                <div id="liveDispSubject" style="font-size: 11.5px; color: var(--slate-600); line-height: 1.3; font-style: italic; background: #ffffff; border: 1px dashed var(--slate-200); padding: 5px 8px; border-radius: 5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">
-                  Enter subject to verify outgoing dispatch...
-                </div>
-              </div>
-
-            </div>
-          </div>
-        </aside>
     </div>
     </form>
 

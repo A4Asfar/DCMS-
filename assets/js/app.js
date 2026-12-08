@@ -546,6 +546,7 @@ document.addEventListener('DOMContentLoaded', function () {
     const dispTypeSelect = document.getElementById('type');
     const dispConfCheck = document.getElementById('confidential');
     const dispSubText = document.getElementById('subject');
+    const dispRemarksText = document.getElementById('sub_subject');
     const dispScanInput = document.getElementById('file');
     const dispPdfInput = document.getElementById('file_pdf');
 
@@ -557,6 +558,7 @@ document.addEventListener('DOMContentLoaded', function () {
     const liveCount = document.getElementById('liveDispRecipientsCount');
     const livePrimary = document.getElementById('liveDispPrimaryTo');
     const liveSub = document.getElementById('liveDispSubject');
+    const liveRemarks = document.getElementById('liveDispRemarks');
     const liveAttach = document.getElementById('liveDispAttach');
     const liveBadge = document.getElementById('liveDispBadge');
 
@@ -613,7 +615,7 @@ document.addEventListener('DOMContentLoaded', function () {
         livePrimary.textContent = prim || '--';
       }
 
-      // 7. Subject
+      // 7. Subject & Remarks
       const s = dispSubText ? dispSubText.value.trim() : '';
       if (liveSub) {
         if (s) {
@@ -624,6 +626,18 @@ document.addEventListener('DOMContentLoaded', function () {
           liveSub.textContent = 'Enter subject to verify outgoing dispatch...';
           liveSub.style.fontStyle = 'italic';
           liveSub.style.color = 'var(--slate-600)';
+        }
+      }
+      const rem = dispRemarksText ? dispRemarksText.value.trim() : '';
+      if (liveRemarks) {
+        if (rem) {
+          liveRemarks.textContent = rem;
+          liveRemarks.style.fontStyle = 'normal';
+          liveRemarks.style.color = 'var(--navy)';
+        } else {
+          liveRemarks.textContent = 'Optional remarks or notes...';
+          liveRemarks.style.fontStyle = 'italic';
+          liveRemarks.style.color = 'var(--slate-600)';
         }
       }
 
