@@ -120,6 +120,9 @@
           <div style="text-align: right;">
             <div style="font-size: 10px; font-weight: 700; text-transform: uppercase; color: var(--slate-500); letter-spacing: 0.5px;">Document Type</div>
             <div id="specType" style="font-size: 15px; font-weight: 800; color: var(--navy);">Letter</div>
+            <div id="specConfidential" style="margin-top: 4px;">
+              <span class="badge" style="background: #f1f5f9; color: #475569; font-size: 10.5px; padding: 2px 8px;">Non-Confidential</span>
+            </div>
           </div>
         </div>
       </div>
@@ -385,6 +388,20 @@
       const from = params.get('from');
       const to = params.get('to');
       const subject = params.get('subject');
+      const conf = (params.get('confidential') || '').toLowerCase();
+
+      if (docType) {
+        const st = document.getElementById('specType');
+        if (st) st.textContent = docType;
+      }
+
+      const specConfEl = document.getElementById('specConfidential');
+      if (specConfEl) {
+        const isConf = conf === '1' || conf === 'yes' || conf === 'true' || conf === 'confidential';
+        specConfEl.innerHTML = isConf
+          ? '<span class="badge" style="background: #fef3c7; color: #b45309; font-size: 10.5px; padding: 2px 8px; font-weight: 700;">&#128274; Confidential</span>'
+          : '<span class="badge" style="background: #f1f5f9; color: #475569; font-size: 10.5px; padding: 2px 8px;">Non-Confidential</span>';
+      }
 
       if (delivery) {
         const isOut = delivery.toLowerCase() === 'outgoing';
