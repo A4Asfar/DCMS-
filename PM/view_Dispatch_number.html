@@ -249,7 +249,7 @@
               </div>
               <div style="display: flex; justify-content: space-between;">
                 <span style="color: var(--slate-600);">Dispatch Date:</span>
-                <span id="liveDispDate" style="color: var(--slate-700); font-weight: 600;">2026-11-26</span>
+                <span id="liveDispDate" style="color: var(--slate-700); font-weight: 600;">--</span>
               </div>
             </div>
 
@@ -374,6 +374,11 @@
       const form = document.getElementById('dispatchForm');
       const tbody = document.getElementById('lastDispatchTbody');
       const submitBtn = document.getElementById('dispatchSubmitBtn');
+
+      // Dispatch date is today's date on this computer
+      const now = new Date();
+      document.getElementById('liveDispDate').textContent =
+        now.getFullYear() + '-' + String(now.getMonth() + 1).padStart(2, '0') + '-' + String(now.getDate()).padStart(2, '0');
 
       // Present only on the redirect right after Save / Update
       const params = new URLSearchParams(window.location.search);
