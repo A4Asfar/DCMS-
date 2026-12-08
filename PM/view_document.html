@@ -260,7 +260,7 @@
                         <div>
                           <div style="font-weight: 700; font-size: 13px; color: var(--navy);">
                             <a href="../images/sample_attached_scan.jpg" target="_blank" style="color: var(--navy); text-decoration: underline;">
-                              156_321_JZ_01_056_page1.jpg
+                              <span class="scan-name">156_321_JZ_01_056_page1.jpg</span>
                             </a>
                           </div>
                           <span style="font-size: 11.5px; color: var(--slate-500);">Resident Supervision Letter Signed Copy (1.25 MB)</span>
@@ -358,7 +358,7 @@
             Attached Documents &amp; Images (Recorded in DCMS):
           </div>
           <div style="font-size: 9pt; color: #000000; line-height: 1.7;">
-            <div>&bull; <strong>156_321_JZ_01_056_page1.jpg</strong> <span style="color: #334155;">(Attached with this document)</span></div>
+            <div>&bull; <strong><span class="scan-name">156_321_JZ_01_056_page1.jpg</span></strong> <span style="color: #334155;">(Attached with this document)</span></div>
             <div>&bull; <strong>drawing_AR02_revA_basement.jpg</strong> <span style="color: #334155;">(Attached with this document)</span></div>
           </div>
         </div>
@@ -420,6 +420,10 @@
 
       const setTxt = (id, val) => { const el = document.getElementById(id); if (el && val) el.textContent = val; };
       if (ref) { setTxt('dossierHeroRef', ref); setTxt('specRef', ref); }
+      // Attachment name follows this document's reference number
+      if (ref) document.querySelectorAll('.scan-name').forEach(function (el) {
+        el.textContent = ref.replace(/[^A-Za-z0-9]+/g, '_') + '_page1.jpg';
+      });
       if (job) { setTxt('dossierHeroJob', job); setTxt('specJob', job); }
       if (diary) { setTxt('dossierHeroFile', diary); setTxt('specFileNo', diary); }
       if (date) { setTxt('dossierHeroDate', date); setTxt('specDate', date); }

@@ -441,7 +441,7 @@ Casting of 41 pour of raft concrete from Grid: C-W/18-19 to 25 is scheduled tomo
                           <img src="../images/sample_attached_scan.jpg" alt="Attachment 1" style="width: 100%; height: 100%; object-fit: cover;">
                         </a>
                         <div>
-                          <strong style="color: var(--navy); font-size: 12.5px;">156_321_JZ_01_056_page1.jpg</strong>
+                          <strong style="color: var(--navy); font-size: 12.5px;"><span class="scan-name">156_321_JZ_01_056_page1.jpg</span></strong>
                           <div style="font-size: 11px; color: var(--slate-500);">(1.25 MB &bull; Signed copy)</div>
                         </div>
                       </div>
@@ -528,6 +528,10 @@ Casting of 41 pour of raft concrete from Grid: C-W/18-19 to 25 is scheduled tomo
       const setVal = (id, val) => { const el = document.getElementById(id); if (el && val) el.value = val; };
       setVal('ref_no', p.get('ref'));
       if (p.get('ref')) document.getElementById('headingRef').textContent = p.get('ref');
+      // Attachment name follows this document's reference number
+      if (p.get('ref')) document.querySelectorAll('.scan-name').forEach(function (el) {
+        el.textContent = p.get('ref').replace(/[^A-Za-z0-9]+/g, '_') + '_page1.jpg';
+      });
       setVal('File_No', p.get('diary'));
       setVal('doc_from', p.get('from'));
       setVal('doc_to', p.get('to'));
