@@ -80,7 +80,7 @@
             <path d="M12 20h9"></path>
             <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
           </svg>
-          Edit Document Details &bull; Ref # 156/321/JZ/01/056
+          Edit Document Details &bull; Ref # <span id="headingRef">156/321/JZ/01/056</span>
         </h1>
       </div>
       <div style="display: flex; gap: 8px; align-items: center;">
@@ -529,6 +529,7 @@ Casting of 41 pour of raft concrete from Grid: C-W/18-19 to 25 is scheduled tomo
       const p = new URLSearchParams(window.location.search);
       const setVal = (id, val) => { const el = document.getElementById(id); if (el && val) el.value = val; };
       setVal('ref_no', p.get('ref'));
+      if (p.get('ref')) document.getElementById('headingRef').textContent = p.get('ref');
       setVal('File_No', p.get('diary'));
       setVal('doc_from', p.get('from'));
       setVal('doc_to', p.get('to'));
