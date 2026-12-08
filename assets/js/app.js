@@ -520,6 +520,8 @@ document.addEventListener('DOMContentLoaded', function () {
       const r = refInput ? refInput.value.trim() : '';
       liveRef.textContent = r || 'Not specified yet';
       liveRef.style.color = r ? 'var(--primary)' : 'var(--navy)';
+      liveRef.style.fontWeight = r ? '700' : '400';
+      liveRef.style.fontSize = r ? '15px' : '13px';
 
       // 2. Job Number
       const j = jobInput ? jobInput.value : '';
@@ -648,6 +650,8 @@ document.addEventListener('DOMContentLoaded', function () {
       const r = dispRefInput ? dispRefInput.value.trim() : '';
       liveDispRef.textContent = r || 'Not specified';
       liveDispRef.style.color = r ? 'var(--primary)' : 'var(--navy)';
+      liveDispRef.style.fontWeight = r ? '700' : '400';
+      liveDispRef.style.fontSize = r ? '14.5px' : '13px';
 
       // 2. Job Number
       const j = dispJobSelect ? dispJobSelect.value : '';
