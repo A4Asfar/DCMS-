@@ -888,3 +888,8 @@ document.addEventListener('DOMContentLoaded', function () {
     }
   }
 });
+
+// Clicking the banner logo reloads the current page
+document.addEventListener('click', function (e) {
+  if (e.target.closest('.dms-banner-brand > div:first-child')) window.location.reload();
+});

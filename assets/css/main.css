@@ -2800,3 +2800,5 @@ body:has(.login-wrapper) {
   #dispatchReportTable th { overflow-wrap: normal; } #dispatchReportTable th:nth-child(7) { width: 24%; }
   .table-responsive { overflow: visible !important; }
 }
+
+.dms-banner-brand > div:first-child { cursor: pointer; }
