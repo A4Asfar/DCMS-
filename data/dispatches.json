@@ -1,34 +1,5 @@
 [
     {
-        "id": "disp_1795691819_247",
-        "dispatch_no": "DCMS-2026-DISP-0845",
-        "ref_no": "099/NR/321/01/111",
-        "job_no": "1001",
-        "type": "Letter",
-        "delivery": "Outgoing",
-        "from_place": "Islamabad",
-        "doc_to": "asfar",
-        "to_place": "Islamabad",
-        "recipients": [
-            {
-                "doc_to": "asfar",
-                "to_place": "Islamabad"
-            },
-            {
-                "doc_to": "Naveed",
-                "to_place": "Lahore"
-            }
-        ],
-        "subject": "Pakistan New Project",
-        "sub_subject": "Pakistan New Project",
-        "confidential": "standard",
-        "shared_gm": "1",
-        "date": "2026-11-26",
-        "issued_by": "Engr. Mukhtar Ahmad",
-        "created_at": "2026-11-26 16:16:59",
-        "files": []
-    },
-    {
         "id": "disp_842",
         "dispatch_no": "DMS-2026-DISP-0842",
         "ref_no": "NESPAK/INFRA/2026/01",

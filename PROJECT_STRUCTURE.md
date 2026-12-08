@@ -9,7 +9,7 @@ Clean, modular folder structure for easy presentation and maintenance.
 The repository keeps a flat web root so static hosting (Vercel) and local PHP (`localhost:8000`) work without path rewrites:
 
 ### 1. Frontend (UI Pages, Styles & Client Logic)
-- `index.html`, `login.html`, `home.html` — Entry & Split-Screen Login
+- `index.html`, `login.html` — Entry & Split-Screen Login
 - `PM/` — Project Manager & Correspondence UI (`dashboard.html`, `view_Dispatch_number.html`, `add_document.html`, `edit_document.html`, `view_document.html`, `view_dispatch_report.html`, `view_incoming_documents.html`, `view_all_documents.html`, `view_search.html`, `restore_documents.html`, `profile.html`, `change_password.html`)
 - `admin/` — Jobs & Users Directory UI (`add_job.html`, `view_jobs.html`, `add_user.html`, `view_users.html`)
 - `assets/css/main.css` — Unified DCMS Emerald Design System & Responsive Grid
@@ -18,9 +18,10 @@ The repository keeps a flat web root so static hosting (Vercel) and local PHP (`
 
 ### 2. Mock Backend & Storage (PHP Handlers + JSON Data)
 - `api/get_dispatches.php` — JSON endpoint for saved dispatches & auto-increment dispatch numbers
-- `data/dispatches.json`, `data/document_record.json` — Local JSON mock database files
-- `login_process.php`, `save_document.php` — Root authentication & document registration PHP handlers
-- `PM/save_dispatch.php` — Dispatch form PHP handler
+- `data/dispatches.json` — Local JSON mock database file
+- `login_process.php` — Root authentication PHP handler
+- `PM/save_document.php` — Document registration PHP handler
+- `PM/generate_dispatch.php` — Dispatch form PHP handler
 - `admin/save_job.php`, `admin/save_user.php` — Job & user PHP handlers
 - `uploads/`, `DBDocs/` — Uploaded attachments & sample documents
 
@@ -30,9 +31,7 @@ The repository keeps a flat web root so static hosting (Vercel) and local PHP (`
 DMS2/
 ├── index.html                  # Entry point (redirects to login)
 ├── login.html                  # Main Split-Screen Login Page
-├── home.html                   # Alternate Login Alias
 ├── login_process.php           # Authentication Handler
-├── save_document.php           # Document Registration Backend
 │
 ├── PM/                         # Project Manager & Correspondence Screens
 │   ├── dashboard.html          # Main DCMS Dashboard (KPIs, 9 Quick Links, Paginated Recent Table)
