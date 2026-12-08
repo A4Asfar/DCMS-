@@ -4,7 +4,16 @@
  * for both local PHP server and static Vercel deployment.
  */
 (function () {
+  // Sample documents below are always dated today, so the dashboard list is never empty
+  const now = new Date();
+  const TODAY = [now.getFullYear(), now.getMonth() + 1, now.getDate()]
+    .map(n => String(n).padStart(2, '0')).join('-');
+
   const DCMS_RECORDS = [
+    { ref: 'NESPAK/INFRA/2026/27', job: '1001', diary: 'D-432', sec: 'Civil', dir: 'Outgoing', type: 'Letter', date: TODAY, pm: 'Engr. Mukhtar Ahmad', from: 'Project Manager (NESPAK)', to: 'Ministry of Works, Islamabad', subject: 'Submission of Revised Work Schedule - Package 1' },
+    { ref: 'NHA/ENG/2026/540', job: '1002', diary: 'D-433', sec: 'Highways', dir: 'Incoming', type: 'Memo', date: TODAY, pm: 'Engr. Salman Raza', from: 'National Highway Authority (NHA)', to: 'Head of Highway Section', subject: 'Site Visit Schedule for Pavement Inspection' },
+    { ref: 'WASA/LHR/2026/512', job: '1003', diary: 'D-434', sec: 'Mechanical', dir: 'Incoming', type: 'Fax', date: TODAY, pm: 'Engr. Tariq Mahmood', from: 'WASA Engineering Wing, Lahore', to: 'Chief Mechanical Engineer', subject: 'Pump Delivery Confirmation' },
+    { ref: 'NESPAK/JH/2026/130', job: '99', diary: 'D-435', sec: 'Electrical', dir: 'Outgoing', type: 'Email', date: TODAY, pm: 'Engr. Mukhtar Ahmad', from: 'Principal Electrical Engineer', to: 'IESCO Planning & Design', subject: 'Load Demand Clarification - Jinnah Hall' },
     { ref: '156/321/JZ/01/056', job: '99', diary: '546', sec: 'Civil', dir: 'Incoming', date: '2026-11-03', pm: 'Engr. Mukhtar Ahmad', from: 'Jahan zaib, RE', to: 'Salman Shahid', subject: 'Sludge Tank - Revised Drawing No. AR-02 (Rev.A) Jinnah Hall Islamabad' },
     { ref: 'NESPAK/INFRA/2026/01', job: '1001', diary: 'D-401', sec: 'Civil', dir: 'Outgoing', date: '2026-11-25', pm: 'Engr. Mukhtar Ahmad', from: 'Project Manager (NESPAK)', to: 'Ministry of Works, Islamabad', subject: 'Quarterly Project Progress Report - Section B Infrastructure Works' },
     { ref: 'GOV/WORKS/IN-992', job: '1002', diary: 'D-402', sec: 'Highways', dir: 'Incoming', date: '2026-11-25', pm: 'Engr. Salman Raza', from: 'Planning Commission, Islamabad', to: 'Highway Head, NESPAK', subject: 'Approval Notice for Revised Environmental Impact Assessment' },
@@ -42,6 +51,7 @@
   function buildQuery(r) {
     return new URLSearchParams({
       delivery: r.dir,
+      type: r.type || 'Letter',
       ref: r.ref,
       job: r.job,
       diary: r.diary,
