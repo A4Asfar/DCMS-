@@ -438,7 +438,7 @@
               <td>${esc(to || '--')}</td>
               <td style="white-space: nowrap;">${esc(item.date || '--')}</td>
               <td>${esc(item.subject || '--')}</td>
-              <td style="text-align: center;"><button type="button" class="btn btn-secondary btn-sm">✏️ Edit</button></td>`;
+              <td style="text-align: center; white-space: nowrap;"><a href="view_document.html${esc(window.DCMS.recordQuery(item))}" target="_blank" class="btn btn-secondary btn-sm" title="View Document"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg> View</a> <button type="button" class="btn btn-secondary btn-sm">✏️ Edit</button></td>`;
             tr.querySelector('button').addEventListener('click', () => editDispatch(item));
             tbody.appendChild(tr);
             document.getElementById('lastDispatchCard').style.display = '';
