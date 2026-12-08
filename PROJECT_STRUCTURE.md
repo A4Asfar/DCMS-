@@ -78,7 +78,7 @@ DMS2/
 2. **Dashboard (`PM/dashboard.html`)**:
    - Top KPI cards, 9 Quick Action cards arranged in 3×3 grid, and full-width **Recent Correspondence** table with row-limit selector (`5`, `10`, `25`, `50`, `All`), page numbers, and Minimize/Expand toggle.
 3. **Dispatch & Document Lifecycle (`PM/`)**:
-   - **Generate Dispatch No.** (`view_Dispatch_number.html`): Reserves `DCMS-2026-DISP-XXXX` with GM/Head approval check and live verification summary.
+   - **Generate Dispatch No.** (`view_Dispatch_number.html`): Reserves the next serial number (101, 102, ...) with GM/Head approval check and live verification summary.
    - **Register New Document** (`add_document.html`): Logs incoming/outgoing correspondence with scanned images & PDFs.
    - **Search Archives** (`view_search.html`): Filter by Reference No., Job No., Delivery Direction, Section, or Keyword; supports View, Edit, and Delete.
    - **Restore Documents** (`restore_documents.html`): Recovers any deleted documents back into the registry.

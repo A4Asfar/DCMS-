@@ -21,12 +21,11 @@ if (file_exists($dataFile)) {
 }
 
 // Find highest existing dispatch counter
-$year = date('Y');
-$maxSeq = 842; // Base sequence
+$maxSeq = 100; // Dispatch numbers continue from here
 
 foreach ($dispatches as $d) {
-    if (isset($d['dispatch_no']) && preg_match('/D(?:C)?MS-\d{4}-DISP-(\d+)/', $d['dispatch_no'], $matches)) {
-        $num = intval($matches[1]);
+    if (ctype_digit((string) ($d['dispatch_no'] ?? ''))) {
+        $num = intval($d['dispatch_no']);
         if ($num > $maxSeq) {
             $maxSeq = $num;
         }
@@ -35,7 +34,7 @@ foreach ($dispatches as $d) {
 
 // Next official dispatch sequence
 $nextSeq = $maxSeq + 1;
-$dispatchNumber = sprintf("DCMS-%s-DISP-%04d", $year, $nextSeq);
+$dispatchNumber = (string) $nextSeq;
 
 // Process Form Input
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {

@@ -79,14 +79,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     // Determine dispatch number if outgoing
     $dispatchNo = 'D-' . rand(405, 999);
     if ($delivery === 'Outgoing') {
-        $maxSeq = 842;
+        $maxSeq = 100; // Dispatch numbers continue from here
         foreach ($dispatches as $d) {
-            if (isset($d['dispatch_no']) && preg_match('/D(?:C)?MS-\d{4}-DISP-(\d+)/', $d['dispatch_no'], $matches)) {
-                $num = intval($matches[1]);
+            if (ctype_digit((string) ($d['dispatch_no'] ?? ''))) {
+                $num = intval($d['dispatch_no']);
                 if ($num > $maxSeq) $maxSeq = $num;
             }
         }
-        $dispatchNo = sprintf("DCMS-%s-DISP-%04d", date('Y'), $maxSeq + 1);
+        $dispatchNo = (string) ($maxSeq + 1);
     }
 
     $newEntry = [

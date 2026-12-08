@@ -9,18 +9,17 @@ if (file_exists($dataFile)) {
     $dispatches = json_decode($raw, true) ?: [];
 }
 
-$maxSeq = 842;
-$year = date('Y');
+$maxSeq = 100; // Dispatch numbers continue from here
 foreach ($dispatches as $d) {
-    if (isset($d['dispatch_no']) && preg_match('/D(?:C)?MS-\d{4}-DISP-(\d+)/', $d['dispatch_no'], $matches)) {
-        $num = intval($matches[1]);
+    if (ctype_digit((string) ($d['dispatch_no'] ?? ''))) {
+        $num = intval($d['dispatch_no']);
         if ($num > $maxSeq) {
             $maxSeq = $num;
         }
     }
 }
 $nextSeq = $maxSeq + 1;
-$nextDispatch = sprintf("DCMS-%s-DISP-%04d", $year, $nextSeq);
+$nextDispatch = (string) $nextSeq;
 
 echo json_encode([
     'status' => 'success',

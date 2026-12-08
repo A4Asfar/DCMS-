@@ -94,9 +94,6 @@
   <!-- ==================== MAIN CONTENT AREA ==================== -->
   <main class="container" style="flex: 1;">
     
-    <!-- DYNAMIC ISSUE SUCCESS BANNER -->
-    <div id="dispatchSuccessBanner" style="display: none; margin-bottom: 20px;"></div>
-
     <!-- ========================================================
          DISPATCH FORM
          Senior Developer: Point 'action' to your PHP dispatch script
@@ -369,7 +366,7 @@
   </footer>
 
   <!-- Core JavaScript with Cache Busting -->
-  <script src="../assets/js/app.js?v=6.5"></script>
+  <script src="../assets/js/app.js?v=6.6"></script>
 
   <script>
     document.addEventListener('DOMContentLoaded', function () {
@@ -381,12 +378,6 @@
       // Present only on the redirect right after Save / Update
       const params = new URLSearchParams(window.location.search);
       const issued = params.get('issued');
-
-      // The success banner from app.js says "generated"; reword it after an edit
-      if (params.get('updated') === '1') {
-        const title = document.querySelector('#dispatchSuccessBanner div div div');
-        if (title) title.textContent = 'Dispatch Updated Successfully!';
-      }
 
       function setValue(id, value) {
         const el = document.getElementById(id);

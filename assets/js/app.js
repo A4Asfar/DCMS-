@@ -765,35 +765,6 @@ document.addEventListener('DOMContentLoaded', function () {
     updateLiveDispatchSlip();
   }
 
-  // 9. REAL-TIME DISPATCH ISSUANCE SUCCESS HANDLER
-  const successBanner = document.getElementById('dispatchSuccessBanner');
-
-  if (successBanner) {
-    const urlParams = new URLSearchParams(window.location.search);
-    const issuedNum = urlParams.get('issued');
-    const issuedRef = urlParams.get('ref');
-
-    if (issuedNum) {
-      successBanner.style.display = 'block';
-      successBanner.innerHTML = `
-        <div style="background: #ecfdf5; border: 1.5px solid #10b981; border-radius: 8px; padding: 16px 20px; display: flex; align-items: center; justify-content: space-between; gap: 14px; box-shadow: 0 2px 6px rgba(16, 185, 129, 0.15);">
-          <div style="display: flex; align-items: center; gap: 12px;">
-            <span style="font-size: 26px;">🎉</span>
-            <div>
-              <div style="font-size: 15px; font-weight: 700; color: #065f46;">Dispatch Number Generated Successfully!</div>
-              <div style="font-size: 13px; color: #047857; margin-top: 2px;">
-                Official Dispatch No: <strong style="font-size: 14.5px; letter-spacing: 0.3px; color: #065f46;">${window.DCMS.escape(issuedNum)}</strong> ${issuedRef ? `(Ref: <strong>${window.DCMS.escape(issuedRef)}</strong>)` : ''} has been registered and permanently archived.
-              </div>
-            </div>
-          </div>
-          <a href="view_dispatch_report.html?preset=all" class="btn btn-primary btn-sm" style="white-space: nowrap; font-weight: 600;">
-            <span>📋</span> View in Dispatch Report &rarr;
-          </a>
-        </div>
-      `;
-    }
-  }
-
   // 10. SAVED DOCUMENTS ON THE OUTGOING AND INCOMING LISTS
   const isIncomingPage = window.location.pathname.includes('view_incoming_documents');
   const docsTable = isIncomingPage
@@ -946,8 +917,8 @@ document.addEventListener('submit', function (e) {
     function get(name) { return String(data.get(name) || '').trim(); }
     var now = new Date();
     var lastSeq = saved.reduce(function (max, d) {
-      return Math.max(max, parseInt(String(d.dispatch_no).split('-').pop(), 10) || 0);
-    }, 842);
+      return Math.max(max, /^\d+$/.test(d.dispatch_no) ? Number(d.dispatch_no) : 0);
+    }, 100);
     var recipients = [];
     for (var i = 1; i <= 50; i++) {
       if (get('doc_to' + i)) recipients.push({ doc_to: get('doc_to' + i), to_place: get('to_place' + i) });
@@ -955,7 +926,7 @@ document.addEventListener('submit', function (e) {
     var first = recipients[0] || { doc_to: get('doc_to'), to_place: get('to_place') };
     return {
       id: prefix + now.getTime(),
-      dispatch_no: 'DCMS-' + now.getFullYear() + '-DISP-' + pad(lastSeq + 1, 4),
+      dispatch_no: String(lastSeq + 1),
       ref_no: get('ref_no'), job_no: get('job_no'), access: get('access'), type: get('type'),
       delivery: get('Delivery') || 'Outgoing', file_no: get('File_No'),
       doc_from: get('doc_from'), from_place: get('from_place') || 'Islamabad',
