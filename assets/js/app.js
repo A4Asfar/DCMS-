@@ -895,3 +895,25 @@ document.addEventListener('click', function (e) {
   var home = document.querySelector('a.brand-wrapper[href$="dashboard.html"]');
   if (home) window.location.href = home.href; else window.location.reload();
 });
+
+// The signed-in user. The real backend will supply this; for now it follows the login ID typed on the login screen.
+window.DCMS.currentUser = function () {
+  var users = {
+    'mukhtar.ahmad': ['Engr. Mukhtar Ahmad', 'Project Manager', 'Civil Engineering'],
+    'tariq.mahmood': ['Engr. Tariq Mahmood', 'GM / Head', 'Infrastructure'],
+    'ayesha.siddiqui': ['Ms. Ayesha Siddiqui', 'Admin / Supervisor', 'Admin & Coordination'],
+    'salman.raza': ['Engr. Salman Raza', 'Project Manager', 'Highways'],
+    'kamran.iqbal': ['Mr. Kamran Iqbal', 'Dispatch Clerk', 'Central Registry']
+  };
+  var id = '';
+  try { id = localStorage.getItem('dcms_login_id') || ''; } catch (e) {}
+  id = id || 'mukhtar.ahmad';
+  var u = users[id.toLowerCase()] || [id, 'System User', '--'];
+  return { id: id, name: u[0], role: u[1], section: u[2] };
+};
+
+document.addEventListener('submit', function (e) {
+  if (e.target.id !== 'loginForm') return;
+  var field = e.target.querySelector('input[type="text"]');
+  try { if (field && field.value.trim()) localStorage.setItem('dcms_login_id', field.value.trim()); } catch (err) {}
+}, true);

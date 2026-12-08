@@ -2797,7 +2797,12 @@ body:has(.login-wrapper) {
     white-space: normal !important;
     overflow-wrap: anywhere;
   }
-  #dispatchReportTable th { overflow-wrap: normal; } #dispatchReportTable th:nth-child(7) { width: 24%; }
+  #dispatchReportTable th { overflow-wrap: normal; } #dispatchReportTable th:nth-child(6) { width: 10%; }
+  #dispatchReportTable th:nth-child(8) { width: 18%; }
+  #dispatchReportTable th,
+  #dispatchReportTable td { padding: 4px 3px !important; font-size: 7pt !important; }
+  #dispatchReportTable .badge { padding: 0 3px !important; font-size: 6.5pt !important; overflow-wrap: normal; }
+  #dispatchReportTable tr { page-break-inside: avoid; }
   .table-responsive { overflow: visible !important; }
 }
 
