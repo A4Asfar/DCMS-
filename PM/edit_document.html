@@ -417,7 +417,7 @@ Casting of 41 pour of raft concrete from Grid: C-W/18-19 to 25 is scheduled tomo
     </div>
   </footer>
 
-  <script src="../assets/js/app.js?v=5.3"></script>
+  <script src="../assets/js/app.js?v=5.4"></script>
   <script>
     (function () {
       const p = new URLSearchParams(window.location.search);
@@ -427,7 +427,19 @@ Casting of 41 pour of raft concrete from Grid: C-W/18-19 to 25 is scheduled tomo
       setVal('doc_from', p.get('from'));
       setVal('doc_to', p.get('to'));
       setVal('subject', p.get('subject'));
-      if (p.get('delivery')) setVal('Delivery', p.get('delivery'));
+      const setOption = (id, val) => {
+        const el = document.getElementById(id);
+        if (el && val && Array.from(el.options).some(o => o.value === val)) el.value = val;
+      };
+      setOption('Delivery', p.get('delivery'));
+      setOption('type', p.get('type'));
+      setOption('from_place', p.get('from_place'));
+      setOption('to_place', p.get('to_place'));
+      setOption('contracts', p.get('contracts'));
+      const conf = p.get('confidential');
+      if (conf) setOption('confidential', (conf === '1' || conf === 'confidential') ? '1' : '0');
+      setVal('sub_subject', p.get('sub_subject'));
+      setVal('keywords', new URLSearchParams(window.location.hash.slice(1)).get('keywords'));
       if (p.get('job')) {
         const jobSel = document.getElementById('job_no');
         if (jobSel && Array.from(jobSel.options).some(o => o.value === p.get('job'))) jobSel.value = p.get('job');

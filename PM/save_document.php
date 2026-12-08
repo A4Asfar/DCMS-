@@ -40,6 +40,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $contracts = !empty($_POST['contracts']) ? '1' : '0';
     $subject = trim($_POST['subject'] ?? '');
     $sub_subject = trim($_POST['sub_subject'] ?? '');
+    $keywords = trim($_POST['keywords'] ?? '');
 
     // Process file uploads
     $savedFiles = [];
@@ -80,12 +81,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if ($delivery === 'Outgoing') {
         $maxSeq = 842;
         foreach ($dispatches as $d) {
-            if (isset($d['dispatch_no']) && preg_match('/DMS-\d{4}-DISP-(\d+)/', $d['dispatch_no'], $matches)) {
+            if (isset($d['dispatch_no']) && preg_match('/D(?:C)?MS-\d{4}-DISP-(\d+)/', $d['dispatch_no'], $matches)) {
                 $num = intval($matches[1]);
                 if ($num > $maxSeq) $maxSeq = $num;
             }
         }
-        $dispatchNo = sprintf("DMS-%s-DISP-%04d", date('Y'), $maxSeq + 1);
+        $dispatchNo = sprintf("DCMS-%s-DISP-%04d", date('Y'), $maxSeq + 1);
     }
 
     $newEntry = [
@@ -106,6 +107,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         'contracts' => $contracts,
         'subject' => $subject,
         'sub_subject' => $sub_subject,
+        'keywords' => $keywords,
         'shared_gm' => '1',
         'issued_by' => 'Engr. Mukhtar Ahmad',
         'created_at' => date('Y-m-d H:i:s'),

@@ -375,13 +375,15 @@
     </div>
   </footer>
 
-  <script src="../assets/js/app.js?v=5.3"></script>
+  <script src="../assets/js/app.js?v=5.4"></script>
   <script>
     (function () {
       const params = new URLSearchParams(window.location.search);
       const ref = params.get('ref');
       const delivery = params.get('delivery') || ((document.referrer.includes('view_all_documents') || document.referrer.includes('view_dispatch_report')) ? 'Outgoing' : '');
-      const docType = params.get('type') || 'Letter';
+      const typeEl = document.getElementById('specType');
+      // Keep the page's own type unless the link names one
+      const docType = params.get('type') || (typeEl ? typeEl.textContent.trim() : 'Letter');
       const job = params.get('job');
       const diary = params.get('diary');
       const date = params.get('date');
@@ -425,9 +427,35 @@
       if (to) { setTxt('routeToName', to); setTxt('specDocTo', to); }
       if (subject) { setTxt('briefSubject', 'Subject: ' + subject); }
 
+      const fromPlace = params.get('from_place');
+      const toPlace = params.get('to_place');
+      if (fromPlace) { setTxt('routeFromPlace', 'From Place: ' + fromPlace); setTxt('specFromPlace', fromPlace); }
+      if (toPlace) { setTxt('routeToPlace', 'To Place: ' + toPlace); setTxt('specToPlace', toPlace); }
+      if (params.has('contracts')) setTxt('specContracts', params.get('contracts') === '1' ? '1 (Yes)' : '0 (No)');
+
+      const subSubjectEl = document.getElementById('briefSubSubject');
+      if (subSubjectEl && params.get('sub_subject')) subSubjectEl.textContent = 'Sub-Subject: ' + params.get('sub_subject');
+
+      // Keywords travel after "#" because the text can be long
+      const keywords = new URLSearchParams(window.location.hash.slice(1)).get('keywords');
+      const keywordsEl = document.getElementById('briefKeywords');
+      if (keywordsEl && keywords) {
+        keywordsEl.style.whiteSpace = 'pre-line';
+        keywordsEl.textContent = keywords;
+      }
+
+      const pdf = params.get('pdf');
+      if (pdf && !/[\\/]/.test(pdf)) {
+        document.querySelectorAll('a[href^="../DBDocs/"][href$=".pdf"]').forEach(function (a) {
+          a.setAttribute('href', '../DBDocs/' + encodeURIComponent(pdf));
+        });
+        setTxt('dossierPdfLink', pdf);
+        setTxt('dossierPdfPrint', pdf + ' (Attached with this document)');
+      }
+
       const editBtn = document.getElementById('editDossierBtn');
       if (editBtn && window.location.search) {
-        editBtn.href = 'edit_document.html' + window.location.search;
+        editBtn.href = 'edit_document.html' + window.location.search + window.location.hash;
       }
     })();
   </script>

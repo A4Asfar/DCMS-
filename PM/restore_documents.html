@@ -135,7 +135,7 @@
   </footer>
 
   <!-- Core JavaScript -->
-  <script src="../assets/js/app.js?v=5.3"></script>
+  <script src="../assets/js/app.js?v=5.4"></script>
   <script>
     var STORAGE_KEY = 'dcms_deleted_documents';
 
@@ -158,7 +158,7 @@
       banner.style.display = 'block';
       banner.innerHTML =
         '<div style="background: ' + (isError ? '#fff1f2' : '#ecfdf5') + '; border: 1.5px solid ' + (isError ? '#fecdd3' : '#10b981') + '; border-radius: 8px; padding: 12px 16px; display: flex; align-items: center; justify-content: space-between; color: ' + (isError ? '#9f1239' : '#065f46') + '; font-size: 13px; font-weight: 600;">' +
-        '<span>' + (isError ? '🗑️ ' : '✓ ') + msg + '</span>' +
+        '<span>' + (isError ? '🗑️ ' : '✓ ') + window.DCMS.escape(msg) + '</span>' +
         '<button type="button" onclick="this.parentElement.parentElement.style.display=\'none\'" style="background:transparent; border:none; font-size:16px; cursor:pointer; color:inherit;">&times;</button>' +
         '</div>';
     }
@@ -231,13 +231,13 @@
         var d = entry.item;
         return '<tr>' +
           '<td>' + (i + 1) + '</td>' +
-          '<td><strong style="color: var(--primary);">' + (d.ref_no || '--') + '</strong></td>' +
-          '<td><span class="badge badge-green">' + (d.job_no || '--') + '</span></td>' +
-          '<td>' + (d.diary_no || '--') + '</td>' +
-          '<td>' + (d.section || '--') + '</td>' +
-          '<td>' + (d.date || '--') + '</td>' +
-          '<td>' + (d.subject || '--') + '</td>' +
-          '<td style="font-size: 11.5px; color: var(--slate-600);">' + (d.deleted_at || '--') + '</td>' +
+          '<td><strong style="color: var(--primary);">' + window.DCMS.escape(d.ref_no || '--') + '</strong></td>' +
+          '<td><span class="badge badge-green">' + window.DCMS.escape(d.job_no || '--') + '</span></td>' +
+          '<td>' + window.DCMS.escape(d.diary_no || '--') + '</td>' +
+          '<td>' + window.DCMS.escape(d.section || '--') + '</td>' +
+          '<td>' + window.DCMS.escape(d.date || '--') + '</td>' +
+          '<td>' + window.DCMS.escape(d.subject || '--') + '</td>' +
+          '<td style="font-size: 11.5px; color: var(--slate-600);">' + window.DCMS.escape(d.deleted_at || '--') + '</td>' +
           '<td style="text-align: center; white-space: nowrap;">' +
             '<div style="display: inline-flex; gap: 6px;">' +
               '<button type="button" class="btn btn-primary btn-sm" onclick="restoreSingleDocument(' + entry.idx + ')" style="padding: 4px 10px; font-size: 11.5px;">&#8634; Restore</button>' +

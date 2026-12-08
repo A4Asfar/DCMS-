@@ -4,6 +4,75 @@
  * Handles client-side interactivity, dynamic fields, and previews.
  */
 
+// Shared helpers (also used by the inline page scripts)
+window.DCMS = {
+  // Relative path, so the app also works when served from a subfolder
+  API_URL: '../api/get_dispatches.php',
+
+  escape: function (value) {
+    return String(value == null ? '' : value).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  },
+
+  isDeleted: function (ref) {
+    try {
+      return JSON.parse(localStorage.getItem('dcms_deleted_documents') || '[]').some(function (d) {
+        return (d.ref_no || '').toLowerCase() === String(ref || '').toLowerCase();
+      });
+    } catch (e) {
+      return false;
+    }
+  },
+
+  // "?..." part of a view / edit link for a saved record
+  recordQuery: function (item) {
+    var query = new URLSearchParams({
+      ref: item.ref_no || '',
+      delivery: item.delivery || 'Outgoing',
+      type: item.type || '',
+      job: item.job_no || '',
+      diary: item.file_no || item.dispatch_no || '',
+      date: item.date || '',
+      from: item.doc_from || item.issued_by || '',
+      from_place: item.from_place || '',
+      to: item.doc_to || '',
+      to_place: item.to_place || '',
+      subject: item.subject || '',
+      sub_subject: item.sub_subject || '',
+      confidential: item.confidential || ''
+    });
+    var hash = new URLSearchParams({ keywords: item.keywords || '' });
+    return '?' + query.toString() + '#' + hash.toString();
+  },
+
+  // Adds saved records to the dashboard "Recent Correspondence" table and its counters
+  prependRecent: function (tbody, items) {
+    var esc = window.DCMS.escape;
+    var existing = tbody.textContent;
+    var stats = document.querySelectorAll('.stats-grid .stat-card .stat-value');
+
+    items.slice().reverse().forEach(function (item) {
+      if (!item.ref_no || existing.includes(item.ref_no) || window.DCMS.isDeleted(item.ref_no)) return;
+      var incoming = item.delivery === 'Incoming';
+      var tr = document.createElement('tr');
+      tr.innerHTML =
+        '<td><strong>' + esc(item.ref_no) + '</strong><div style="font-size: 11.5px; color: var(--slate-600);">' + esc((incoming ? item.doc_from : item.doc_to) || '--') + ' &bull; ' + esc(item.subject || 'Dispatch Memo') + '</div></td>' +
+        '<td>' + esc(item.dispatch_no) + '</td>' +
+        '<td><span class="badge badge-green">' + esc(item.job_no || '1001') + '</span></td>' +
+        '<td><span class="badge ' + (incoming ? 'badge-incoming">Incoming' : 'badge-outgoing">Outgoing') + '</span></td>' +
+        '<td><a href="view_document.html' + esc(window.DCMS.recordQuery(item)) + '" class="btn btn-secondary btn-sm">View</a></td>';
+      tbody.insertBefore(tr, tbody.firstChild);
+
+      if (stats.length >= 3) {
+        [stats[0], stats[incoming ? 1 : 2]].forEach(function (el) {
+          el.textContent = (parseInt(el.textContent, 10) || 0) + 1;
+        });
+      }
+    });
+  }
+};
+
 document.addEventListener('DOMContentLoaded', function () {
   // 0. UPGRADE ALL STANDARD FORM DROPDOWNS TO CUSTOM CORPORATE SELECTS
   (function initCustomSelects() {
@@ -192,7 +261,7 @@ document.addEventListener('DOMContentLoaded', function () {
             reader.onload = function (e) {
               const card = document.createElement('div');
               card.className = 'preview-card';
-              card.innerHTML = `<img src="${e.target.result}" alt="Preview ${index + 1}" title="${file.name}">`;
+              card.innerHTML = `<img src="${e.target.result}" alt="Preview ${index + 1}" title="${window.DCMS.escape(file.name)}">`;
               previewContainer.appendChild(card);
             };
             reader.readAsDataURL(file);
@@ -701,7 +770,7 @@ document.addEventListener('DOMContentLoaded', function () {
             <div>
               <div style="font-size: 15px; font-weight: 700; color: #065f46;">Dispatch Number Generated Successfully!</div>
               <div style="font-size: 13px; color: #047857; margin-top: 2px;">
-                Official Dispatch No: <strong style="font-size: 14.5px; letter-spacing: 0.3px; color: #065f46;">${issuedNum}</strong> ${issuedRef ? `(Ref: <strong>${issuedRef}</strong>)` : ''} has been registered and permanently archived.
+                Official Dispatch No: <strong style="font-size: 14.5px; letter-spacing: 0.3px; color: #065f46;">${window.DCMS.escape(issuedNum)}</strong> ${issuedRef ? `(Ref: <strong>${window.DCMS.escape(issuedRef)}</strong>)` : ''} has been registered and permanently archived.
               </div>
             </div>
           </div>
@@ -713,8 +782,12 @@ document.addEventListener('DOMContentLoaded', function () {
     }
   }
 
-  // 10. DYNAMIC DOCUMENTS PREPENDER FOR OUTGOING REPORT (VIEW_ALL_DOCUMENTS.HTML)
-  const docsTable = document.getElementById('documentsTable');
+  // 10. SAVED DOCUMENTS ON THE OUTGOING AND INCOMING LISTS
+  const isIncomingPage = window.location.pathname.includes('view_incoming_documents');
+  const docsTable = isIncomingPage
+    ? document.querySelector('table.custom-table')
+    : document.getElementById('documentsTable');
+
   if (docsTable) {
     const urlParams = new URLSearchParams(window.location.search);
     if (urlParams.get('saved') === '1') {
@@ -730,83 +803,70 @@ document.addEventListener('DOMContentLoaded', function () {
       }
     }
 
-    fetch('/api/get_dispatches.php')
+    fetch(window.DCMS.API_URL)
       .then(res => res.json())
       .then(data => {
-        if (data && data.dispatches && data.dispatches.length > 0) {
-          const tbody = docsTable.querySelector('tbody');
-          if (!tbody) return;
+        const tbody = docsTable.querySelector('tbody');
+        if (!tbody || !data || !data.dispatches) return;
 
-          // Check existing references in table
-          const existingText = tbody.textContent;
-          data.dispatches.forEach(item => {
-            if (!item.ref_no || existingText.includes(item.ref_no)) return;
+        const esc = window.DCMS.escape;
+        const existingText = tbody.textContent;
+        const direction = isIncomingPage ? 'Incoming' : 'Outgoing';
 
-            const tr = document.createElement('tr');
-            tr.innerHTML = `
-              <td>#</td>
-              <td>
-                <strong>${item.ref_no}</strong>
-                <div style="display: flex; gap: 4px; margin-top: 4px; flex-wrap: wrap;">
-                  <span class="badge badge-outgoing">Outgoing</span>
-                  ${item.confidential === 'confidential' ? '<span class="badge badge-confidential">Confidential</span>' : ''}
-                </div>
-              </td>
-              <td>${item.dispatch_no}</td>
-              <td>${item.date}</td>
-              <td><span class="badge" style="background:#f1f5f9; color:#334155;">${item.job_no || '1001'}</span></td>
-              <td>${item.issued_by || 'Engr. Mukhtar'}</td>
-              <td>${item.doc_to || '--'}, ${item.to_place || 'Islamabad'}</td>
-              <td>${item.subject || 'Correspondence Note'}</td>
-              <td style="text-align: center;">
-                <div class="table-actions" style="justify-content: center;">
-                  <a href="view_document.html" class="action-btn" title="View Document">👁️</a>
-                  <a href="edit_document.html" class="action-btn" title="Edit Document">✏️</a>
-                </div>
-              </td>
-            `;
-            tbody.insertBefore(tr, tbody.firstChild);
-          });
+        data.dispatches.slice().reverse().forEach(item => {
+          if ((item.delivery || 'Outgoing') !== direction) return;
+          if (!item.ref_no || existingText.includes(item.ref_no) || window.DCMS.isDeleted(item.ref_no)) return;
 
-          // Re-index row numbers
-          tbody.querySelectorAll('tr').forEach((row, i) => {
-            const firstTd = row.querySelector('td:first-child');
-            if (firstTd && !isNaN(parseInt(firstTd.textContent)) || firstTd && firstTd.textContent === '#') {
-              firstTd.textContent = i + 1;
-            }
-          });
-        }
+          const query = esc(window.DCMS.recordQuery(item));
+          const confidential = item.confidential === 'confidential' ? '<span class="badge badge-confidential">Confidential</span>' : '';
+          const sender = isIncomingPage ? item.doc_from : item.issued_by;
+          const recipientCell = isIncomingPage ? '' : `<td>${esc(item.doc_to || '--')}, ${esc(item.to_place || 'Islamabad')}</td>`;
+
+          const tr = document.createElement('tr');
+          tr.innerHTML = `
+            <td></td>
+            <td>
+              <strong>${esc(item.ref_no)}</strong>
+              <div style="display: flex; gap: 4px; margin-top: 4px; flex-wrap: wrap;">
+                <span class="badge badge-${direction.toLowerCase()}">${direction}</span>
+                ${confidential}
+              </div>
+            </td>
+            <td>${esc((isIncomingPage && item.file_no) || item.dispatch_no)}</td>
+            <td>${esc(item.date)}</td>
+            <td><span class="badge" style="background:#f1f5f9; color:#334155;">${esc(item.job_no || '1001')}</span></td>
+            <td>${esc(sender || '--')}</td>
+            ${recipientCell}
+            <td>${esc(item.subject || 'Correspondence Note')}</td>
+            <td style="text-align: center;">
+              <div class="table-actions" style="justify-content: center;">
+                <a href="view_document.html${query}" class="action-btn" title="View Document">👁️</a>
+                <a href="edit_document.html${query}" class="action-btn" title="Edit Document">✏️</a>
+              </div>
+            </td>
+          `;
+          tbody.insertBefore(tr, tbody.firstChild);
+        });
+
+        // Re-index row numbers and refresh the total badge
+        const rows = tbody.querySelectorAll('tr');
+        rows.forEach((row, i) => { row.cells[0].textContent = i + 1; });
+        document.querySelectorAll('.badge').forEach(badge => {
+          if (badge.textContent.includes('Total ' + direction)) {
+            badge.textContent = `Total ${direction} Records: ${rows.length}`;
+          }
+        });
       })
       .catch(err => console.log('Docs API info:', err));
   }
 
-  // 11. DYNAMIC DASHBOARD RECENT CORRESPONDENCE PREPENDER
+  // 11. SAVED DOCUMENTS ON THE DASHBOARD
   const recentDocsTbody = document.getElementById('recentDocsTbody');
   if (recentDocsTbody) {
-    fetch('/api/get_dispatches.php')
+    fetch(window.DCMS.API_URL)
       .then(res => res.json())
       .then(data => {
-        if (data && data.dispatches && data.dispatches.length > 0) {
-          const existingText = recentDocsTbody.textContent;
-          data.dispatches.forEach(item => {
-            if (!item.ref_no || existingText.includes(item.ref_no)) return;
-
-            const tr = document.createElement('tr');
-            tr.innerHTML = `
-              <td>
-                <strong>${item.ref_no}</strong>
-                <div style="font-size: 11.5px; color: var(--slate-600);">${item.doc_to || '--'} &bull; ${item.subject || 'Dispatch Memo'}</div>
-              </td>
-              <td>${item.dispatch_no}</td>
-              <td><span class="badge badge-green">${item.job_no || '1001'}</span></td>
-              <td><span class="badge badge-outgoing">Outgoing</span></td>
-              <td>
-                <a href="view_document.html" class="btn btn-secondary btn-sm">View</a>
-              </td>
-            `;
-            recentDocsTbody.insertBefore(tr, recentDocsTbody.firstChild);
-          });
-        }
+        if (data && data.dispatches) window.DCMS.prependRecent(recentDocsTbody, data.dispatches);
       })
       .catch(err => console.log('Dashboard API info:', err));
   }

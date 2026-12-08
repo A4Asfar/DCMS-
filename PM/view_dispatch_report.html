@@ -511,7 +511,7 @@
     </div>
   </footer>
 
-  <script src="../assets/js/app.js?v=5.3"></script>
+  <script src="../assets/js/app.js?v=5.4"></script>
   <script>
     (function () {
       const searchEl = document.getElementById('reportSearchInput');
@@ -532,12 +532,34 @@
 
       let currentPreset = ''; // No preset selected initially so no records show on load
 
+      // yyyy-mm-dd in local time (toISOString would give the UTC day)
+      function localDate(d) {
+        return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+      }
+
       function getRows() {
         return document.querySelectorAll('#dispatchReportTable tbody tr[data-date]');
       }
 
+      // Built-in sample rows: pass each row's own details to the View page
+      getRows().forEach(function (row) {
+        const link = row.querySelector('a[href="view_document.html"]');
+        if (!link) return;
+        const text = el => (el ? el.textContent.trim() : '');
+        link.href = 'view_document.html' + window.DCMS.recordQuery({
+          dispatch_no: text(row.cells[1]),
+          ref_no: text(row.cells[2]),
+          date: row.getAttribute('data-date'),
+          job_no: text(row.cells[4]),
+          issued_by: text(row.cells[5]),
+          doc_to: text(row.cells[6].querySelector('strong')),
+          subject: text(row.cells[6].querySelector('div')),
+          confidential: row.getAttribute('data-conf')
+        });
+      });
+
       function loadDynamicDispatches() {
-        fetch('/api/get_dispatches.php')
+        fetch(window.DCMS.API_URL)
           .then(res => res.json())
           .then(data => {
             if (data && data.dispatches && data.dispatches.length > 0) {
@@ -547,8 +569,8 @@
               // Read existing dispatch numbers in table
               const existingDispatches = Array.from(tbody.querySelectorAll('tr[data-date]')).map(r => r.cells[1] ? r.cells[1].textContent.trim() : '');
 
-              data.dispatches.forEach(item => {
-                if (existingDispatches.includes(item.dispatch_no)) return;
+              data.dispatches.slice().reverse().forEach(item => {
+                if (item.delivery === 'Incoming' || existingDispatches.includes(item.dispatch_no)) return;
 
                 const tr = document.createElement('tr');
                 tr.setAttribute('data-date', item.date);
@@ -561,22 +583,22 @@
 
                 tr.innerHTML = `
                   <td>#</td>
-                  <td><strong style="color: var(--primary);">${item.dispatch_no}</strong></td>
-                  <td><strong>${item.ref_no}</strong></td>
+                  <td><strong style="color: var(--primary);">${window.DCMS.escape(item.dispatch_no)}</strong></td>
+                  <td><strong>${window.DCMS.escape(item.ref_no)}</strong></td>
                   <td>
-                    <strong style="color: var(--navy);">${item.date}</strong>
+                    <strong style="color: var(--navy);">${window.DCMS.escape(item.date)}</strong>
                     <div><span class="badge badge-green">New / Issued</span></div>
                   </td>
-                  <td><span class="badge badge-green">${item.job_no || '1001'}</span></td>
-                  <td>${item.issued_by || 'Engr. Mukhtar Ahmad'}</td>
+                  <td><span class="badge badge-green">${window.DCMS.escape(item.job_no || '1001')}</span></td>
+                  <td>${window.DCMS.escape(item.issued_by || 'Engr. Mukhtar Ahmad')}</td>
                   <td>
-                    <strong>${item.doc_to || '--'}, ${item.to_place || 'Islamabad'}</strong>
-                    <div style="font-size: 12px; color: var(--slate-600);">${item.subject || 'Correspondence Note'}</div>
+                    <strong>${window.DCMS.escape(item.doc_to || '--')}, ${window.DCMS.escape(item.to_place || 'Islamabad')}</strong>
+                    <div style="font-size: 12px; color: var(--slate-600);">${window.DCMS.escape(item.subject || 'Correspondence Note')}</div>
                   </td>
                   <td><span class="badge badge-green">&#10003; Yes (Informed)</span></td>
                   <td>${confBadge}</td>
                   <td class="table-actions-col" style="text-align: center;">
-                    <a href="view_document.html" class="action-btn" title="View Document &amp; Audit Log"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg></a>
+                    <a href="view_document.html${window.DCMS.escape(window.DCMS.recordQuery(item))}" class="action-btn" title="View Document &amp; Audit Log"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg></a>
                   </td>
                 `;
 
@@ -668,13 +690,13 @@
         let descText = '';
 
         const now = new Date();
-        const todayStr = now.toISOString().slice(0, 10);
+        const todayStr = localDate(now);
         const yDate = new Date(now);
         yDate.setDate(yDate.getDate() - 1);
-        const yestStr = yDate.toISOString().slice(0, 10);
+        const yestStr = localDate(yDate);
         const l7Date = new Date(now);
         l7Date.setDate(l7Date.getDate() - 7);
-        const l7Str = l7Date.toISOString().slice(0, 10);
+        const l7Str = localDate(l7Date);
 
         if (exactDate) {
           descText = 'Specific Day: ' + exactDate;
@@ -702,7 +724,7 @@
           descText += ' &bull; ' + (conf === 'confidential' ? 'Confidential Only' : 'Standard Only');
         }
         if (q) {
-          descText += ' &bull; Keyword: "' + q + '"';
+          descText += ' &bull; Keyword: "' + window.DCMS.escape(q) + '"';
         }
 
         if (activeFilterDesc) activeFilterDesc.innerHTML = descText;
@@ -732,7 +754,7 @@
           } else if (currentPreset === 'last7') {
             matchDate = (rowDate >= l7Str || (rowDate >= '2026-11-19' && rowDate <= '2026-11-25'));
           } else if (currentPreset === 'thismonth') {
-            matchDate = (rowDate.startsWith(now.toISOString().slice(0, 7)) || rowDate.startsWith('2026-11'));
+            matchDate = (rowDate.startsWith(localDate(now).slice(0, 7)) || rowDate.startsWith('2026-11'));
           } else if (currentPreset === 'all') {
             matchDate = true;
           }
@@ -742,6 +764,7 @@
 
           if (show) {
             visibleCount++;
+            row.cells[0].textContent = visibleCount;
             if (rowConf === 'confidential') visibleConf++;
           }
         });
@@ -764,7 +787,7 @@
       window.printReportForGM = function () {
         // Set live generation timestamp
         const now = new Date();
-        const dateStr = now.toISOString().slice(0, 10);
+        const dateStr = localDate(now);
         const timeStr = now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
         if (printCurrentTimestamp) {
           printCurrentTimestamp.textContent = dateStr + ' ' + timeStr;

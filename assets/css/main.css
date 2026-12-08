@@ -121,18 +121,18 @@ a:hover {
 /* --- 3. RESPONSIVE CONTAINER --- */
 .container {
   width: 100%;
-  max-width: 1240px;
+  max-width: 1360px;
   margin-left: auto;
   margin-right: auto;
-  padding-left: 16px;
-  padding-right: 16px;
+  padding-left: 20px;
+  padding-right: 20px;
 }
 
-/* --- 4. TOP BANNER (EXPANDED EXECUTIVE HEADER) --- */
+/* --- 4. TOP BANNER (COMPACT EXECUTIVE HEADER) --- */
 .top-banner-bar {
   background: linear-gradient(100deg, #065f46 0%, #059669 65%, #0d9488 100%);
   border-bottom: 2px solid rgba(0, 0, 0, 0.12);
-  padding: 24px 0;
+  padding: 14px 0;
   margin: 0;
   width: 100%;
   overflow: hidden;
@@ -153,9 +153,9 @@ a:hover {
   position: relative;
   z-index: 1;
   width: 100%;
-  max-width: 1240px;
+  max-width: 1360px;
   margin: 0 auto;
-  padding: 0 18px;
+  padding: 0 20px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -209,18 +209,28 @@ a:hover {
 .dms-banner-tag {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  padding: 8px 20px;
-  border-radius: 9999px;
-  background: rgba(255, 255, 255, 0.18);
-  border: 1.5px solid rgba(255, 255, 255, 0.35);
-  color: #ffffff;
-  font-size: 12.5px;
-  font-weight: 700;
-  white-space: nowrap;
-  letter-spacing: 0.6px;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
-  text-transform: uppercase;
+  justify-content: center;
+  width: 96px !important;
+  height: 48px !important;
+  padding: 0 !important;
+  border-radius: 8px !important;
+  background: #ffffff;
+  border: 1.5px solid #bbf7d0;
+  flex-shrink: 0 !important;
+  overflow: hidden;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.14);
+}
+
+@media (min-width: 1024px) and (max-width: 1380px) {
+  .custom-table th,
+  .custom-table td {
+    padding: 8px 10px;
+    font-size: 12.5px;
+  }
+  .nav-link {
+    padding: 6px 9px;
+    font-size: 12.5px;
+  }
 }
 
 @media (max-width: 640px) {
