@@ -89,7 +89,7 @@
             <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
             <circle cx="12" cy="12" r="3"></circle>
           </svg>
-          View Dossier
+          View Document
         </a>
         <a href="view_search.html" onclick="if(document.referrer && document.referrer.indexOf(window.location.host) !== -1){ event.preventDefault(); window.history.back(); }" class="btn btn-secondary btn-sm">&larr; Back to List</a>
       </div>
@@ -522,6 +522,10 @@ Casting of 41 pour of raft concrete from Grid: C-W/18-19 to 25 is scheduled tomo
   <script src="../assets/js/app.js?v=6.6"></script>
   <script>
     (function () {
+      // View / Cancel open the same document that is being edited
+      document.querySelectorAll('a[href="view_document.html"]').forEach(function (a) {
+        a.href = 'view_document.html' + window.location.search + window.location.hash;
+      });
       const p = new URLSearchParams(window.location.search);
       const setVal = (id, val) => { const el = document.getElementById(id); if (el && val) el.value = val; };
       setVal('ref_no', p.get('ref'));
