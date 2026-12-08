@@ -928,3 +928,88 @@ document.addEventListener('submit', function (e) {
   var field = e.target.querySelector('input[type="text"]');
   try { if (field && field.value.trim()) localStorage.setItem('dcms_login_id', field.value.trim()); } catch (err) {}
 }, true);
+
+// STATIC HOSTING (Vercel) cannot run PHP, so a form POST ends in "405 This page isn't working".
+// There the saved documents are kept in this browser instead; a PHP server is not affected.
+(function () {
+  if (!/\.vercel\.app$/.test(window.location.hostname)) return;
+
+  var KEY = 'dcms_saved_documents';
+  var saved = [];
+  try { saved = JSON.parse(localStorage.getItem(KEY) || '[]'); } catch (e) {}
+  // Every page reads saved documents through API_URL
+  window.DCMS.API_URL = 'data:application/json,' + encodeURIComponent(JSON.stringify({ dispatches: saved }));
+
+  function pad(n, width) { return String(n).padStart(width || 2, '0'); }
+
+  function buildRecord(data, prefix) {
+    function get(name) { return String(data.get(name) || '').trim(); }
+    var now = new Date();
+    var lastSeq = saved.reduce(function (max, d) {
+      return Math.max(max, parseInt(String(d.dispatch_no).split('-').pop(), 10) || 0);
+    }, 842);
+    var recipients = [];
+    for (var i = 1; i <= 50; i++) {
+      if (get('doc_to' + i)) recipients.push({ doc_to: get('doc_to' + i), to_place: get('to_place' + i) });
+    }
+    var first = recipients[0] || { doc_to: get('doc_to'), to_place: get('to_place') };
+    return {
+      id: prefix + now.getTime(),
+      dispatch_no: 'DCMS-' + now.getFullYear() + '-DISP-' + pad(lastSeq + 1, 4),
+      ref_no: get('ref_no'), job_no: get('job_no'), access: get('access'), type: get('type'),
+      delivery: get('Delivery') || 'Outgoing', file_no: get('File_No'),
+      doc_from: get('doc_from'), from_place: get('from_place') || 'Islamabad',
+      doc_to: first.doc_to, to_place: first.to_place, recipients: recipients,
+      subject: get('subject'), sub_subject: get('sub_subject'), keywords: get('keywords'),
+      confidential: get('confidential') && get('confidential') !== '0' ? 'confidential' : 'standard',
+      shared_gm: get('SharedGM') || '1', issued_by: 'Engr. Mukhtar Ahmad',
+      date: get('year')
+        ? get('year') + '-' + pad(get('month')) + '-' + pad(get('day'))
+        : now.getFullYear() + '-' + pad(now.getMonth() + 1) + '-' + pad(now.getDate())
+    };
+  }
+
+  document.addEventListener('submit', function (e) {
+    // defaultPrevented: the page's own validation or search handler already took over
+    if (e.defaultPrevented) return;
+    var form = e.target;
+    // getAttribute, because a field named "id" or "action" would shadow the form property
+    var action = (form.getAttribute('action') || '').split('/').pop();
+    var data = new FormData(form);
+    var target = {
+      'update_password.php': 'dashboard.html',
+      'save_job.php': 'view_jobs.html',
+      'save_user.php': 'view_users.html'
+    }[action];
+
+    if (action === 'generate_dispatch.php' || action === 'save_document.php') {
+      var isDispatch = action === 'generate_dispatch.php';
+      var record = buildRecord(data, isDispatch ? 'disp_' : 'doc_');
+      var editId = isDispatch ? data.get('id') : '';
+      var index = saved.findIndex(function (d) { return d.id === editId; });
+      if (index > -1) {
+        // Editing keeps the number and date already issued
+        ['id', 'dispatch_no', 'date'].forEach(function (key) { record[key] = saved[index][key]; });
+        saved[index] = record;
+      } else {
+        saved.unshift(record);
+      }
+      localStorage.setItem(KEY, JSON.stringify(saved));
+      target = isDispatch
+        ? 'view_Dispatch_number.html?' + new URLSearchParams({ issued: record.dispatch_no, ref: record.ref_no, updated: index > -1 ? '1' : '0' })
+        : (record.delivery === 'Incoming' ? 'view_incoming_documents.html' : 'view_all_documents.html') + '?saved=1';
+    } else if (action === 'update_document.php') {
+      var r = buildRecord(data, 'doc_');
+      target = 'view_document.html?' + new URLSearchParams({
+        updated: '1', ref: r.ref_no, job: r.job_no, diary: r.file_no, type: r.type, delivery: r.delivery,
+        from: r.doc_from, from_place: r.from_place, to: r.doc_to, to_place: r.to_place,
+        contracts: data.get('contracts') || '', confidential: data.get('confidential') || '',
+        subject: r.subject, sub_subject: r.sub_subject, date: r.date
+      }) + '#' + new URLSearchParams({ keywords: r.keywords });
+    }
+
+    if (!target) return;
+    e.preventDefault();
+    window.location.href = target;
+  });
+})();
