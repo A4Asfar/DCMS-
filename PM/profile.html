@@ -136,18 +136,20 @@
     <div class="card" style="margin-bottom: 18px; border-top: 4px solid var(--primary);">
       <div class="card-body" style="padding: 18px 22px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; background: linear-gradient(120deg, #f0fdf4 0%, #ffffff 55%, #f8fafc 100%);">
         <div style="display: flex; align-items: center; gap: 16px;">
-          <div id="heroAvatar" class="profile-avatar-circle" style="width: 66px; height: 66px; font-size: 22px; overflow: hidden;">MA</div>
+          <label title="Click to upload profile picture" style="cursor: pointer; flex-shrink: 0; position: relative; display: block;">
+            <div id="heroAvatar" class="profile-avatar-circle" style="width: 66px; height: 66px; font-size: 22px; overflow: hidden;">MA</div>
+            <input type="file" id="profPicInput" accept="image/*" style="display: none;">
+            <span style="position: absolute; right: -2px; bottom: -2px; background: var(--primary); color: #fff; border-radius: 50%; width: 22px; height: 22px; display: flex; align-items: center; justify-content: center; font-size: 12px; border: 2px solid #fff;">&#9998;</span>
+          </label>
           <div>
             <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
               <h2 id="heroName" style="font-size: 20px; font-weight: 800; color: var(--navy); margin: 0;">Engr. Mukhtar Ahmad</h2>
               <span class="badge badge-green"><span class="pulse-dot"></span> Active Official</span>
             </div>
-            <div style="font-size: 13px; font-weight: 600; color: #059669; margin: 3px 0 8px 0;">Project Director &bull; Civil Engineering Division &bull; Islamabad Office</div>
+            <div style="font-size: 13px; font-weight: 600; color: #059669; margin: 3px 0 8px 0;">Project Director</div>
             <div style="display: flex; gap: 6px; flex-wrap: wrap;">
               <span class="badge" style="background: #e0f2fe; color: #0369a1; font-weight: 600; font-size: 11px;">System Role: Project Manager</span>
               <span class="badge badge-confidential" style="font-size: 11px;"><span class="pulse-dot-red"></span> Confidential &bull; Level 1</span>
-              <span id="heroGrade" class="badge" style="background: #fef3c7; color: #92400e; font-size: 11px;">Grade: BPS-19</span>
-              <span id="heroEmpId" class="badge" style="background: #f1f5f9; color: #334155; font-size: 11px; font-family: monospace;">EMP-40182</span>
             </div>
           </div>
         </div>
@@ -182,16 +184,6 @@
           </div>
 
           <div class="form-grid" style="gap: 12px;">
-            <div class="col-12">
-              <div class="meta-item" style="padding: 10px 12px; display: flex; align-items: center; gap: 14px;">
-                <div id="profPicPreview" class="profile-avatar-circle" style="overflow: hidden;">MA</div>
-                <div>
-                  <div class="meta-label">Profile Picture</div>
-                  <div id="profPicHint" class="meta-value" style="font-size: 12.5px; text-align: left;">Click Edit Profile to change</div>
-                  <input type="file" id="profPicInput" accept="image/*" style="display: none; margin-top: 4px; font-size: 12px;">
-                </div>
-              </div>
-            </div>
             <div class="col-6">
               <div class="meta-item" style="padding: 10px 12px;">
                 <div class="meta-label">Employee Name</div>
@@ -450,10 +442,7 @@
 
     function applyProfileHero() {
       document.getElementById('heroName').textContent = document.getElementById('profNameView').textContent;
-      document.getElementById('heroEmpId').textContent = document.getElementById('profEmpIdView').textContent;
-      document.getElementById('heroGrade').textContent = 'Grade: ' + document.getElementById('profGradeView').textContent;
       setAvatar(document.getElementById('heroAvatar'));
-      setAvatar(document.getElementById('profPicPreview'));
     }
 
     (function loadProfile() {
@@ -499,8 +488,6 @@
     function toggleProfileEdit() {
       var isEditing = document.getElementById('profileEditActions').style.display === 'flex';
       var fields = PROFILE_FIELDS;
-      document.getElementById('profPicInput').style.display = isEditing ? 'none' : 'block';
-      document.getElementById('profPicHint').style.display = isEditing ? '' : 'none';
       fields.forEach(function (f) {
         document.getElementById('prof' + f + 'View').style.display = isEditing ? '' : 'none';
         document.getElementById('prof' + f + 'Input').style.display = isEditing ? 'none' : 'block';
