@@ -53,6 +53,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         foreach ($_FILES['file']['tmp_name'] as $idx => $tmpName) {
             if (!empty($tmpName) && is_uploaded_file($tmpName)) {
                 $origName = basename($_FILES['file']['name'][$idx]);
+                if (!preg_match('/\.(jpe?g|png|gif|webp|pdf)$/i', $origName)) {
+                    continue; // only images and PDFs are accepted
+                }
                 $safeName = time() . '_' . rand(100, 999) . '_' . preg_replace('/[^a-zA-Z0-9_\.-]/', '_', $origName);
                 if (move_uploaded_file($tmpName, $uploadDir . $safeName)) {
                     $savedFiles[] = [
@@ -69,6 +72,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         foreach ($_FILES['file_pdf']['tmp_name'] as $idx => $tmpName) {
             if (!empty($tmpName) && is_uploaded_file($tmpName)) {
                 $origName = basename($_FILES['file_pdf']['name'][$idx]);
+                if (!preg_match('/\.(jpe?g|png|gif|webp|pdf)$/i', $origName)) {
+                    continue; // only images and PDFs are accepted
+                }
                 $safeName = time() . '_pdf_' . rand(100, 999) . '_' . preg_replace('/[^a-zA-Z0-9_\.-]/', '_', $origName);
                 if (move_uploaded_file($tmpName, $uploadDir . $safeName)) {
                     $savedFiles[] = [

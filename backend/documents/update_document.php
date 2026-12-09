@@ -17,6 +17,9 @@ function saveUpload($tmpName, $origName, $prefix, $dir)
         return null;
     }
     $origName = basename($origName);
+    if (!preg_match('/\.(jpe?g|png|gif|webp|pdf)$/i', $origName)) {
+        return null; // only images and PDFs are accepted
+    }
     $safeName = $prefix . time() . '_' . rand(100, 999) . '_' . preg_replace('/[^a-zA-Z0-9_\.-]/', '_', $origName);
     return move_uploaded_file($tmpName, $dir . $safeName)
         ? ['name' => $origName, 'file' => $safeName]
