@@ -136,17 +136,18 @@
     <div class="card" style="margin-bottom: 18px; border-top: 4px solid var(--primary);">
       <div class="card-body" style="padding: 18px 22px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; background: linear-gradient(120deg, #f0fdf4 0%, #ffffff 55%, #f8fafc 100%);">
         <div style="display: flex; align-items: center; gap: 16px;">
-          <div class="profile-avatar-circle" style="width: 66px; height: 66px; font-size: 22px;">MA</div>
+          <div id="heroAvatar" class="profile-avatar-circle" style="width: 66px; height: 66px; font-size: 22px; overflow: hidden;">MA</div>
           <div>
             <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
-              <h2 style="font-size: 20px; font-weight: 800; color: var(--navy); margin: 0;">Engr. Mukhtar Ahmad</h2>
+              <h2 id="heroName" style="font-size: 20px; font-weight: 800; color: var(--navy); margin: 0;">Engr. Mukhtar Ahmad</h2>
               <span class="badge badge-green"><span class="pulse-dot"></span> Active Official</span>
             </div>
             <div style="font-size: 13px; font-weight: 600; color: #059669; margin: 3px 0 8px 0;">Project Director &bull; Civil Engineering Division &bull; Islamabad Office</div>
             <div style="display: flex; gap: 6px; flex-wrap: wrap;">
               <span class="badge" style="background: #e0f2fe; color: #0369a1; font-weight: 600; font-size: 11px;">System Role: Project Manager</span>
               <span class="badge badge-confidential" style="font-size: 11px;"><span class="pulse-dot-red"></span> Confidential &bull; Level 1</span>
-              <span class="badge" style="background: #f1f5f9; color: #334155; font-size: 11px; font-family: monospace;">EMP-40182</span>
+              <span id="heroGrade" class="badge" style="background: #fef3c7; color: #92400e; font-size: 11px;">Grade: BPS-19</span>
+              <span id="heroEmpId" class="badge" style="background: #f1f5f9; color: #334155; font-size: 11px; font-family: monospace;">EMP-40182</span>
             </div>
           </div>
         </div>
@@ -163,7 +164,7 @@
     <!-- 2-COLUMN PROFILE & PASSWORD WORKSPACE -->
     <div class="profile-workspace-grid" style="display: grid; grid-template-columns: 1.15fr 1fr; gap: 20px; margin-bottom: 20px;">
       
-      <!-- ==================== LEFT CARD: EMPLOYEE PROFILE DOSSIER ==================== -->
+      <!-- ==================== LEFT CARD: EMPLOYEE PROFILE DOCUMENT ==================== -->
       <div class="card" style="margin-bottom: 0; display: flex; flex-direction: column;">
         <div class="card-header" style="background: linear-gradient(to right, #ffffff, #f8fafc); padding: 13px 18px;">
           <div class="card-title" style="display: flex; align-items: center; gap: 8px;">
@@ -181,10 +182,35 @@
           </div>
 
           <div class="form-grid" style="gap: 12px;">
+            <div class="col-12">
+              <div class="meta-item" style="padding: 10px 12px; display: flex; align-items: center; gap: 14px;">
+                <div id="profPicPreview" class="profile-avatar-circle" style="overflow: hidden;">MA</div>
+                <div>
+                  <div class="meta-label">Profile Picture</div>
+                  <div id="profPicHint" class="meta-value" style="font-size: 12.5px; text-align: left;">Click Edit Profile to change</div>
+                  <input type="file" id="profPicInput" accept="image/*" style="display: none; margin-top: 4px; font-size: 12px;">
+                </div>
+              </div>
+            </div>
+            <div class="col-6">
+              <div class="meta-item" style="padding: 10px 12px;">
+                <div class="meta-label">Employee Name</div>
+                <div id="profNameView" class="meta-value" style="font-size: 13.5px;">Engr. Mukhtar Ahmad</div>
+                <input type="text" id="profNameInput" class="form-control" value="Engr. Mukhtar Ahmad" style="display: none; height: 34px; font-size: 12.5px; margin-top: 4px;">
+              </div>
+            </div>
             <div class="col-6">
               <div class="meta-item" style="padding: 10px 12px;">
                 <div class="meta-label">Employee ID</div>
-                <div class="meta-value" style="font-family: monospace; font-size: 13.5px;">EMP-40182</div>
+                <div id="profEmpIdView" class="meta-value" style="font-family: monospace; font-size: 13.5px;">EMP-40182</div>
+                <input type="text" id="profEmpIdInput" class="form-control" value="EMP-40182" style="display: none; height: 34px; font-size: 12.5px; margin-top: 4px;">
+              </div>
+            </div>
+            <div class="col-6">
+              <div class="meta-item" style="padding: 10px 12px;">
+                <div class="meta-label">Employee Grade</div>
+                <div id="profGradeView" class="meta-value" style="font-size: 13.5px;">BPS-19</div>
+                <input type="text" id="profGradeInput" class="form-control" value="BPS-19" style="display: none; height: 34px; font-size: 12.5px; margin-top: 4px;">
               </div>
             </div>
             <div class="col-6">
@@ -401,9 +427,75 @@
   <script src="../assets/js/app.js?v=7.0"></script>
 
   <script>
+    var PROFILE_FIELDS = ['Name', 'EmpId', 'Grade', 'Email', 'Office', 'Ext'];
+    var profilePic = '';
+
+    function initials(name) {
+      var parts = name.replace(/^Engr\.?\s*/i, '').trim().split(/\s+/);
+      return ((parts[0] || '')[0] || '').toUpperCase() + ((parts[1] || '')[0] || '').toUpperCase();
+    }
+
+    function setAvatar(el) {
+      var name = document.getElementById('profNameView').textContent;
+      el.innerHTML = '';
+      if (profilePic) {
+        var img = document.createElement('img');
+        img.src = profilePic;
+        img.style.cssText = 'width:100%;height:100%;object-fit:cover;';
+        el.appendChild(img);
+      } else {
+        el.textContent = initials(name);
+      }
+    }
+
+    function applyProfileHero() {
+      document.getElementById('heroName').textContent = document.getElementById('profNameView').textContent;
+      document.getElementById('heroEmpId').textContent = document.getElementById('profEmpIdView').textContent;
+      document.getElementById('heroGrade').textContent = 'Grade: ' + document.getElementById('profGradeView').textContent;
+      setAvatar(document.getElementById('heroAvatar'));
+      setAvatar(document.getElementById('profPicPreview'));
+    }
+
+    (function loadProfile() {
+      try {
+        var data = JSON.parse(localStorage.getItem('dcmsProfile') || 'null');
+        if (data) {
+          PROFILE_FIELDS.forEach(function (f) {
+            if (data[f]) {
+              document.getElementById('prof' + f + 'View').textContent = data[f];
+              document.getElementById('prof' + f + 'Input').value = data[f];
+            }
+          });
+          profilePic = data.Pic || '';
+        }
+      } catch (e) {}
+      applyProfileHero();
+    })();
+
+    document.getElementById('profPicInput').addEventListener('change', function () {
+      var file = this.files[0];
+      if (!file || file.type.indexOf('image/') !== 0) return;
+      var reader = new FileReader();
+      reader.onload = function () {
+        var img = new Image();
+        img.onload = function () {
+          var s = 200, c = document.createElement('canvas');
+          c.width = c.height = s;
+          var m = Math.min(img.width, img.height);
+          c.getContext('2d').drawImage(img, (img.width - m) / 2, (img.height - m) / 2, m, m, 0, 0, s, s);
+          profilePic = c.toDataURL('image/jpeg', 0.85);
+          setAvatar(document.getElementById('profPicPreview'));
+        };
+        img.src = reader.result;
+      };
+      reader.readAsDataURL(file);
+    });
+
     function toggleProfileEdit() {
       var isEditing = document.getElementById('profileEditActions').style.display === 'flex';
-      var fields = ['Email', 'Office', 'Ext'];
+      var fields = PROFILE_FIELDS;
+      document.getElementById('profPicInput').style.display = isEditing ? 'none' : 'block';
+      document.getElementById('profPicHint').style.display = isEditing ? '' : 'none';
       fields.forEach(function (f) {
         document.getElementById('prof' + f + 'View').style.display = isEditing ? '' : 'none';
         document.getElementById('prof' + f + 'Input').style.display = isEditing ? 'none' : 'block';
@@ -413,10 +505,15 @@
     }
 
     function saveProfileEdits() {
-      ['Email', 'Office', 'Ext'].forEach(function (f) {
+      var data = {};
+      PROFILE_FIELDS.forEach(function (f) {
         var val = document.getElementById('prof' + f + 'Input').value.trim();
         if (val) document.getElementById('prof' + f + 'View').textContent = val;
+        data[f] = document.getElementById('prof' + f + 'View').textContent;
       });
+      data.Pic = profilePic;
+      try { localStorage.setItem('dcmsProfile', JSON.stringify(data)); } catch (e) {}
+      applyProfileHero();
       toggleProfileEdit();
       var toast = document.getElementById('profileSaveToast');
       if (toast) {

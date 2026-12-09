@@ -1613,7 +1613,7 @@ body:has(.login-wrapper) {
 }
 
 /* --- 14. DOCUMENT DETAILS VIEW & ATTACHMENT CARDS --- */
-.meta-dossier-grid {
+.meta-document-grid {
   display: grid;
   grid-template-columns: repeat(12, 1fr);
   gap: 16px;
@@ -2032,7 +2032,7 @@ body:has(.login-wrapper) {
   }
 }
 
-/* --- 17. EXECUTIVE DOCUMENT DOSSIER REPORT STYLES (CEO PRESENTATION READY) --- */
+/* --- 17. EXECUTIVE DOCUMENT DOCUMENT REPORT STYLES (CEO PRESENTATION READY) --- */
 .executive-sheet {
   background: var(--white);
   border: 1px solid #cbd5e1;
@@ -2103,7 +2103,7 @@ body:has(.login-wrapper) {
   gap: 6px;
 }
 
-.executive-dossier-tag {
+.executive-document-tag {
   display: inline-flex;
   align-items: center;
   gap: 6px;
@@ -2420,7 +2420,7 @@ body:has(.login-wrapper) {
     width: 100% !important;
   }
 
-  /* ==================== 1. EXECUTIVE COMPANY DOSSIER PRINT STYLES ==================== */
+  /* ==================== 1. EXECUTIVE COMPANY DOCUMENT PRINT STYLES ==================== */
   .executive-sheet {
     border: none !important;
     box-shadow: none !important;
@@ -2490,7 +2490,7 @@ body:has(.login-wrapper) {
     margin-left: auto !important;
   }
 
-  .executive-dossier-tag {
+  .executive-document-tag {
     background: #f1f5f9 !important;
     border: 1px solid #cbd5e1 !important;
     color: #0f172a !important;

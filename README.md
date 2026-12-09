@@ -1,6 +1,6 @@
 # Digital Correspondence Management System (DCMS)
 
-A modern, responsive **Digital Correspondence Management System (DCMS)** built for **National Engineering Services Pakistan (Pvt.) Limited (NESPAK) — Islamabad Office** to manage incoming and outgoing official correspondence, dispatch numbers, document archiving, multi-attachment tracking, and A4 print-ready dossiers.
+A modern, responsive **Digital Correspondence Management System (DCMS)** built for **National Engineering Services Pakistan (Pvt.) Limited (NESPAK) — Islamabad Office** to manage incoming and outgoing official correspondence, dispatch numbers, document archiving, multi-attachment tracking, and A4 print-ready documents.
 
 **Live Demo:** [https://dcms-sepia.vercel.app](https://dcms-sepia.vercel.app)
 
@@ -15,7 +15,7 @@ A modern, responsive **Digital Correspondence Management System (DCMS)** built f
   - Visual `Document From` &rarr; `Document To` routing card with `From Place`, `To Place`, and `Incoming` / `Outgoing` direction pill.
   - Full `Subject`, `Sub-Subject`, `Keywords / Correspondence Text`, `Contracts Documents`, and prominent **Official PDF Document** viewer link.
   - **Attached Images Information** table with thumbnails, `Sort ID`, and high-resolution screen previews.
-  - **1-Page A4 Print Dossier (`Ctrl + P`):** Automatically hides web navigation, buttons, and heavy image previews while printing a clean, executive-ready correspondence summary with attached file references.
+  - **1-Page A4 Print Document (`Ctrl + P`):** Automatically hides web navigation, buttons, and heavy image previews while printing a clean, executive-ready correspondence summary with attached file references.
 - **Add & Edit Documents (`PM/add_document.html`, `PM/edit_document.html`):** Full metadata forms with live draft summary slip, multi-image upload dropzone, and optional multi-page PDF attachment support.
 - **Search & Reports (`PM/view_search.html`, `PM/view_all_documents.html`, `PM/view_incoming_documents.html`, `PM/view_dispatch_report.html`):** Filter correspondence by Reference No., Job No., Delivery Direction, Section/Discipline, Project Manager, or Keyword.
 - **Admin Module (`admin/`):** Manage Jobs (`add_job.html`, `view_jobs.html`) and Users (`add_user.html`, `view_users.html`).

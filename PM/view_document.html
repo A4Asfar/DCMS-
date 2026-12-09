@@ -79,7 +79,7 @@
             <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
             <rect x="6" y="14" width="12" height="8"></rect>
           </svg>
-          Print Official Dossier
+          Print Official Document
         </button>
         <a href="../DBDocs/sample_attachment.pdf" target="_blank" class="btn btn-secondary btn-sm">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -89,7 +89,7 @@
           </svg>
           Official PDF
         </a>
-        <a href="edit_document.html" id="editDossierBtn" class="btn btn-secondary btn-sm">
+        <a href="edit_document.html" id="editDocumentBtn" class="btn btn-secondary btn-sm">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <path d="M12 20h9"></path>
             <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
@@ -100,7 +100,7 @@
       </div>
     </div>
 
-    <!-- ==================== EXECUTIVE OFFICIAL DOSSIER SHEET (CEO READY) ==================== -->
+    <!-- ==================== EXECUTIVE OFFICIAL DOCUMENT SHEET (CEO READY) ==================== -->
     <div class="executive-sheet">
       
       <!-- 1. Formal Letterhead Header -->
@@ -132,23 +132,23 @@
         <div>
           <div class="executive-ref-title">Official Document Reference Number</div>
           <div class="executive-ref-code">
-            <span id="dossierHeroRef">156/321/JZ/01/056</span>
+            <span id="documentHeroRef">156/321/JZ/01/056</span>
           </div>
         </div>
 
         <div class="executive-badges-group">
           <div style="text-align: right; margin-right: 14px;">
             <div style="font-size: 10.5px; font-weight: 700; text-transform: uppercase; color: var(--slate-500); letter-spacing: 0.5px;">Job No.</div>
-            <div id="dossierHeroJob" style="font-size: 15px; font-weight: 800; color: var(--navy);">99</div>
+            <div id="documentHeroJob" style="font-size: 15px; font-weight: 800; color: var(--navy);">99</div>
           </div>
           <div style="text-align: right; border-left: 1px solid #cbd5e1; padding-left: 14px;">
             <div style="font-size: 10.5px; font-weight: 700; text-transform: uppercase; color: var(--slate-500); letter-spacing: 0.5px;">Issue Date</div>
-            <div id="dossierHeroDate" style="font-size: 14px; font-weight: 700; color: #059669;">2026-11-03</div>
+            <div id="documentHeroDate" style="font-size: 14px; font-weight: 700; color: #059669;">2026-11-03</div>
           </div>
         </div>
       </div>
 
-      <!-- 3. Executive Dossier Body -->
+      <!-- 3. Executive Document Body -->
       <div class="executive-content-body">
         
         <!-- 1. Official Transmission Routing Card (From / To with Places) -->
@@ -209,16 +209,16 @@
             <div>
               <div style="font-size: 10.5px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.7px; color: #059669;">Official PDF Document</div>
               <div class="no-print" style="font-size: 13.5px; font-weight: 700; color: var(--navy); margin-top: 1px;">
-                <a id="dossierPdfLink" href="../DBDocs/sample_attachment.pdf" target="_blank" style="color: var(--navy); text-decoration: none;">
+                <a id="documentPdfLink" href="../DBDocs/sample_attachment.pdf" target="_blank" style="color: var(--navy); text-decoration: none;">
                   sample_attachment.pdf
                 </a>
               </div>
-              <span id="dossierPdfPrint" class="print-only" style="display: none; font-size: 9.5pt; font-weight: 700; color: #000000; margin-top: 2px;">
+              <span id="documentPdfPrint" class="print-only" style="display: none; font-size: 9.5pt; font-weight: 700; color: #000000; margin-top: 2px;">
                 sample_attachment.pdf (Attached with this document)
               </span>
             </div>
           </div>
-          <a id="dossierPdfBtn" href="../DBDocs/sample_attachment.pdf" target="_blank" class="btn btn-primary btn-sm no-print" style="padding: 6px 14px; font-size: 12px; font-weight: 600; display: inline-flex; align-items: center; gap: 6px;">
+          <a id="documentPdfBtn" href="../DBDocs/sample_attachment.pdf" target="_blank" class="btn btn-primary btn-sm no-print" style="padding: 6px 14px; font-size: 12px; font-weight: 600; display: inline-flex; align-items: center; gap: 6px;">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
             Open PDF Document
           </a>
@@ -407,7 +407,7 @@
 
       if (delivery) {
         const isOut = delivery.toLowerCase() === 'outgoing';
-        const badge = document.getElementById('dossierBadgeType');
+        const badge = document.getElementById('documentBadgeType');
         if (badge) {
           badge.className = isOut ? 'badge badge-outgoing' : 'badge badge-incoming';
           badge.textContent = (isOut ? 'Outgoing' : 'Incoming') + ' ' + docType;
@@ -420,14 +420,14 @@
       }
 
       const setTxt = (id, val) => { const el = document.getElementById(id); if (el && val) el.textContent = val; };
-      if (ref) { setTxt('dossierHeroRef', ref); setTxt('specRef', ref); }
+      if (ref) { setTxt('documentHeroRef', ref); setTxt('specRef', ref); }
       // Attachment name follows this document's reference number
       if (ref) document.querySelectorAll('.scan-name').forEach(function (el) {
         el.textContent = ref.replace(/[^A-Za-z0-9]+/g, '_') + '_page1.jpg';
       });
-      if (job) { setTxt('dossierHeroJob', job); setTxt('specJob', job); }
-      if (diary) { setTxt('dossierHeroFile', diary); setTxt('specFileNo', diary); }
-      if (date) { setTxt('dossierHeroDate', date); setTxt('specDate', date); }
+      if (job) { setTxt('documentHeroJob', job); setTxt('specJob', job); }
+      if (diary) { setTxt('documentHeroFile', diary); setTxt('specFileNo', diary); }
+      if (date) { setTxt('documentHeroDate', date); setTxt('specDate', date); }
       if (from) { setTxt('routeFromName', from); setTxt('specDocFrom', from); }
       if (to) { setTxt('routeToName', to); setTxt('specDocTo', to); }
       if (subject) { setTxt('briefSubject', 'Subject: ' + subject); }
@@ -454,11 +454,11 @@
         document.querySelectorAll('a[href^="../DBDocs/"][href$=".pdf"]').forEach(function (a) {
           a.setAttribute('href', '../DBDocs/' + encodeURIComponent(pdf));
         });
-        setTxt('dossierPdfLink', pdf);
-        setTxt('dossierPdfPrint', pdf + ' (Attached with this document)');
+        setTxt('documentPdfLink', pdf);
+        setTxt('documentPdfPrint', pdf + ' (Attached with this document)');
       }
 
-      const editBtn = document.getElementById('editDossierBtn');
+      const editBtn = document.getElementById('editDocumentBtn');
       if (editBtn && window.location.search) {
         editBtn.href = 'edit_document.html' + window.location.search + window.location.hash;
       }
@@ -475,9 +475,9 @@
         const pdf = files.find(f => f.type === 'pdf');
         const images = files.filter(f => f.type !== 'pdf');
 
-        const pdfLink = document.getElementById('dossierPdfLink');
-        const pdfBtn = document.getElementById('dossierPdfBtn');
-        const pdfPrint = document.getElementById('dossierPdfPrint');
+        const pdfLink = document.getElementById('documentPdfLink');
+        const pdfBtn = document.getElementById('documentPdfBtn');
+        const pdfPrint = document.getElementById('documentPdfPrint');
         if (pdf) {
           pdfLink.href = pdfBtn.href = window.DCMS.fileUrl(pdf);
           pdfLink.textContent = pdf.name;
