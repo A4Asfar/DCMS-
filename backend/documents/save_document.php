@@ -130,12 +130,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $fileFail = $chosen > count($savedFiles) ? '&filefail=1' : '';
 
     if ($delivery === 'Incoming') {
-        header("Location: view_incoming_documents.html?saved=1$fileFail");
+        header("Location: ../../PM/view_incoming_documents.html?saved=1$fileFail");
     } else {
-        header("Location: view_all_documents.html?saved=1$fileFail");
+        header("Location: ../../PM/view_all_documents.html?saved=1$fileFail");
     }
     exit;
 }
 
-header("Location: view_all_documents.html");
+header("Location: ../../PM/view_all_documents.html");
 exit;

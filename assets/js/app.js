@@ -7,7 +7,7 @@
 // Shared helpers (also used by the inline page scripts)
 window.DCMS = {
   // Relative path, so the app also works when served from a subfolder
-  API_URL: '../api/get_dispatches.php',
+  API_URL: '../backend/api/get_dispatches.php',
 
   escape: function (value) {
     return String(value == null ? '' : value).replace(/[&<>"']/g, function (c) {
@@ -25,9 +25,24 @@ window.DCMS = {
     }
   },
 
+  // Saved record by id (null when it is a sample record or cannot be loaded)
+  loadRecord: function (id) {
+    if (!id) return Promise.resolve(null);
+    return fetch(window.DCMS.API_URL)
+      .then(function (res) { return res.json(); })
+      .then(function (data) {
+        return (data.dispatches || []).find(function (d) { return d.id === id; }) || null;
+      })
+      .catch(function () { return null; });
+  },
+
+  // Link to an uploaded attachment (pages live in PM/)
+  fileUrl: function (f) { return '../backend/uploads/' + encodeURIComponent(f.file); },
+
   // "?..." part of a view / edit link for a saved record
   recordQuery: function (item) {
     var query = new URLSearchParams({
+      id: item.id || '',
       ref: item.ref_no || '',
       delivery: item.delivery || 'Outgoing',
       type: item.type || '',
@@ -967,8 +982,20 @@ document.addEventListener('submit', function (e) {
         : (record.delivery === 'Incoming' ? 'view_incoming_documents.html' : 'view_all_documents.html') + '?saved=1';
     } else if (action === 'update_document.php') {
       var r = buildRecord(data, 'doc_');
+      var editedAt = saved.findIndex(function (d) { return d.id === data.get('id'); });
+      if (editedAt > -1) {
+        // A saved record keeps its id, number and attachments; only the edited values change
+        var old = saved[editedAt];
+        r = Object.assign({}, old, r, { id: old.id, dispatch_no: old.dispatch_no, files: old.files });
+        saved[editedAt] = r;
+        try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch (err) {
+          e.preventDefault();
+          window.DCMS.showResult(false, 'The record could not be saved in this browser.');
+          return;
+        }
+      }
       target = 'view_document.html?' + new URLSearchParams({
-        updated: '1', ref: r.ref_no, job: r.job_no, diary: r.file_no, type: r.type, delivery: r.delivery,
+        updated: '1', id: editedAt > -1 ? r.id : '', ref: r.ref_no, job: r.job_no, diary: r.file_no, type: r.type, delivery: r.delivery,
         from: r.doc_from, from_place: r.from_place, to: r.doc_to, to_place: r.to_place,
         contracts: data.get('contracts') || '', confidential: data.get('confidential') || '',
         subject: r.subject, sub_subject: r.sub_subject, date: r.date

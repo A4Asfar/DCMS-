@@ -26,32 +26,28 @@ A modern, responsive **Digital Correspondence Management System (DCMS)** built f
 
 ```text
 DMS2/
-├── index.html                    # Entry redirect to login.html
-├── login.html                    # Branded DCMS login portal
-├── login_process.php             # Local PHP login handler
-├── vercel.json                   # Vercel static deployment config
+├── index.html                 # Entry redirect to login.html
+├── login.html                 # Branded login portal
+├── vercel.json                # Vercel static deployment config
+├── PM/                        # Frontend: correspondence & dispatch screens
+├── admin/                     # Frontend: job & user management screens
 ├── assets/
-│   ├── css/main.css              # Unified UI & A4 @media print stylesheet
+│   ├── css/main.css           # Unified UI & A4 print stylesheet
 │   └── js/
-│       ├── app.js                # Navigation, form previews & UI helpers
-│       └── mock_records.js       # 32 realistic correspondence records
-├── PM/
-│   ├── dashboard.html            # Project Manager workspace & recent table
-│   ├── add_document.html         # Register new correspondence
-│   ├── edit_document.html        # Edit metadata, replace PDF & attachments
-│   ├── view_document.html        # Dossier view & A4 print layout
-│   ├── view_search.html          # Multi-criteria archive search
-│   ├── view_all_documents.html   # Outgoing correspondence report
-│   ├── view_incoming_documents.html # Incoming correspondence list
-│   ├── view_Dispatch_number.html # Generate dispatch numbers
-│   ├── view_dispatch_report.html # Dispatch reports & filtering
-│   ├── restore_documents.html    # Deleted correspondence recovery
-│   ├── profile.html              # User profile & settings
-│   └── update_document.php       # Local PHP update & file upload handler
-├── admin/                        # Job & user management screens
-├── images/                       # Branded visuals & sample attachments
-└── DBDocs/                       # Attached PDF correspondence files
+│       ├── app.js             # Navigation, form previews, localStorage/API sync
+│       └── mock_records.js    # Sample correspondence records
+├── images/                    # Branding & sample attachment images
+├── DBDocs/                    # Sample / replaced PDF documents
+└── backend/                   # PHP handlers & storage (local prototype)
+    ├── api/get_dispatches.php         # JSON: saved records + next dispatch no.
+    ├── auth/                          # login_process.php, update_password.php
+    ├── documents/                     # save_document, generate_dispatch, update_document
+    ├── admin/                         # save_job.php, save_user.php
+    ├── data/dispatches.json           # JSON mock database
+    └── uploads/                       # Uploaded attachments (git-ignored)
 ```
+
+Frontend pages post to `backend/*` using relative paths (e.g. `../backend/documents/save_document.php`); handlers redirect back to the pages. Auth, job and user handlers are prototype stubs: replace them with real database/session logic.
 
 ---
 

@@ -7,6 +7,6 @@
  */
 
 // If credentials submitted, simulate successful login and route to dashboard:
-header("Location: PM/dashboard.html");
+header("Location: ../../PM/dashboard.html");
 exit;
 ?>

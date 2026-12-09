@@ -97,10 +97,10 @@
     <!-- ========================================================
          DOCUMENT EDIT FORM (DATABASE PRODUCTION READY)
          Point action to your PHP update handler:
-         (e.g., action="update_document.php" or action="edit_document.php")
+         (e.g., action="../backend/documents/update_document.php" or action="edit_document.php")
          ======================================================== -->
-    <form id="editForm" name="myform" method="POST" action="update_document.php" enctype="multipart/form-data">
-      <input type="hidden" name="id" value="11086">
+    <form id="editForm" name="myform" method="POST" action="../backend/documents/update_document.php" enctype="multipart/form-data">
+      <input type="hidden" name="id" id="recordId" value="11086">
       <input type="hidden" name="mode" value="edit">
 
       <div class="workspace-layout edit-workspace" style="margin-bottom: 24px;">
@@ -399,13 +399,13 @@ Casting of 41 pour of raft concrete from Grid: C-W/18-19 to 25 is scheduled tomo
                 <span style="display: inline-block; width: 18px; height: 18px; background: #dc2626; color: #fff; font-size: 9px; font-weight: 800; border-radius: 3px; text-align: center; line-height: 18px;">PDF</span>
                 Official PDF Document (Multi-Page Explanation):
               </span>
-              <a href="../DBDocs/12344_sample.pdf" target="_blank" style="color: #2563eb; text-decoration: underline; font-size: 12.5px; font-weight: 600;">
+              <a id="curPdfLink" href="../DBDocs/12344_sample.pdf" target="_blank" style="color: #2563eb; text-decoration: underline; font-size: 12.5px; font-weight: 600;">
                 View Current PDF File &rarr;
               </a>
             </div>
             
             <div style="font-size: 12px; color: var(--slate-600); margin-bottom: 10px;">
-              Current File: <strong>12344_sample.pdf</strong> (Multi-page document attached with this record)
+              <span id="curPdfText">Current File: <strong>12344_sample.pdf</strong> (Multi-page document attached with this record)</span>
             </div>
 
             <div>
@@ -419,7 +419,7 @@ Casting of 41 pour of raft concrete from Grid: C-W/18-19 to 25 is scheduled tomo
           <div style="margin-bottom: 18px;">
             <div style="font-weight: 700; font-size: 13.5px; color: var(--navy); margin-bottom: 10px; display: flex; align-items: center; justify-content: space-between;">
               <span>Existing Attached Images:</span>
-              <span class="badge badge-incoming">2 Files</span>
+              <span class="badge badge-incoming" id="existingImgCount">2 Files</span>
             </div>
 
             <div class="table-responsive" style="border: 1px solid #cbd5e1; border-radius: 8px; overflow: hidden;">
@@ -432,7 +432,7 @@ Casting of 41 pour of raft concrete from Grid: C-W/18-19 to 25 is scheduled tomo
                     <th style="width: 100px; text-align: center;">Delete</th>
                   </tr>
                 </thead>
-                <tbody>
+                <tbody id="existingImgBody">
                   <tr>
                     <td style="text-align: center; font-weight: 700;">1</td>
                     <td>
@@ -557,6 +557,59 @@ Casting of 41 pour of raft concrete from Grid: C-W/18-19 to 25 is scheduled tomo
         const parts = p.get('date').split('-');
         if (parts.length === 3) { setVal('year', parts[0]); setVal('month', parts[1]); setVal('day', parts[2]); }
       }
+    })();
+
+    // A saved record: load every value and its attachments from storage, so edits are really saved
+    (function () {
+      const rid = new URLSearchParams(window.location.search).get('id');
+      if (!rid) return;
+      document.getElementById('recordId').value = rid;
+      const esc = window.DCMS.escape;
+      window.DCMS.loadRecord(rid).then(function (rec) {
+        if (!rec) return;
+        const set = (id, val) => { const el = document.getElementById(id); if (el && val !== undefined && val !== '') el.value = val; };
+        set('ref_no', rec.ref_no); set('job_no', rec.job_no); set('File_No', rec.file_no || rec.dispatch_no);
+        set('type', rec.type); set('Delivery', rec.delivery); set('access', rec.access);
+        set('doc_from', rec.doc_from || rec.issued_by); set('from_place', rec.from_place);
+        set('doc_to', rec.doc_to); set('to_place', rec.to_place);
+        set('contracts', rec.contracts === '1' ? '1' : '0');
+        set('confidential', rec.confidential === 'confidential' ? '1' : '0');
+        set('subject', rec.subject); set('sub_subject', rec.sub_subject); set('keywords', rec.keywords);
+        const d = (rec.date || '').split('-');
+        if (d.length === 3) { set('year', d[0]); set('month', d[1]); set('day', d[2]); }
+        document.getElementById('headingRef').textContent = rec.ref_no || '';
+        document.querySelectorAll('#editForm input, #editForm select, #editForm textarea').forEach(function (el) {
+          el.dispatchEvent(new Event('input', { bubbles: true }));
+          el.dispatchEvent(new Event('change', { bubbles: true }));
+        });
+
+        const files = rec.files || [];
+        const pdf = files.find(f => f.type === 'pdf');
+        const link = document.getElementById('curPdfLink');
+        if (pdf) {
+          link.href = window.DCMS.fileUrl(pdf);
+          document.getElementById('curPdfText').innerHTML = 'Current File: <strong>' + esc(pdf.name) + '</strong>';
+        } else {
+          link.style.display = 'none';
+          document.getElementById('curPdfText').textContent = 'No PDF is attached to this record.';
+        }
+        const images = files.filter(f => f.type !== 'pdf');
+        document.getElementById('existingImgCount').textContent = images.length + (images.length === 1 ? ' File' : ' Files');
+        document.getElementById('existingImgBody').innerHTML = images.length ? images.map(function (f, i) {
+          const url = esc(window.DCMS.fileUrl(f));
+          return '<tr><td style="text-align: center; font-weight: 700;">' + (i + 1) + '</td><td>' +
+            '<div style="display: flex; align-items: center; gap: 10px;">' +
+            '<a href="' + url + '" target="_blank" style="display: block; width: 40px; height: 40px; border-radius: 4px; overflow: hidden; border: 1px solid #cbd5e1;">' +
+            '<img src="' + url + '" alt="" style="width: 100%; height: 100%; object-fit: cover;"></a>' +
+            '<strong style="color: var(--navy); font-size: 12.5px;">' + esc(f.name) + '</strong></div></td>' +
+            '<td style="text-align: center;"><label style="margin: 0; cursor: pointer;">' +
+            '<input type="checkbox" name="delete_file[]" value="' + esc(f.file) + '" style="width: 16px; height: 16px;"></label></td></tr>';
+        }).join('') : '<tr><td colspan="3" style="text-align: center; color: var(--slate-500); padding: 14px;">No images attached. Use the box below to add some.</td></tr>';
+        // Sort ID is not stored for saved records
+        document.querySelectorAll('#editForm th').forEach(function (th) {
+          if (/Sort ID/.test(th.textContent)) th.remove();
+        });
+      });
     })();
   </script>
 

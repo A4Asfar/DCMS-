@@ -167,7 +167,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $fileFail = $chosen > count($savedFiles) ? '&filefail=1' : '';
 
     // Redirect with issued details
-    $redirectUrl = 'view_Dispatch_number.html?issued=' . urlencode($dispatchNumber) 
+    $redirectUrl = '../../PM/view_Dispatch_number.html?issued=' . urlencode($dispatchNumber) 
                  . '&ref=' . urlencode($newEntry['ref_no'])
                  . '&status=success'
                  . ($updated ? '&updated=1' : '')
@@ -177,5 +177,5 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 }
 
 // Fallback redirect
-header("Location: view_Dispatch_number.html");
+header("Location: ../../PM/view_Dispatch_number.html");
 exit;
