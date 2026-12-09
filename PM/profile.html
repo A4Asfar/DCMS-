@@ -484,7 +484,12 @@
           var m = Math.min(img.width, img.height);
           c.getContext('2d').drawImage(img, (img.width - m) / 2, (img.height - m) / 2, m, m, 0, 0, s, s);
           profilePic = c.toDataURL('image/jpeg', 0.85);
-          setAvatar(document.getElementById('profPicPreview'));
+          try {
+            var saved = JSON.parse(localStorage.getItem('dcmsProfile') || '{}');
+            saved.Pic = profilePic;
+            localStorage.setItem('dcmsProfile', JSON.stringify(saved));
+          } catch (e) {}
+          applyProfileHero();
         };
         img.src = reader.result;
       };
