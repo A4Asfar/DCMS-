@@ -2949,3 +2949,30 @@ body:has(.login-wrapper) {
   }
   .login-container .login-body { position: relative; z-index: 1; box-shadow: 0 26px 60px rgba(0, 0, 0, 0.5); }
 }
+
+/* ===== Login: slim top header and a lighter tone behind the form card ===== */
+.login-topbar {
+  flex-shrink: 0; height: 52px; box-sizing: border-box; padding: 0 22px; display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  background: linear-gradient(90deg, #022c1e 0%, #065f46 100%); color: #ffffff; border-bottom: 2px solid rgba(253, 230, 138, 0.55);
+  position: relative; z-index: 3;
+}
+.login-topbar-brand { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.login-topbar-logo { background: #ffffff; border-radius: 8px; padding: 3px 8px; display: flex; align-items: center; flex-shrink: 0; }
+.login-topbar-logo img { height: 28px; width: auto; display: block; }
+.login-topbar-title { font-size: 14px; font-weight: 600; letter-spacing: 0.4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.login-topbar-title b { color: #fde68a; font-weight: 800; }
+.login-topbar-office { font-size: 12.5px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; color: #d1fae5; white-space: nowrap; }
+@media (max-width: 640px) {
+  .login-topbar { padding: 0 12px; height: 48px; }
+  .login-topbar-title { font-size: 12px; }
+  .login-topbar-office { display: none; }
+}
+@media (min-width: 901px) {
+  .login-container::before { filter: blur(20px) brightness(0.85) saturate(1.1); }
+  .login-container::after { background: linear-gradient(160deg, rgba(16, 140, 96, 0.38), rgba(6, 78, 59, 0.45)); }
+}
+@media (max-width: 900px) {
+  .login-split-screen { min-height: calc(100vh - 52px); }
+  .login-container { min-height: calc(100vh - 52px); }
+}
+@media (max-width: 480px) { .login-topbar-title .t-full { display: none; } .login-topbar-title b { font-size: 15px; } }
