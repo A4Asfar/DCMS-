@@ -2916,3 +2916,16 @@ body:has(.login-wrapper) {
 }
 .login-badge, .login-day, .login-quote { z-index: 1; }
 .login-quote { background: none; }
+
+/* Login right panel: Quaid-i-Azam portrait in a framed card (replaces full-bleed photo) */
+.login-right-visual::after { display: none; }
+.login-right-visual .login-quaid-img {
+  position: absolute; inset: auto; right: 6%; top: 50%; transform: translateY(-46%);
+  width: auto; height: min(66vh, 640px); max-width: 44%; aspect-ratio: 480 / 590; object-fit: cover; object-position: top center;
+  border: 6px solid #fdf3c4; border-radius: 6px; background: #e8e8e6;
+  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.5), 0 0 0 2px rgba(201, 162, 39, 0.8);
+  z-index: 1; opacity: 1;
+}
+.login-quote { background: linear-gradient(to top, rgba(2, 30, 20, 0.55), rgba(2, 30, 20, 0)); }
+.login-quote-text { max-width: 55%; }
+.login-right-visual .login-quaid-img { aspect-ratio: 452 / 590; object-position: left top; }
