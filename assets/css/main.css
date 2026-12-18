@@ -2816,8 +2816,13 @@ body:has(.login-wrapper) {
 .login-right-visual {
   position: relative; display: block; overflow: hidden; box-sizing: border-box;
   background:
-    radial-gradient(circle at 30% 35%, rgba(16, 185, 129, 0.32) 0%, rgba(2, 44, 30, 0) 55%),
-    linear-gradient(135deg, #022c1e 0%, #064e3b 42%, #0b5d44 68%, #9a8a2a 100%);
+    radial-gradient(ellipse 55% 50% at 50% 42%, rgba(253, 243, 196, 0.20) 0%, rgba(253, 243, 196, 0) 70%),
+    radial-gradient(ellipse at 50% 120%, rgba(0, 0, 0, 0.55) 0%, rgba(0, 0, 0, 0) 60%),
+    linear-gradient(160deg, #021f15 0%, #04372a 40%, #06503a 70%, #0a3d2c 100%);
+}
+.login-right-visual::before {
+  content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none; opacity: 0.07;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 400'%3E%3Cpath fill='white' fill-rule='evenodd' d='M260 40a170 170 0 1 0 0 320a140 140 0 1 1 0-320z'/%3E%3Cpath fill='white' d='M300 140l12 36h38l-31 23 12 37-31-23-31 23 12-37-31-23h38z'/%3E%3C/svg%3E") no-repeat -8% 112% / 70% auto;
 }
 /* Login right panel: Christmas lights, greeting and snow */
 .xmas-lights {
