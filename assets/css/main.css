@@ -2905,3 +2905,7 @@ body:has(.login-wrapper) {
 .login-body .form-group { margin-bottom: 14px !important; }
 .login-body .form-control { height: 40px; }
 .login-body .login-btn { height: 42px; }
+
+/* Login: round NESPAK badge in the form card */
+.card-badge { position: relative; width: 88px; height: 88px; margin: 0 auto 8px auto; filter: drop-shadow(0 4px 10px rgba(6, 95, 70, 0.25)); }
+.card-badge img { position: absolute; top: 50%; left: 50%; width: 52%; height: auto; transform: translate(-50%, -50%); object-fit: contain; }
