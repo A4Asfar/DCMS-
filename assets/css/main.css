@@ -3156,3 +3156,9 @@ body:has(.login-wrapper) {
 .login-right-visual img.lr-poster { opacity: .55; filter: url(#posterSharpen) contrast(1.05) saturate(1.1); }
 
 .login-wrapper .login-header-logo img { transform: none; padding: 6px; box-sizing: border-box; }
+
+/* Login: form side = blurred Quaid picture with the green tint (old look) */
+@media (min-width: 901px) {
+  .login-container::before { background-image: url("../../images/quaid-poster.png"); background-size: cover; background-position: 38% 30%; filter: blur(14px) brightness(.9) saturate(1.15); }
+  .login-container::after { opacity: 1; background: linear-gradient(160deg, rgba(16,140,96,.38), rgba(6,78,59,.42)); }
+}
