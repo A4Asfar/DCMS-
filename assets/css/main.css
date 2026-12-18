@@ -3180,3 +3180,15 @@ body:has(.login-wrapper) {
 @media (min-width: 901px) {
   .login-container::before { background-image: radial-gradient(rgba(255,255,255,.35) 1px, transparent 1px), linear-gradient(160deg, #d9f5e6, #a7e3c4); background-size: 22px 22px, cover; }
 }
+
+/* Login: nicer green form-side background */
+@media (min-width: 901px) {
+  .login-container::before {
+    background-image:
+      radial-gradient(circle at 12% 12%, rgba(255,255,255,.75), transparent 38%),
+      radial-gradient(circle at 92% 88%, rgba(16,185,129,.45), transparent 48%),
+      radial-gradient(circle at 80% 15%, rgba(110,231,183,.5), transparent 36%),
+      linear-gradient(145deg, #e9fbf2 0%, #bdeed6 48%, #86d8b2 100%);
+    background-size: cover; filter: none;
+  }
+}
