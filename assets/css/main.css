@@ -3120,3 +3120,10 @@ body:has(.login-wrapper) {
   .login-container::before { background-image: linear-gradient(160deg, rgba(236,253,245,.18), rgba(167,243,208,.10)), url("../../images/nespak-building.png"); background-size: cover; background-position: 50% 40%; filter: blur(1.5px) saturate(1.05); }
   .login-container::after { opacity: 0; background: none; }
 }
+
+/* Login: form side back to the Quaid-e-Azam picture; NESPAK building is a watermark on the poster */
+@media (min-width: 901px) {
+  .login-container::before { background-image: linear-gradient(160deg, rgba(236,253,245,.42), rgba(167,243,208,.32)), url("../../images/quaid-poster.png"); background-size: cover; background-position: 38% 30%; filter: blur(9px) brightness(1.02) saturate(1.1); }
+  .login-container::after { opacity: 0; background: none; }
+}
+.login-right-visual .poster-watermark { position: absolute; inset: 0; z-index: 0; pointer-events: none; background: url("../../images/nespak-building.png") center/cover no-repeat; opacity: .4; mix-blend-mode: overlay; filter: grayscale(1); }
