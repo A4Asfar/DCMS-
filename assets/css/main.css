@@ -3139,3 +3139,14 @@ body:has(.login-wrapper) {
 .login-right-visual { isolation: isolate; }
 .login-right-visual .poster-watermark { z-index: -1; opacity: 1; mix-blend-mode: normal; filter: saturate(1.05) brightness(1.02); background-position: 50% 45%; }
 .login-right-visual img.lr-poster { opacity: .32; filter: url(#posterSharpen) grayscale(.25) contrast(1.05); }
+
+/* Login: DCMS shield logo at the right of the header */
+.login-wrapper .login-header-logo { flex-shrink: 0; width: 88px; height: 88px; margin: 0; background: #fff; border-radius: 14px; border: 2px solid rgba(255,255,255,.7); box-shadow: 0 4px 14px rgba(0,0,0,.25); overflow: hidden; display: flex; align-items: center; justify-content: center; }
+.login-wrapper .login-header-logo img { width: 100%; height: 100%; object-fit: contain; display: block; }
+@media (max-width: 640px) { .login-wrapper .login-header-logo { width: 56px; height: 56px; margin: 0; border-radius: 10px; } }
+@media (min-width: 901px) and (max-height: 780px) { .login-wrapper .login-header-logo { width: 76px; height: 76px; } }
+@media (min-width: 2400px) { .login-wrapper .login-header-logo { width: 120px; height: 120px; } }
+.login-wrapper .login-header-logo { width: 98px; height: 98px; }
+.login-wrapper .login-header-logo img { transform: scale(1.22); }
+@media (max-width: 640px) { .login-wrapper .login-header-logo { width: 60px; height: 60px; } }
+@media (min-width: 901px) and (max-height: 780px) { .login-wrapper .login-header-logo { width: 80px; height: 80px; } }
