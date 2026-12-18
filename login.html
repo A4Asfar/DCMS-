@@ -6,7 +6,7 @@
   <title>Login - NESPAK DCMS (Digital Correspondence Management System)</title>
   
   <!-- Shared Modern Stylesheet with Cache Busting -->
-  <link rel="stylesheet" href="assets/css/main.css?v=11.8">
+  <link rel="stylesheet" href="assets/css/main.css?v=11.9">
 </head>
 <body>
 
@@ -172,12 +172,13 @@
       var ctx = cv.getContext('2d'), flakes = [], W = 0, H = 0;
       function size() { W = cv.width = cv.offsetWidth; H = cv.height = cv.offsetHeight; }
       size(); window.addEventListener('resize', size);
-      for (var n = 0; n < 90; n++) flakes.push({ x: Math.random(), y: Math.random(), r: 2.5 + Math.random() * 3.5, v: 0.4 + Math.random() * 1.1, d: Math.random() * Math.PI * 2, c: ['#a7f3d0', '#6ee7b7', '#34d399', '#bbf7d0'][n % 4] });
+      for (var n = 0; n < 90; n++) flakes.push({ x: Math.random(), y: Math.random(), r: 2.5 + Math.random() * 3.5, v: 0.4 + Math.random() * 1.1, d: Math.random() * Math.PI * 2, a: Math.random() * Math.PI * 2, c: ['#a7f3d0', '#6ee7b7', '#34d399', '#bbf7d0'][n % 4] });
       (function tick() {
         ctx.clearRect(0, 0, W, H);
         flakes.forEach(function (f) {
-          f.y += f.v / H * 0.9; f.d += 0.004;
-          if (f.y > 1) { f.y = 0; f.x = Math.random(); }
+          f.x += Math.cos(f.a) * f.v * 0.5 / W; f.y += Math.sin(f.a) * f.v * 0.5 / H; f.d += 0.004;
+          if (f.y > 1) f.y = 0; else if (f.y < 0) f.y = 1;
+          if (f.x > 1) f.x = 0; else if (f.x < 0) f.x = 1;
           ctx.beginPath();
           ctx.arc(f.x * W + Math.sin(f.d) * 14, f.y * H, f.r, 0, 6.283);
           ctx.fillStyle = f.c;
