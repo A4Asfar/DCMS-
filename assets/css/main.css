@@ -3089,3 +3089,5 @@ body:has(.login-wrapper) {
 
 .login-wrapper .dms-banner-tag { width: 164px !important; height: 86px !important; }
 @media (max-width: 640px) { .login-wrapper .dms-banner-tag { width: 100px !important; height: 54px !important; } }
+
+.login-header h2 .ver-tag { font-size: .5em; color: #047857; border-color: #6ee7b7; background: #ecfdf5; opacity: 1; }
