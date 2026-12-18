@@ -6,7 +6,7 @@
   <title>Login - NESPAK DCMS (Digital Correspondence Management System)</title>
   
   <!-- Shared Modern Stylesheet with Cache Busting -->
-  <link rel="stylesheet" href="assets/css/main.css?v=12.1">
+  <link rel="stylesheet" href="assets/css/main.css?v=12.2">
 </head>
 <body>
 
@@ -176,7 +176,7 @@
       (function tick() {
         ctx.clearRect(0, 0, W, H);
         flakes.forEach(function (f) {
-          f.x += Math.cos(f.a) * f.v * 0.5 / W; f.y += Math.sin(f.a) * f.v * 0.5 / H; f.d += 0.004;
+          f.x += Math.cos(f.a) * f.v * 0.28 / W; f.y += Math.sin(f.a) * f.v * 0.28 / H; f.d += 0.004;
           if (f.y > 1 || f.x > 1 || f.x < 0) {
             var cs = Math.cos(f.a);
             if (cs > 0.1 && Math.random() < 0.5) { f.x = 0; f.y = Math.random() * 0.6; }
