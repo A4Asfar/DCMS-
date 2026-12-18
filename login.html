@@ -6,14 +6,11 @@
   <title>Login - NESPAK DCMS (Digital Correspondence Management System)</title>
   
   <!-- Shared Modern Stylesheet with Cache Busting -->
-  <link rel="stylesheet" href="assets/css/main.css?v=8.5">
+  <link rel="stylesheet" href="assets/css/main.css?v=8.6">
 </head>
 <body>
 
   <div class="login-wrapper">
-    <!-- ==================== TOP BANNER ==================== -->
-    <div class="top-banner-bar" style="min-height: 44px; padding: 0;"></div>
-
     <div class="login-split-screen">
 
       <!-- Left Side: Login Panel -->
@@ -136,7 +133,7 @@
       for (var i = 0; i < 28; i++) {
         var b = document.createElement('span');
         b.style.background = colors[i % colors.length];
-        b.style.animationDelay = (i % 6) * 0.35 + 's';
+        b.style.animationDelay = (i % 6) * 0.8 + 's';
         lights.appendChild(b);
       }
       var cv = document.getElementById('snowCanvas');
@@ -149,7 +146,7 @@
         ctx.clearRect(0, 0, W, H);
         ctx.fillStyle = 'rgba(255,255,255,0.85)';
         flakes.forEach(function (f) {
-          f.y += f.v / H * 2; f.d += 0.01;
+          f.y += f.v / H * 0.9; f.d += 0.004;
           if (f.y > 1) { f.y = 0; f.x = Math.random(); }
           ctx.beginPath();
           ctx.arc(f.x * W + Math.sin(f.d) * 14, f.y * H, f.r, 0, 6.283);
