@@ -3096,3 +3096,9 @@ body:has(.login-wrapper) {
 
 /* Login: emblem on the right, text on the left */
 @media (min-width: 901px) { .lr-info { flex-direction: row-reverse; } .lr-info .lr-text { text-align: right; } }
+
+/* Login: NESPAK building as a soft watermark behind the form card (desktop) */
+@media (min-width: 901px) {
+  .login-container::before { background-image: url("../../images/nespak-building.png"); background-size: cover; background-position: center; filter: blur(2px) saturate(.9) brightness(1.05); }
+  .login-container::after { background: linear-gradient(160deg, rgba(236,253,245,.78), rgba(209,250,229,.7)); }
+}
