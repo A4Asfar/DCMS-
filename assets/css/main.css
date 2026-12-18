@@ -2896,3 +2896,27 @@ body:has(.login-wrapper) {
 /* Login: slightly wider card and a soft green left side so there is no empty white gap */
 .login-body { max-width: 480px; padding: 30px 40px; }
 .login-container { background: linear-gradient(160deg, #d1fae5 0%, #ecfdf5 45%, #f0fdf9 100%); border-right: none; }
+
+/* ===== Login layout: centered card over a softly blurred poster ===== */
+.login-split-screen { display: block; position: relative; }
+.login-right-visual { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; }
+.login-right-visual img.lr-poster {
+  filter: blur(9px) brightness(0.62) saturate(1.1); transform: scale(1.06); object-position: 38% 30%;
+}
+.login-right-visual::after {
+  background: linear-gradient(160deg, rgba(4, 70, 50, 0.55) 0%, rgba(2, 44, 30, 0.45) 55%, rgba(2, 30, 20, 0.8) 100%);
+}
+.xmas-lights, .xmas-greeting { display: none; }
+.login-container {
+  position: relative; z-index: 1; background: transparent; border: none; width: 100%; height: 100%;
+  padding: 16px 24px 96px 24px; box-sizing: border-box;
+}
+.login-body { max-width: 440px; box-shadow: 0 28px 70px rgba(0, 0, 0, 0.45); border: 1px solid rgba(255, 255, 255, 0.5); }
+.lr-content { justify-content: flex-end; align-items: center; padding: 0 5% 14px; }
+.lr-info { width: auto; justify-content: center; gap: 14px; }
+.lr-info .login-badge { width: 54px; }
+.lr-info .lr-text, .lr-text { text-align: left; }
+.lr-text .login-day-title { font-size: 13px; letter-spacing: 2px; }
+.lr-text .login-day-date { font-size: 18px; margin-bottom: 2px; }
+.lr-text .login-quote-text { font-size: 12px; }
+.lr-text .login-quote-by { display: inline; margin-left: 4px; font-size: 11px; }
