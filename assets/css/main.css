@@ -2995,3 +2995,4 @@ body:has(.login-wrapper) {
   .login-container { min-height: calc(100vh - 56px); }
 }
 .login-topbar-title { text-transform: uppercase; letter-spacing: 0.8px; font-weight: 700; }
+.login-office-note { text-align: center; margin-top: 14px; padding-top: 12px; border-top: 1px solid #e2e8f0; font-size: 13px; font-weight: 600; letter-spacing: 0.3px; color: #059669; }
