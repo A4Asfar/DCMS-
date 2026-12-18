@@ -3198,3 +3198,8 @@ body:has(.login-wrapper) {
 .login-wrapper .login-header-logo img { padding: 0; filter: drop-shadow(0 3px 6px rgba(0,0,0,.25)); }
 @media (max-width: 640px) { .login-wrapper .login-header-logo { width: 62px; height: 58px; } }
 @media (min-width: 901px) and (max-height: 780px) { .login-wrapper .login-header-logo { width: 84px; height: 78px; } }
+
+/* Shared banner: animated DCMS logo on the left, no white box */
+.dms-banner-brand .login-header-logo { flex-shrink: 0; width: 104px; height: 96px; margin: 0; background: transparent; border: 0; box-shadow: none; display: flex; align-items: center; justify-content: center; }
+.dms-banner-brand .login-header-logo img { width: 100%; height: 100%; object-fit: contain; display: block; filter: drop-shadow(0 3px 6px rgba(0,0,0,.25)); }
+@media (max-width: 640px) { .dms-banner-brand .login-header-logo { width: 62px; height: 58px; } }
