@@ -3162,3 +3162,9 @@ body:has(.login-wrapper) {
   .login-container::before { background-image: url("../../images/quaid-poster.png"); background-size: cover; background-position: 38% 30%; filter: blur(14px) brightness(.9) saturate(1.15); }
   .login-container::after { opacity: 1; background: linear-gradient(160deg, rgba(16,140,96,.38), rgba(6,78,59,.42)); }
 }
+
+/* Login: form side = plain green gradient, no picture */
+@media (min-width: 901px) {
+  .login-container::before { background-image: radial-gradient(circle at 20% 15%, rgba(52,211,153,.55), transparent 55%), radial-gradient(circle at 85% 90%, rgba(5,150,105,.6), transparent 55%), linear-gradient(160deg, #0d9a6a, #065f46); filter: none; }
+  .login-container::after { background: none; opacity: 0; }
+}
