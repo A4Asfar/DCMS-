@@ -3054,3 +3054,29 @@ body:has(.login-wrapper) {
 .login-wrapper .dms-banner-tag { width: 150px !important; height: 78px !important; }
 .login-wrapper .dms-banner-title { font-size: 24px; }
 @media (max-width: 640px) { .login-wrapper .top-banner-bar { padding: 12px 0; } .login-wrapper .dms-banner-tag { width: 96px !important; height: 52px !important; } .login-wrapper .dms-banner-title { font-size: 13.5px; } }
+
+/* Login: laptop / desktop responsiveness (screen height and very wide screens) */
+@media (min-width: 901px) and (max-height: 780px) {
+  .login-wrapper .top-banner-bar { padding: 12px 0; }
+  .login-wrapper .dms-banner-tag { width: 122px !important; height: 64px !important; }
+  .login-wrapper .dms-banner-title { font-size: 20px; }
+  .login-wrapper .login-body { zoom: .9; }
+  .login-wrapper .xmas-greeting { transform: scale(.85); transform-origin: top right; }
+}
+@media (min-width: 901px) and (max-height: 660px) {
+  .login-wrapper .top-banner-bar { padding: 8px 0; }
+  .login-wrapper .dms-banner-tag { width: 100px !important; height: 52px !important; }
+  .login-wrapper .dms-banner-title { font-size: 17px; }
+  .login-wrapper .login-body { zoom: .78; }
+  .login-wrapper .emblem-plate { width: 100px; height: 112px; }
+}
+@media (min-width: 1800px) {
+  .login-wrapper .dms-banner-inner { max-width: none; padding: 0 48px; }
+  .login-wrapper .login-body { zoom: 1.2; }
+}
+@media (min-width: 2400px) {
+  .login-wrapper .top-banner-bar { padding: 26px 0; }
+  .login-wrapper .dms-banner-title { font-size: 30px; }
+  .login-wrapper .dms-banner-tag { width: 180px !important; height: 94px !important; }
+  .login-wrapper .login-body { zoom: 1.5; }
+}
