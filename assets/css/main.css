@@ -2896,3 +2896,12 @@ body:has(.login-wrapper) {
 /* Login: slightly wider card and a soft green left side so there is no empty white gap */
 .login-body { max-width: 480px; padding: 30px 40px; }
 .login-container { background: linear-gradient(160deg, #d1fae5 0%, #ecfdf5 45%, #f0fdf9 100%); border-right: none; }
+
+/* Login: smaller form card */
+.login-body { max-width: 400px; padding: 22px 32px; }
+.login-header { margin-bottom: 16px; }
+.login-header img { height: 40px !important; margin-bottom: 6px !important; }
+.login-header h2 { font-size: 21px; }
+.login-body .form-group { margin-bottom: 14px !important; }
+.login-body .form-control { height: 40px; }
+.login-body .login-btn { height: 42px; }
