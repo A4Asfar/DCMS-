@@ -3031,3 +3031,12 @@ body:has(.login-wrapper) {
   .login-container::before { filter: blur(9px) brightness(1.02) saturate(1.1); }
   .login-container::after { background: linear-gradient(160deg, rgba(236, 253, 245, 0.42), rgba(167, 243, 208, 0.32)); }
 }
+
+/* Login: Pakistan emblem (with its motto readable) before the poster text */
+.emblem-plate {
+  width: 112px; height: 112px; flex-shrink: 0; border-radius: 50%; background: #fffdf2; border: 3px solid #c9a227;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.4); display: flex; align-items: center; justify-content: center; padding: 10px; box-sizing: border-box;
+}
+.emblem-plate img { width: 100%; height: 100%; object-fit: contain; display: block; }
+.emblem-plate { width: 138px; height: 152px; border-radius: 16px; padding: 8px; }
+@media (max-width: 900px) { .emblem-plate { display: none; } }
