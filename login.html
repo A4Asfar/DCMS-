@@ -6,7 +6,7 @@
   <title>Login - NESPAK DCMS (Digital Correspondence Management System)</title>
   
   <!-- Shared Modern Stylesheet with Cache Busting -->
-  <link rel="stylesheet" href="assets/css/main.css?v=12.2">
+  <link rel="stylesheet" href="assets/css/main.css?v=12.5">
 </head>
 <body>
 
@@ -184,7 +184,7 @@
             else { f.x = Math.random(); f.y = 0; }
           }
           ctx.beginPath();
-          ctx.arc(f.x * W + Math.sin(f.d) * 14, f.y * H, f.r, 0, 6.283);
+          ctx.arc(f.x * W + Math.sin(f.d) * 14, f.y * H, f.r * (W < 600 ? 0.5 : 1), 0, 6.283);
           ctx.fillStyle = f.c;
           ctx.shadowColor = f.c; ctx.shadowBlur = 6;
           ctx.fill();
