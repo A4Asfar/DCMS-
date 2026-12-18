@@ -3040,3 +3040,6 @@ body:has(.login-wrapper) {
 .emblem-plate img { width: 100%; height: 100%; object-fit: contain; display: block; }
 .emblem-plate { width: 138px; height: 152px; border-radius: 16px; padding: 8px; }
 @media (max-width: 900px) { .emblem-plate { display: none; } }
+
+/* Login: no bulb lights on top */
+.login-right-visual .xmas-lights { display: none !important; }
