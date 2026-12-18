@@ -2889,3 +2889,16 @@ body:has(.login-wrapper) {
 .login-day-date { font-size: clamp(26px, 3vw, 46px); font-weight: 900; color: #fde68a; letter-spacing: 2px; line-height: 1.1; }
 .login-quote-motto { display: none; }
 .login-quote { background: linear-gradient(to top, rgba(2, 30, 20, 0.7), rgba(2, 30, 20, 0)); padding-top: 40px; }
+
+/* Login right panel: flow layout so nothing overlaps on short screens */
+.login-right-visual { justify-content: flex-start; padding-top: 46px; box-sizing: border-box; }
+.login-badge { position: relative; top: auto; left: auto; width: clamp(100px, 20vh, 210px); margin: 2vh 0 0 8%; flex-shrink: 0; }
+.login-day { position: relative; top: auto; left: auto; margin: 2vh 0 0 8%; flex-shrink: 0; }
+.login-day-mausoleum { width: clamp(80px, 14vh, 170px); margin-bottom: 8px; }
+.login-day-title { font-size: clamp(16px, 2.8vh, 30px); }
+.login-day-date { font-size: clamp(22px, 4.4vh, 44px); }
+.login-quote { margin-top: auto; padding: 24px 40px 22px 8%; width: 100%; box-sizing: border-box; }
+.login-quote-text { max-width: none; font-size: clamp(16px, 2.8vh, 26px); }
+.xmas-greeting { top: 52px; font-size: clamp(32px, 6vh, 46px); }
+.login-day-mausoleum { height: clamp(80px, 14vh, 170px); aspect-ratio: auto; padding: 0 !important; display: flex; align-items: flex-end; justify-content: center; }
+.login-day-mausoleum svg { width: 88%; height: auto; }
