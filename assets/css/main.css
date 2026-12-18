@@ -3048,3 +3048,9 @@ body:has(.login-wrapper) {
 .login-wrapper .dms-banner-tag { width: 128px !important; height: 66px !important; }
 .login-wrapper .dms-banner-tag img { object-position: 50% 38%; image-rendering: -webkit-optimize-contrast; }
 @media (max-width: 640px) { .login-wrapper .dms-banner-tag { width: 104px !important; height: 54px !important; } }
+
+/* Login: slightly taller header */
+.login-wrapper .top-banner-bar { padding: 20px 0; }
+.login-wrapper .dms-banner-tag { width: 150px !important; height: 78px !important; }
+.login-wrapper .dms-banner-title { font-size: 24px; }
+@media (max-width: 640px) { .login-wrapper .top-banner-bar { padding: 12px 0; } .login-wrapper .dms-banner-tag { width: 96px !important; height: 52px !important; } .login-wrapper .dms-banner-title { font-size: 13.5px; } }
