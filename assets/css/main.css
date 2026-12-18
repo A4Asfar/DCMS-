@@ -3001,3 +3001,4 @@ body:has(.login-wrapper) {
 /* Login: caption (badge, Quaid-i-Azam Day, quote) sits at the bottom right */
 .lr-content { align-items: flex-end; padding: 0 5% 5vh; }
 .lr-info { width: auto; max-width: 100%; }
+.login-badge img.emblem-img { width: 49%; mix-blend-mode: multiply; }
