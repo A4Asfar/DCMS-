@@ -3045,6 +3045,6 @@ body:has(.login-wrapper) {
 .login-right-visual .xmas-lights { display: none !important; }
 
 /* Login: larger laptop logo so its text is clearer */
-.login-wrapper .dms-banner-tag { width: 170px !important; height: 84px !important; }
+.login-wrapper .dms-banner-tag { width: 128px !important; height: 66px !important; }
 .login-wrapper .dms-banner-tag img { object-position: 50% 38%; image-rendering: -webkit-optimize-contrast; }
 @media (max-width: 640px) { .login-wrapper .dms-banner-tag { width: 104px !important; height: 54px !important; } }
