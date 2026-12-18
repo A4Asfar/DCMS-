@@ -6,7 +6,7 @@
   <title>Login - NESPAK DCMS (Digital Correspondence Management System)</title>
   
   <!-- Shared Modern Stylesheet with Cache Busting -->
-  <link rel="stylesheet" href="assets/css/main.css?v=12.0">
+  <link rel="stylesheet" href="assets/css/main.css?v=12.1">
 </head>
 <body>
 
@@ -172,7 +172,7 @@
       var ctx = cv.getContext('2d'), flakes = [], W = 0, H = 0;
       function size() { W = cv.width = cv.offsetWidth; H = cv.height = cv.offsetHeight; }
       size(); window.addEventListener('resize', size);
-      for (var n = 0; n < 90; n++) flakes.push({ x: Math.random(), y: Math.random(), r: 2.5 + Math.random() * 3.5, v: 0.4 + Math.random() * 1.1, d: Math.random() * Math.PI * 2, a: [Math.PI / 2, Math.PI / 4 + Math.random() * 0.3, Math.PI * 0.75 - Math.random() * 0.3][n % 3], c: ['#a7f3d0', '#6ee7b7', '#34d399', '#bbf7d0'][n % 4] });
+      for (var n = 0; n < 90; n++) flakes.push({ x: Math.random(), y: Math.random(), r: 2.5 + Math.random() * 3.5, v: 0.4 + Math.random() * 1.1, d: Math.random() * Math.PI * 2, a: [Math.PI / 2, Math.PI / 4 + Math.random() * 0.3, Math.PI * 0.75 - Math.random() * 0.3][n % 3], c: ['#fde68a', '#fcd34d', '#fef3c7', '#fde68a'][n % 4] });
       (function tick() {
         ctx.clearRect(0, 0, W, H);
         flakes.forEach(function (f) {
