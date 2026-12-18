@@ -3080,3 +3080,7 @@ body:has(.login-wrapper) {
   .login-wrapper .dms-banner-tag { width: 180px !important; height: 94px !important; }
   .login-wrapper .login-body { zoom: 1.5; }
 }
+
+/* Login: slightly larger form badge */
+.card-badge { width: 108px; height: 108px; margin-bottom: 8px; }
+@media (max-width: 900px) { .card-badge { width: 92px; height: 92px; } }
