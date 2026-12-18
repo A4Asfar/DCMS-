@@ -3093,3 +3093,6 @@ body:has(.login-wrapper) {
 .login-header h2 .ver-tag { font-size: .5em; color: #047857; border-color: #6ee7b7; background: #ecfdf5; opacity: 1; }
 
 .login-version { text-align: center; margin-top: 6px; font-size: 11.5px; font-weight: 600; color: #6b7280; letter-spacing: .4px; }
+
+/* Login: emblem on the right, text on the left */
+@media (min-width: 901px) { .lr-info { flex-direction: row-reverse; } .lr-info .lr-text { text-align: right; } }
