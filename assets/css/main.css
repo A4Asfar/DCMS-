@@ -2994,3 +2994,4 @@ body:has(.login-wrapper) {
   .login-split-screen { min-height: calc(100vh - 56px); }
   .login-container { min-height: calc(100vh - 56px); }
 }
+.login-topbar-title { text-transform: uppercase; letter-spacing: 0.8px; font-weight: 700; }
