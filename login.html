@@ -6,7 +6,7 @@
   <title>Login - DCMS (Digital Correspondence Management System)</title>
   
   <!-- Shared Modern Stylesheet with Cache Busting -->
-  <link rel="stylesheet" href="assets/css/main.css?v=13.2">
+  <link rel="stylesheet" href="assets/css/main.css?v=13.3">
 </head>
 <body>
 
@@ -160,8 +160,47 @@
     </div>
   </div>
 
+  <!-- ==================== NOTICE POPUP FROM NESPAK ==================== -->
+  <div class="notice-overlay" id="noticeOverlay" role="dialog" aria-modal="true" aria-labelledby="noticeTitle" style="display: none;">
+    <div class="notice-box">
+      <button type="button" class="notice-close" id="noticeClose" aria-label="Close notice">&times;</button>
+      <div class="notice-head">
+        <img src="images/nespak-logo.png" alt="NESPAK">
+        <div>
+          <div class="notice-kicker">Notice from NESPAK Islamabad Office</div>
+          <h3 id="noticeTitle">Important Notice for DCMS Users</h3>
+        </div>
+      </div>
+      <div class="notice-body">
+        <p>This Digital Correspondence Management System is for <strong>authorized NESPAK personnel only</strong>.</p>
+        <ul>
+          <li>Keep your password confidential and do not share it with anyone.</li>
+          <li>All important correspondence, including contractual letters and notices pertaining to the projects, shall be issued in consultation with the GM/Head.</li>
+          <li>For any login problem, please contact your system administrator.</li>
+        </ul>
+      </div>
+      <div class="notice-foot">
+        <button type="button" class="btn btn-primary" id="noticeOk">Understood</button>
+      </div>
+    </div>
+  </div>
+
   <!-- Shared App JS -->
   <script src="assets/js/app.js?v=7.0"></script>
+  <script>
+    // NESPAK notice popup
+    (function () {
+      var ov = document.getElementById('noticeOverlay');
+      function closeNotice() { ov.style.display = 'none'; var u = document.getElementById('userName'); if (u) u.focus(); }
+      ov.style.display = 'flex';
+      document.getElementById('noticeOk').focus();
+      document.getElementById('noticeOk').addEventListener('click', closeNotice);
+      document.getElementById('noticeClose').addEventListener('click', closeNotice);
+      ov.addEventListener('click', function (e) { if (e.target === ov) closeNotice(); });
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && ov.style.display !== 'none') closeNotice(); });
+    })();
+  </script>
+
   <script>
     function handleLoginSubmit(e) {
       if (typeof validateLoginForm === 'function' && !validateLoginForm()) {
