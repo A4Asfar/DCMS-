@@ -3086,3 +3086,6 @@ body:has(.login-wrapper) {
 @media (max-width: 900px) { .card-badge { width: 92px; height: 92px; } }
 
 .login-wrapper .ver-tag { font-size: .6em; font-weight: 600; opacity: .85; margin-left: 4px; padding: 2px 8px; border: 1px solid rgba(255,255,255,.5); border-radius: 999px; vertical-align: middle; letter-spacing: .3px; }
+
+.login-wrapper .dms-banner-tag { width: 164px !important; height: 86px !important; }
+@media (max-width: 640px) { .login-wrapper .dms-banner-tag { width: 100px !important; height: 54px !important; } }
