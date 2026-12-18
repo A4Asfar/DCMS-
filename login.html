@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Login - DCMS (Digital Correspondence Management System)</title>
+  <title>Login - NESPAK DCMS (Digital Correspondence Management System)</title>
   
   <!-- Shared Modern Stylesheet with Cache Busting -->
   <link rel="stylesheet" href="assets/css/main.css?v=8.3">
@@ -22,8 +22,10 @@
       <div class="login-body">
         
         <div class="login-header">
-          <h2>Welcome to DCMS</h2>
-          <p>Please enter your credentials to access the system</p>
+          <img src="images/nespak-logo.png" alt="NESPAK" style="height: 64px; width: auto; object-fit: contain; display: block; margin: 0 auto 14px auto;">
+          <h2>Welcome to NESPAK DCMS</h2>
+          <p style="font-weight: 600; color: #059669; margin-bottom: 4px;">NESPAK Islamabad Office</p>
+          <p>Please sign-in to your account!</p>
         </div>
 
         <!-- Alert Box for PHP/JS Error Messages -->
@@ -72,12 +74,22 @@
             </div>
           </div>
 
+          <div style="display: flex; align-items: center; gap: 8px; margin: -8px 0 18px 0; font-size: 13px; color: var(--navy);">
+            <input type="checkbox" id="rememberMe" name="rememberMe">
+            <label for="rememberMe" style="cursor: pointer;">Remember Me</label>
+          </div>
+
           <!-- Submit Button -->
           <button type="submit" name="Login" class="btn btn-primary login-btn">
             Sign In
           </button>
 
         </form>
+
+        <div style="text-align: center; margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--slate-200); font-size: 12px; color: var(--slate-600);">
+          Digital Correspondence Management System<br>
+          <strong style="color: var(--navy);">National Engineering Services Pakistan (Pvt.) Limited &bull; Islamabad Office</strong>
+        </div>
 
       </div>
 
