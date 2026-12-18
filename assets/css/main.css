@@ -2997,31 +2997,7 @@ body:has(.login-wrapper) {
 .login-topbar-title { text-transform: uppercase; letter-spacing: 0.8px; font-weight: 700; }
 .login-office-note { text-align: center; margin-top: 14px; padding-top: 12px; border-top: 1px solid #e2e8f0; font-size: 13px; font-weight: 600; letter-spacing: 0.3px; color: #059669; }
 
-/* ===== Login: NESPAK notice popup ===== */
-.notice-overlay {
-  position: fixed; inset: 0; z-index: 1000; display: none; align-items: center; justify-content: center; padding: 16px;
-  background: rgba(2, 30, 20, 0.6); -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px);
-}
-.notice-box {
-  position: relative; width: 100%; max-width: 520px; max-height: 92vh; overflow-y: auto; background: #ffffff; border-radius: 14px;
-  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.5); border-top: 5px solid #c9a227; animation: noticeIn 0.3s ease-out;
-}
-@keyframes noticeIn { from { opacity: 0; transform: translateY(14px) scale(0.98); } to { opacity: 1; transform: none; } }
-.notice-close {
-  position: absolute; top: 10px; right: 12px; width: 32px; height: 32px; border: none; border-radius: 50%; background: #f1f5f9;
-  color: #334155; font-size: 22px; line-height: 1; cursor: pointer;
-}
-.notice-close:hover { background: #e2e8f0; }
-.notice-head { display: flex; align-items: center; gap: 14px; padding: 20px 52px 14px 22px; background: linear-gradient(120deg, #ecfdf5, #ffffff); border-bottom: 1px solid #d1fae5; }
-.notice-head img { height: 46px; width: auto; flex-shrink: 0; }
-.notice-kicker { font-size: 11.5px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: #059669; }
-.notice-head h3 { margin: 3px 0 0; font-size: 18px; font-weight: 800; color: var(--navy); border: none; }
-.notice-body { padding: 16px 22px 6px; font-size: 14px; line-height: 1.55; color: #334155; }
-.notice-body p { margin: 0 0 10px; }
-.notice-body ul { margin: 0; padding-left: 20px; }
-.notice-body li { margin-bottom: 8px; }
-.notice-foot { padding: 10px 22px 18px; display: flex; justify-content: flex-end; }
-@media (max-width: 480px) { .notice-head h3 { font-size: 16px; } .notice-body { font-size: 13.5px; } }
-.notice-list { list-style: none; margin: 0; padding: 0; }
-.notice-list li { display: flex; gap: 10px; align-items: flex-start; margin-bottom: 10px; padding: 10px 12px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; }
-.notice-ico { flex-shrink: 0; width: 20px; height: 20px; margin-top: 1px; border-radius: 50%; background: #059669; color: #fff; font-size: 12px; font-weight: 800; display: flex; align-items: center; justify-content: center; }
+
+/* Login: caption (badge, Quaid-i-Azam Day, quote) sits at the bottom right */
+.lr-content { align-items: flex-end; padding: 0 5% 5vh; }
+.lr-info { width: auto; max-width: 100%; }
