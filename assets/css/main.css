@@ -3102,3 +3102,9 @@ body:has(.login-wrapper) {
   .login-container::before { background-image: url("../../images/nespak-building.png"); background-size: cover; background-position: center; filter: blur(2px) saturate(.9) brightness(1.05); }
   .login-container::after { background: linear-gradient(160deg, rgba(236,253,245,.78), rgba(209,250,229,.7)); }
 }
+
+/* Login: Quaid-e-Azam picture behind the form card, NESPAK building as a faint watermark on top */
+@media (min-width: 901px) {
+  .login-container::before { background-image: linear-gradient(160deg, rgba(236,253,245,.42), rgba(167,243,208,.32)), url("../../images/quaid-poster.png"); background-size: cover; background-position: 38% 30%; filter: blur(9px) brightness(1.02) saturate(1.1); }
+  .login-container::after { background: url("../../images/nespak-building.png") center/cover no-repeat; opacity: .09; filter: grayscale(.3); }
+}
