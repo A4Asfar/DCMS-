@@ -3175,3 +3175,8 @@ body:has(.login-wrapper) {
   .login-container::after { background: none; opacity: 0; }
   .login-container .login-body { box-shadow: 0 10px 34px rgba(6,95,70,.14); border: 1px solid #e2ece7; }
 }
+
+/* Login: light green form-side background */
+@media (min-width: 901px) {
+  .login-container::before { background-image: radial-gradient(rgba(255,255,255,.35) 1px, transparent 1px), linear-gradient(160deg, #d9f5e6, #a7e3c4); background-size: 22px 22px, cover; }
+}
