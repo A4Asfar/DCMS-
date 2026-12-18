@@ -2892,3 +2892,7 @@ body:has(.login-wrapper) {
 .login-split-screen { grid-template-columns: 40% 60%; }
 .login-body { max-width: 450px; }
 .login-right-visual img.lr-poster { filter: url(#posterSharpen) contrast(1.06) saturate(1.05); image-rendering: auto; }
+
+/* Login: slightly wider card and a soft green left side so there is no empty white gap */
+.login-body { max-width: 480px; padding: 30px 40px; }
+.login-container { background: linear-gradient(160deg, #d1fae5 0%, #ecfdf5 45%, #f0fdf9 100%); border-right: none; }
