@@ -15,11 +15,25 @@
     @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.04)}}
     @keyframes sweep{0%,100%{opacity:.55}50%{opacity:.95}}
     @keyframes blink{0%,100%{opacity:.85}50%{opacity:.25}}
+        .scan{animation:scan 4.5s ease-in-out infinite}
+    .ripple{transform-box:fill-box;transform-origin:center;animation:ripple 3.2s ease-out infinite}
+    .ripple.r2{animation-delay:1.6s}
+    .shine{animation:shine 5s ease-in-out infinite}
+    .livedot{animation:livedot 1.6s ease-in-out infinite}
+    @keyframes scan{0%{transform:translateY(0);opacity:0}12%{opacity:.9}88%{opacity:.9}100%{transform:translateY(80px);opacity:0}}
+    @keyframes ripple{0%{transform:scale(.9);opacity:.55}100%{transform:scale(1.55);opacity:0}}
+    @keyframes shine{0%,55%{transform:translateX(-70px)}100%{transform:translateX(90px)}}
+    @keyframes livedot{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.35;transform:scale(.75)}}
     @media (prefers-reduced-motion: reduce){*{animation:none!important}}
   </style>
   <defs>
     <linearGradient id="sg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#34d399"/><stop offset="1" stop-color="#059669"/></linearGradient>
     <linearGradient id="sw" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#6ee7b7" stop-opacity="0"/><stop offset="1" stop-color="#a7f3d0"/></linearGradient>
+    <clipPath id="docClip"><rect x="72" y="42" width="66" height="90" rx="5"/></clipPath>
+    <clipPath id="shClip"><path d="M150 88 L194 102 V138 C194 164 176 182 150 194 C124 182 106 164 106 138 V102 Z"/></clipPath>
+    <linearGradient id="scanG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#10b981" stop-opacity="0"/><stop offset="1" stop-color="#10b981" stop-opacity=".55"/></linearGradient>
+    <linearGradient id="shineG" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+    <path id="flow" d="M24 150 C 60 188, 128 196, 190 158"/>
     <filter id="sh" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="#022c22" flood-opacity=".4"/></filter>
   </defs>
   <!-- rings -->
@@ -35,9 +49,18 @@
     <g class="lines" stroke="#059669" stroke-width="3" stroke-linecap="round" opacity=".7">
       <line x1="84" y1="60" x2="124" y2="60"/><line x1="84" y1="72" x2="124" y2="72"/><line x1="84" y1="84" x2="116" y2="84"/><line x1="84" y1="96" x2="124" y2="96"/><line x1="84" y1="108" x2="108" y2="108"/>
     </g>
+    <g clip-path="url(#docClip)"><rect class="scan" x="72" y="42" width="66" height="12" fill="url(#scanG)"/></g>
   </g>
   <!-- swoosh -->
   <path class="sweep" d="M16 150 C 52 192, 132 204, 198 160 C 152 188, 76 186, 40 142 Z" fill="url(#sw)"/>
+  <g fill="#ecfdf5">
+    <circle r="3.4"><animateMotion dur="3.6s" repeatCount="indefinite" begin="0s"><mpath href="#flow"/></animateMotion><animate attributeName="opacity" values="0;1;1;0" dur="3.6s" repeatCount="indefinite"/></circle>
+    <circle r="2.6"><animateMotion dur="3.6s" repeatCount="indefinite" begin="1.2s"><mpath href="#flow"/></animateMotion><animate attributeName="opacity" values="0;1;1;0" dur="3.6s" begin="1.2s" repeatCount="indefinite"/></circle>
+    <circle r="2"><animateMotion dur="3.6s" repeatCount="indefinite" begin="2.4s"><mpath href="#flow"/></animateMotion><animate attributeName="opacity" values="0;1;1;0" dur="3.6s" begin="2.4s" repeatCount="indefinite"/></circle>
+  </g>
+  <!-- ripples -->
+  <circle class="ripple" cx="150" cy="142" r="40" fill="none" stroke="#a7f3d0" stroke-width="2"/>
+  <circle class="ripple r2" cx="150" cy="142" r="40" fill="none" stroke="#a7f3d0" stroke-width="2"/>
   <!-- shield -->
   <g class="shield">
     <g filter="url(#sh)">
@@ -47,7 +70,10 @@
     <rect x="132" y="132" width="36" height="30" rx="5" fill="#fff"/>
     <circle cx="150" cy="144" r="4.5" fill="#047857"/>
     <rect x="148" y="146" width="4" height="10" rx="2" fill="#047857"/>
+    <g clip-path="url(#shClip)"><rect class="shine" x="110" y="86" width="26" height="110" fill="url(#shineG)" transform="skewX(-18)"/></g>
   </g>
+  <!-- live indicator -->
+  <circle class="livedot" cx="34" cy="46" r="5" fill="#34d399" stroke="#ecfdf5" stroke-width="2" style="transform-box:fill-box;transform-origin:center"/>
   <!-- pixels -->
   <g class="px" fill="#a7f3d0">
     <rect x="170" y="18" width="14" height="14"/><rect x="192" y="18" width="10" height="10"/><rect x="204" y="34" width="14" height="14"/>
