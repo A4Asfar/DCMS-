@@ -3134,3 +3134,8 @@ body:has(.login-wrapper) {
 
 /* Login: softer, less vibrant poster */
 .login-right-visual img.lr-poster { filter: url(#posterSharpen) contrast(.82) saturate(.55) brightness(1.5); }
+
+/* Login: building is the main picture, Quaid poster is a soft watermark over it */
+.login-right-visual { isolation: isolate; }
+.login-right-visual .poster-watermark { z-index: -1; opacity: 1; mix-blend-mode: normal; filter: saturate(1.05) brightness(1.02); background-position: 50% 45%; }
+.login-right-visual img.lr-poster { opacity: .32; filter: url(#posterSharpen) grayscale(.25) contrast(1.05); }
