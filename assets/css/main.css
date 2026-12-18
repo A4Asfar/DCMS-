@@ -3154,3 +3154,5 @@ body:has(.login-wrapper) {
 /* Login: Quaid more visible, building tinted with the old green */
 .login-right-visual .poster-watermark { background: linear-gradient(160deg, rgba(6,95,70,.55), rgba(5,150,105,.30)), url("../../images/nespak-building.png") 50% 45%/cover no-repeat; filter: saturate(.9) brightness(.95); }
 .login-right-visual img.lr-poster { opacity: .55; filter: url(#posterSharpen) contrast(1.05) saturate(1.1); }
+
+.login-wrapper .login-header-logo img { transform: none; padding: 6px; box-sizing: border-box; }
