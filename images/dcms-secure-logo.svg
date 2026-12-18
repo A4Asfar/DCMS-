@@ -1,55 +1,56 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 220" role="img" aria-label="DCMS secure documents">
   <style>
-    .ring{transform-box:fill-box;transform-origin:center;animation:spin 14s linear infinite}
-    .docs{animation:floaty 3.2s ease-in-out infinite}
-    .doc2{transform-box:fill-box;transform-origin:center;animation:sway 3.2s ease-in-out infinite}
-    .lines line{stroke-dasharray:44;animation:write 3.2s ease-in-out infinite}
-    .lines line:nth-child(2){animation-delay:.25s}.lines line:nth-child(3){animation-delay:.5s}.lines line:nth-child(4){animation-delay:.75s}.lines line:nth-child(5){animation-delay:1s}
-    .shield{transform-box:fill-box;transform-origin:center;animation:pulse 2.6s ease-in-out infinite}
-    .swoosh{animation:glow 2.6s ease-in-out infinite}
-    .px rect{animation:blink 1.8s steps(1) infinite}
-    .px rect:nth-child(2){animation-delay:.3s}.px rect:nth-child(3){animation-delay:.6s}.px rect:nth-child(4){animation-delay:.9s}.px rect:nth-child(5){animation-delay:1.2s}.px rect:nth-child(6){animation-delay:1.5s}
+    .ring{transform-box:fill-box;transform-origin:center;animation:spin 24s linear infinite}
+    .ring2{transform-box:fill-box;transform-origin:center;animation:spin 36s linear infinite reverse}
+    .docs{animation:floaty 5s ease-in-out infinite}
+    .lines line{stroke-dasharray:44;animation:write 6s ease-in-out infinite}
+    .lines line:nth-child(2){animation-delay:.3s}.lines line:nth-child(3){animation-delay:.6s}.lines line:nth-child(4){animation-delay:.9s}.lines line:nth-child(5){animation-delay:1.2s}
+    .shield{transform-box:fill-box;transform-origin:center;animation:pulse 4s ease-in-out infinite}
+    .sweep{animation:sweep 5s ease-in-out infinite}
+    .px rect{animation:blink 4s ease-in-out infinite}
+    .px rect:nth-child(2){animation-delay:.5s}.px rect:nth-child(3){animation-delay:1s}.px rect:nth-child(4){animation-delay:1.5s}.px rect:nth-child(5){animation-delay:2s}.px rect:nth-child(6){animation-delay:2.5s}
     @keyframes spin{to{transform:rotate(360deg)}}
-    @keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
-    @keyframes sway{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(-2deg)}}
-    @keyframes write{0%{stroke-dashoffset:44}45%,100%{stroke-dashoffset:0}}
-    @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
-    @keyframes glow{0%,100%{opacity:.75}50%{opacity:1}}
-    @keyframes blink{0%{opacity:1}50%{opacity:.15}}
+    @keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+    @keyframes write{0%{stroke-dashoffset:44}40%,100%{stroke-dashoffset:0}}
+    @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.04)}}
+    @keyframes sweep{0%,100%{opacity:.55}50%{opacity:.95}}
+    @keyframes blink{0%,100%{opacity:.85}50%{opacity:.25}}
     @media (prefers-reduced-motion: reduce){*{animation:none!important}}
   </style>
   <defs>
-    <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#14a36b"/><stop offset="1" stop-color="#05603f"/></linearGradient>
-    <linearGradient id="g2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#16a870"/><stop offset="1" stop-color="#065f46"/></linearGradient>
-    <linearGradient id="g3" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#e5e7eb"/><stop offset="1" stop-color="#9ca3af"/></linearGradient>
-    <filter id="sh" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="#064e3b" flood-opacity=".35"/></filter>
+    <linearGradient id="sg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#34d399"/><stop offset="1" stop-color="#059669"/></linearGradient>
+    <linearGradient id="sw" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#6ee7b7" stop-opacity="0"/><stop offset="1" stop-color="#a7f3d0"/></linearGradient>
+    <filter id="sh" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="#022c22" flood-opacity=".4"/></filter>
   </defs>
-  <!-- outer ring -->
-  <circle cx="112" cy="112" r="92" fill="#f4fbf7" stroke="url(#g1)" stroke-width="9"/>
-  <circle class="ring" cx="112" cy="112" r="80" fill="none" stroke="#16a870" stroke-width="3" stroke-dasharray="26 14" stroke-linecap="round" opacity=".75"/>
+  <!-- rings -->
+  <circle cx="112" cy="112" r="94" fill="rgba(255,255,255,.07)" stroke="#d1fae5" stroke-width="5"/>
+  <circle class="ring" cx="112" cy="112" r="82" fill="none" stroke="#6ee7b7" stroke-width="2.5" stroke-dasharray="30 16" stroke-linecap="round" opacity=".8"/>
+  <circle class="ring2" cx="112" cy="112" r="72" fill="none" stroke="#a7f3d0" stroke-width="1.5" stroke-dasharray="4 10" stroke-linecap="round" opacity=".55"/>
   <!-- documents -->
-  <g class="docs"><g filter="url(#sh)">
-    <rect class="doc2" x="56" y="48" width="64" height="86" rx="5" fill="#fff" stroke="#cbd5d1" stroke-width="2" transform="rotate(-6 88 91)"/>
-    <rect x="72" y="42" width="66" height="90" rx="5" fill="#fff" stroke="#b9c7c1" stroke-width="2"/>
+  <g class="docs">
+    <g filter="url(#sh)">
+      <rect x="56" y="48" width="64" height="86" rx="5" fill="#d1fae5" opacity=".85" transform="rotate(-6 88 91)"/>
+      <rect x="72" y="42" width="66" height="90" rx="5" fill="#ffffff"/>
+    </g>
+    <g class="lines" stroke="#059669" stroke-width="3" stroke-linecap="round" opacity=".7">
+      <line x1="84" y1="60" x2="124" y2="60"/><line x1="84" y1="72" x2="124" y2="72"/><line x1="84" y1="84" x2="116" y2="84"/><line x1="84" y1="96" x2="124" y2="96"/><line x1="84" y1="108" x2="108" y2="108"/>
+    </g>
   </g>
-  <g class="lines" stroke="#9fb0a9" stroke-width="3" stroke-linecap="round">
-    <line x1="84" y1="60" x2="124" y2="60"/><line x1="84" y1="72" x2="124" y2="72"/><line x1="84" y1="84" x2="116" y2="84"/><line x1="84" y1="96" x2="124" y2="96"/><line x1="84" y1="108" x2="108" y2="108"/>
-  </g></g>
   <!-- swoosh -->
-  <path class="swoosh" d="M14 150 C 50 192, 130 204, 196 160 C 150 188, 74 186, 38 142 Z" fill="url(#g2)"/>
-  <path d="M30 140 C 60 176, 120 184, 170 156" fill="none" stroke="#e5e7eb" stroke-width="3" opacity=".9"/>
+  <path class="sweep" d="M16 150 C 52 192, 132 204, 198 160 C 152 188, 76 186, 40 142 Z" fill="url(#sw)"/>
   <!-- shield -->
-  <g class="shield"><g filter="url(#sh)">
-    <path d="M150 88 L194 102 V138 C194 164 176 182 150 194 C124 182 106 164 106 138 V102 Z" fill="url(#g1)" stroke="#e8f5ee" stroke-width="4" stroke-linejoin="round"/>
+  <g class="shield">
+    <g filter="url(#sh)">
+      <path d="M150 88 L194 102 V138 C194 164 176 182 150 194 C124 182 106 164 106 138 V102 Z" fill="url(#sg)" stroke="#ecfdf5" stroke-width="4" stroke-linejoin="round"/>
+    </g>
+    <path d="M138 134 V124 C138 117 143 112 150 112 C157 112 162 117 162 124 V134" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"/>
+    <rect x="132" y="132" width="36" height="30" rx="5" fill="#fff"/>
+    <circle cx="150" cy="144" r="4.5" fill="#047857"/>
+    <rect x="148" y="146" width="4" height="10" rx="2" fill="#047857"/>
   </g>
-  <!-- lock -->
-  <path d="M138 134 V124 C138 117 143 112 150 112 C157 112 162 117 162 124 V134" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"/>
-  <rect x="132" y="132" width="36" height="30" rx="5" fill="#fff"/>
-  <circle cx="150" cy="144" r="4.5" fill="#05603f"/>
-  <rect x="148" y="146" width="4" height="10" rx="2" fill="#05603f"/></g>
   <!-- pixels -->
-  <g class="px" fill="#17a46c">
-    <rect x="170" y="18" width="14" height="14"/><rect x="192" y="18" width="10" height="10" opacity=".8"/><rect x="204" y="34" width="14" height="14"/>
-    <rect x="184" y="38" width="10" height="10" opacity=".7"/><rect x="214" y="12" width="10" height="10" opacity=".6"/><rect x="196" y="52" width="9" height="9" opacity=".5"/>
+  <g class="px" fill="#a7f3d0">
+    <rect x="170" y="18" width="14" height="14"/><rect x="192" y="18" width="10" height="10"/><rect x="204" y="34" width="14" height="14"/>
+    <rect x="184" y="38" width="10" height="10"/><rect x="214" y="12" width="10" height="10"/><rect x="196" y="52" width="9" height="9"/>
   </g>
 </svg>
