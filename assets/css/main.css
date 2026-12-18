@@ -2863,3 +2863,29 @@ body:has(.login-wrapper) {
 .xmas-greeting span { display: block; font-family: inherit; font-size: 12px; letter-spacing: 6px; font-family: Arial, sans-serif; }
 .xmas-greeting small { display: block; font-family: Arial, sans-serif; font-size: 10px; letter-spacing: 3px; margin-top: 6px; }
 @media (prefers-reduced-motion: reduce) { .xmas-lights span { animation: none; } }
+
+/* Login right panel: professional layout (badge, Quaid-i-Azam Day, quote) */
+.login-right-visual {
+  background:
+    radial-gradient(circle at 28% 40%, rgba(16, 185, 129, 0.35) 0%, rgba(2, 44, 30, 0) 55%),
+    linear-gradient(135deg, #022c1e 0%, #064e3b 40%, #0b5d44 65%, #9a8a2a 100%);
+}
+.login-badge {
+  position: absolute; top: 12%; left: 8%; width: clamp(150px, 15vw, 230px); aspect-ratio: 1; z-index: 1;
+  filter: drop-shadow(0 10px 24px rgba(0, 0, 0, 0.35));
+}
+.login-badge img {
+  position: absolute; top: 50%; left: 50%; width: 52%; transform: translate(-50%, -50%); object-fit: contain;
+}
+.login-day {
+  position: absolute; left: 8%; top: 46%; z-index: 1; color: #ffffff; text-shadow: 0 3px 10px rgba(0, 0, 0, 0.4);
+}
+.login-day-mausoleum {
+  width: clamp(130px, 13vw, 200px); aspect-ratio: 1; border-radius: 50%; padding: 16% 0 0 0; box-sizing: border-box;
+  background: rgba(2, 44, 30, 0.7); border: 2px solid rgba(253, 230, 138, 0.35); overflow: hidden; margin-bottom: 14px;
+}
+.login-day-mausoleum svg { width: 100%; display: block; }
+.login-day-title { font-size: clamp(20px, 2.1vw, 32px); font-weight: 800; letter-spacing: 1px; }
+.login-day-date { font-size: clamp(26px, 3vw, 46px); font-weight: 900; color: #fde68a; letter-spacing: 2px; line-height: 1.1; }
+.login-quote-motto { display: none; }
+.login-quote { background: linear-gradient(to top, rgba(2, 30, 20, 0.7), rgba(2, 30, 20, 0)); padding-top: 40px; }
