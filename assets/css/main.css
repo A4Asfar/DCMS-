@@ -3114,3 +3114,9 @@ body:has(.login-wrapper) {
   .login-container::before { background-image: linear-gradient(160deg, rgba(236,253,245,.22), rgba(167,243,208,.14)), url("../../images/quaid-poster.png"); background-size: cover; background-position: 42% 18%; filter: blur(2.5px) brightness(1.03) saturate(1.1); }
   .login-container::after { opacity: .06; }
 }
+
+/* Login: NESPAK building picture behind the form card (no Quaid here) */
+@media (min-width: 901px) {
+  .login-container::before { background-image: linear-gradient(160deg, rgba(236,253,245,.18), rgba(167,243,208,.10)), url("../../images/nespak-building.png"); background-size: cover; background-position: 50% 40%; filter: blur(1.5px) saturate(1.05); }
+  .login-container::after { opacity: 0; background: none; }
+}
