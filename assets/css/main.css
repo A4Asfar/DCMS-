@@ -2887,3 +2887,8 @@ body:has(.login-wrapper) {
 .xmas-lights, .snow-canvas, .xmas-greeting { z-index: 2; }
 .lr-content { z-index: auto; }
 .lr-info { position: relative; z-index: 1; }
+
+/* Login: tighter split (less empty space around the card) and sharper poster */
+.login-split-screen { grid-template-columns: 40% 60%; }
+.login-body { max-width: 450px; }
+.login-right-visual img.lr-poster { filter: url(#posterSharpen) contrast(1.06) saturate(1.05); image-rendering: auto; }
