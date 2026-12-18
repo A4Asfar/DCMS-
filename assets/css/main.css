@@ -3084,3 +3084,5 @@ body:has(.login-wrapper) {
 /* Login: slightly larger form badge */
 .card-badge { width: 108px; height: 108px; margin-bottom: 8px; }
 @media (max-width: 900px) { .card-badge { width: 92px; height: 92px; } }
+
+.login-wrapper .ver-tag { font-size: .6em; font-weight: 600; opacity: .85; margin-left: 4px; padding: 2px 8px; border: 1px solid rgba(255,255,255,.5); border-radius: 999px; vertical-align: middle; letter-spacing: .3px; }
