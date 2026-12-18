@@ -3168,3 +3168,10 @@ body:has(.login-wrapper) {
   .login-container::before { background-image: radial-gradient(circle at 20% 15%, rgba(52,211,153,.55), transparent 55%), radial-gradient(circle at 85% 90%, rgba(5,150,105,.6), transparent 55%), linear-gradient(160deg, #0d9a6a, #065f46); filter: none; }
   .login-container::after { background: none; opacity: 0; }
 }
+
+/* Login: clean light background on the form side, like other login pages */
+@media (min-width: 901px) {
+  .login-container::before { background-image: radial-gradient(rgba(6,95,70,.07) 1px, transparent 1px), linear-gradient(160deg, #f8fbf9, #e8f3ee); background-size: 22px 22px, cover; filter: none; }
+  .login-container::after { background: none; opacity: 0; }
+  .login-container .login-body { box-shadow: 0 10px 34px rgba(6,95,70,.14); border: 1px solid #e2ece7; }
+}
