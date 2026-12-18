@@ -6,7 +6,7 @@
   <title>Login - DCMS (Digital Correspondence Management System)</title>
   
   <!-- Shared Modern Stylesheet with Cache Busting -->
-  <link rel="stylesheet" href="assets/css/main.css?v=13.3">
+  <link rel="stylesheet" href="assets/css/main.css?v=13.4">
 </head>
 <body>
 
@@ -167,16 +167,17 @@
       <div class="notice-head">
         <img src="images/nespak-logo.png" alt="NESPAK">
         <div>
-          <div class="notice-kicker">Notice from NESPAK Islamabad Office</div>
-          <h3 id="noticeTitle">Important Notice for DCMS Users</h3>
+          <div class="notice-kicker">NESPAK Islamabad Office</div>
+          <h3 id="noticeTitle">Important Notice</h3>
         </div>
       </div>
       <div class="notice-body">
-        <p>This Digital Correspondence Management System is for <strong>authorized NESPAK personnel only</strong>.</p>
-        <ul>
-          <li>Keep your password confidential and do not share it with anyone.</li>
-          <li>All important correspondence, including contractual letters and notices pertaining to the projects, shall be issued in consultation with the GM/Head.</li>
-          <li>For any login problem, please contact your system administrator.</li>
+        <p>Welcome to the <strong>Digital Correspondence Management System (DCMS)</strong>. Please read the following before you sign in.</p>
+        <ul class="notice-list">
+          <li><span class="notice-ico">&#10003;</span><span>Access is restricted to <strong>authorized NESPAK personnel</strong> only. Unauthorized use is prohibited.</span></li>
+          <li><span class="notice-ico">&#10003;</span><span>Keep your login credentials <strong>confidential</strong> and never share your password with anyone.</span></li>
+          <li><span class="notice-ico">&#10003;</span><span>All important correspondence, including contractual letters and notices relating to projects, must be issued in <strong>consultation with the GM/Head</strong>.</span></li>
+          <li><span class="notice-ico">&#10003;</span><span>For any login or access problem, please contact your <strong>system administrator</strong>.</span></li>
         </ul>
       </div>
       <div class="notice-foot">
@@ -192,6 +193,13 @@
     (function () {
       var ov = document.getElementById('noticeOverlay');
       function closeNotice() { ov.style.display = 'none'; var u = document.getElementById('userName'); if (u) u.focus(); }
+      document.getElementById('noticeOk').addEventListener('click', function () { try { sessionStorage.setItem('dcmsNoticeSeen', '1'); } catch (e) {} });
+      document.getElementById('noticeClose').addEventListener('click', function () { try { sessionStorage.setItem('dcmsNoticeSeen', '1'); } catch (e) {} });
+      ov.addEventListener('click', function (e) { if (e.target === ov) { try { sessionStorage.setItem('dcmsNoticeSeen', '1'); } catch (e2) {} } });
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { try { sessionStorage.setItem('dcmsNoticeSeen', '1'); } catch (e2) {} } });
+      var seen = false;
+      try { seen = sessionStorage.getItem('dcmsNoticeSeen') === '1'; } catch (e) {}
+      if (seen) return;
       ov.style.display = 'flex';
       document.getElementById('noticeOk').focus();
       document.getElementById('noticeOk').addEventListener('click', closeNotice);
